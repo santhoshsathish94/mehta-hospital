@@ -9,7 +9,17 @@ At **Dr. Mehta's Hospitals** (`Chetpet` & `Velappanchavadi`), a patient's story 
 
 ---
 
-## 2. Architecture (Radical Simplicity — 3 Clean Pieces)
+## 2. Repository Hierarchy (Master vs. Feature Context & Todo)
+- **Repository Root (Master):** [`AGENTS.md`](./AGENTS.md), [`CONTEXT.md`](./CONTEXT.md), and [`TODO.md`](./TODO.md) define cross-cutting clinical boundaries, brand palette, and release milestones.
+- **Per-Feature Folders (1 Feature = 1 Isolated Context + Todo + 1 Assigned GPU Agent):**
+  1. [`features/hms_readonly/`](./features/hms_readonly/) ([`CONTEXT.md`](./features/hms_readonly/CONTEXT.md) · [`TODO.md`](./features/hms_readonly/TODO.md)) — **Part A (`GPU 0 :8791`):** Strictly read-only HMS SQLite connector & temporary hospital fixture.
+  2. [`features/document_management/`](./features/document_management/) ([`CONTEXT.md`](./features/document_management/CONTEXT.md) · [`TODO.md`](./features/document_management/TODO.md)) — **Part B (`GPU 1 :8792`):** Immutable scanned document intake (`SHA-256`), classification, and wrong-patient re-linking.
+  3. [`features/ai_understanding/`](./features/ai_understanding/) ([`CONTEXT.md`](./features/ai_understanding/CONTEXT.md) · [`TODO.md`](./features/ai_understanding/TODO.md)) — **Part C (`GPU 2 :8793 + :8794 HG8 Vision`):** Source-traceable non-diagnostic AI extraction, human review/correction audit history, and offline queue.
+  4. [`features/patient_companion_ui/`](./features/patient_companion_ui/) ([`CONTEXT.md`](./features/patient_companion_ui/CONTEXT.md) · [`TODO.md`](./features/patient_companion_ui/TODO.md)) — **Unified UI (`GPU 3 :8797`):** `mehtahospital.com`-themed Apple-simple workspace for Doctors, Nurses/MRD, Registration, IT/Admin, plus the 7-Step Pilot Explainer.
+
+---
+
+## 3. Architecture (Radical Simplicity — 3 Clean Pieces)
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
