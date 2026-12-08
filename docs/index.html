@@ -9,137 +9,134 @@
 </head>
 <body>
   <header class="topbar" role="banner">
-    <div class="brand">
-      <img
-        src="assets/mehta-logo.png"
-        alt="Dr. Mehta's Hospitals — 90+ Years of Excellence"
-        class="brand-logo"
-      />
-      <div class="brand-divider" aria-hidden="true"></div>
-      <div>
-        <div class="brand-title">Hospital Companion</div>
-        <div class="brand-sub">Chetpet (044 4005 4005) &amp; Velappanchavadi Global Campus (044 4047 4047) · NABH &amp; NABL</div>
+    <div class="topbar-left">
+      <div class="logo-plate">
+        <img
+          src="assets/mehta-logo.png"
+          alt="Dr. Mehta's Hospitals"
+          class="brand-logo"
+        />
       </div>
-    </div>
+      <span class="app-name">Hospital Companion</span>
 
-    <div class="top-controls">
-      <nav class="segmented" aria-label="Primary Views">
-        <button type="button" class="seg-btn active" data-top-view="companion" id="tab-companion">
-          Patient Companion
+      <nav class="header-nav" aria-label="Hospital Navigation">
+        <button type="button" class="nav-link active" id="tab-companion" data-nav="patients">
+          Patient Records
         </button>
-        <button type="button" class="seg-btn" data-top-view="directory" id="tab-directory">
-          Hospital Directory &amp; Standards
+        <button type="button" class="nav-link" id="tab-queue" data-nav="queue">
+          Review Queue <span class="badge-count" id="nav-review-count" hidden>0</span>
         </button>
-        <button type="button" class="seg-btn" data-top-view="explainer" id="tab-explainer">
-          How It Works &amp; 7-Step Pilot
+        <button type="button" class="nav-link" id="tab-directory" data-nav="directory">
+          Doctors &amp; Campuses
         </button>
       </nav>
+    </div>
 
-      <a
-        href="assets/Mehta_Hospital_Companion_Executive_Deck.pptx"
-        download="Mehta_Hospital_Companion_Executive_Deck.pptx"
-        class="btn btn-sm"
-        title="Download Executive PowerPoint Presentation (.pptx)"
-      >
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-        </svg>
-        Executive PPT
-      </a>
+    <div class="topbar-right">
+      <label class="role-select-wrap" for="role-select">
+        <span class="role-lbl">Staff View:</span>
+        <select id="role-select" class="role-select" aria-label="Staff Role View">
+          <option value="doctor">Doctor</option>
+          <option value="nurse">Nurse &amp; MRD</option>
+          <option value="registration">Registration</option>
+          <option value="it">IT &amp; Admin</option>
+        </select>
+      </label>
 
-      <div class="segmented" id="role-switcher" aria-label="Hospital Staff Role">
-        <button type="button" class="seg-btn active" data-role="doctor">Doctor</button>
-        <button type="button" class="seg-btn" data-role="nurse">
-          Nurse &amp; MRD <span class="badge-count" id="nav-review-count" hidden>0</span>
-        </button>
-        <button type="button" class="seg-btn" data-role="registration">Registration</button>
-        <button type="button" class="seg-btn" data-role="it">IT &amp; Admin</button>
-      </div>
-
-      <span class="status-pill hms-pill" title="Existing Hospital Management System is connected strictly read-only">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <span class="header-pill" title="Existing Hospital Management System is connected strictly read-only">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
           <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
         </svg>
         HMS Read-Only
       </span>
 
-      <span class="status-pill" id="ai-header-pill" hidden>
+      <span class="header-pill" id="ai-header-pill" hidden>
         <span class="dot dot-green" id="ai-header-dot"></span>
-        <span id="ai-header-label">AI Service: Online</span>
+        <span id="ai-header-label">AI Online</span>
       </span>
     </div>
   </header>
 
-  <main class="workspace" id="main-workspace">
-    <!-- Companion Clinical Workspace -->
-    <section id="view-companion">
-      <div id="ai-runtime-banner"></div>
+  <main class="app-shell" id="main-workspace">
+    <!-- 3-Section Clinical Workstation -->
+    <section class="workstation split-mode" id="view-companion">
+      <!-- 1. Fixed Left Section: Find Patient -->
+      <aside class="pane-patients" aria-label="Find Patient">
+        <div class="pane-head">
+          <h2 class="pane-title">Find Patient</h2>
+          <span class="muted-small" id="patient-count-lbl">8 patients</span>
+        </div>
 
-      <div class="companion-grid" id="companion-grid">
-        <!-- Left Column: Read-Only HMS Patient Directory + FTS5 Search -->
-        <aside class="panel" aria-label="Patient Directory">
-          <div class="panel-head">
-            <h2 class="panel-title">Patients (HMS Sync)</h2>
-            <span style="font-size:11.8px;color:var(--muted);" id="patient-count-lbl">6 patients</span>
+        <div class="search-box">
+          <div class="search-input-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input
+              type="search"
+              id="patient-search"
+              class="search-input"
+              placeholder="UHID, name, bed, or report text…"
+              aria-label="Search patients or clinical document text"
+            />
           </div>
-          <div class="search-box">
-            <div class="search-input-wrap">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-              </svg>
-              <input
-                type="search"
-                id="patient-search"
-                class="search-input"
-                placeholder="Search UHID, name, bed, or report text…"
-                aria-label="Search patients or clinical document text"
-              />
+          <div class="filter-row">
+            <select id="filter-status" class="filter-select" aria-label="Filter by status">
+              <option value="all">All Status</option>
+              <option value="Admitted">Admitted</option>
+              <option value="OP Consultation">OP</option>
+              <option value="Discharged">Discharged</option>
+            </select>
+            <select id="filter-campus" class="filter-select" aria-label="Filter by campus">
+              <option value="all">All Campuses</option>
+              <option value="Chetpet">Chetpet</option>
+              <option value="Velappanchavadi">Velappanchavadi</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="fts-results-box" hidden class="fts-box"></div>
+        <div class="patient-list" id="patient-list"></div>
+      </aside>
+
+      <!-- 2. Expandable Center Section: Patient Details & Clinical Summary -->
+      <section class="pane-center" id="pane-center" aria-live="polite">
+        <div id="ai-runtime-banner"></div>
+        <div id="center-panel"></div>
+      </section>
+
+      <!-- 3. Expandable Right Section: Document Viewer & Enlarger -->
+      <aside class="pane-viewer" id="scan-drawer" aria-label="Document Viewer and Enlarger">
+        <div class="pane-head viewer-toolbar">
+          <div class="viewer-title-wrap">
+            <h2 class="pane-title" id="drawer-doc-title">Original Document</h2>
+          </div>
+          <div class="viewer-controls">
+            <div class="zoom-group" aria-label="Document Zoom Controls">
+              <button type="button" class="btn btn-xs" id="btn-zoom-out" title="Zoom out">−</button>
+              <button type="button" class="btn btn-xs" id="btn-zoom-reset" title="Reset zoom to 100%">100%</button>
+              <button type="button" class="btn btn-xs" id="btn-zoom-in" title="Enlarge document">+</button>
             </div>
-            <div class="filter-row">
-              <select id="filter-status" class="filter-select" aria-label="Filter by status">
-                <option value="all">All Statuses</option>
-                <option value="Admitted">Admitted</option>
-                <option value="OP Consultation">OP Consultation</option>
-                <option value="Discharged">Discharged</option>
-              </select>
-              <select id="filter-campus" class="filter-select" aria-label="Filter by campus">
-                <option value="all">All Campuses</option>
-                <option value="Chetpet">Chetpet</option>
-                <option value="Velappanchavadi">Velappanchavadi</option>
-              </select>
-            </div>
+            <button type="button" class="btn btn-xs" id="btn-verify-sha" title="Verify original file SHA-256">SHA-256</button>
+            <button type="button" class="btn btn-xs btn-enlarge" id="btn-toggle-doc-full" title="Toggle full-space document enlarger">
+              ⤢ Enlarge
+            </button>
           </div>
-          <div id="fts-results-box" hidden style="padding:10px 12px;border-bottom:1px solid var(--border);background:#F8FBFF;"></div>
-          <div class="patient-list" id="patient-list"></div>
-        </aside>
-
-        <!-- Center Column: Role-Aware Unified Patient View -->
-        <section class="panel" id="center-panel" aria-live="polite"></section>
-
-        <!-- Right Column: Preserved Original Scanned Document Viewer -->
-        <aside class="panel scan-drawer" id="scan-drawer">
-          <div class="panel-head">
-            <h2 class="panel-title" id="drawer-doc-title">Original Source Document</h2>
-            <button type="button" class="btn btn-sm" id="btn-verify-sha">Verify SHA-256</button>
-          </div>
-          <div class="scan-stage" id="scan-stage"></div>
-        </aside>
-      </div>
+        </div>
+        <div class="scan-stage" id="scan-stage"></div>
+      </aside>
     </section>
 
-    <!-- Hospital Directory, Real Consultants & Universal Standards View -->
-    <section id="view-directory" hidden></section>
-
-    <!-- Stakeholder Guide & 7-Step Local Pilot View -->
-    <section id="view-explainer" hidden></section>
+    <!-- Hospital Directory & Campuses View -->
+    <section class="directory-scroll" id="view-directory" hidden></section>
   </main>
 
   <!-- Clean Reusable Modal -->
   <div class="modal-backdrop" id="modal-backdrop" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="panel-head">
-        <h3 class="panel-title" id="modal-title">Action</h3>
-        <button type="button" class="btn btn-sm" id="modal-close">Close</button>
+      <div class="pane-head">
+        <h3 class="pane-title" id="modal-title">Action</h3>
+        <button type="button" class="btn btn-xs" id="modal-close">Close</button>
       </div>
       <form id="modal-form">
         <div class="modal-body" id="modal-body"></div>

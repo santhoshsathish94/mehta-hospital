@@ -23,18 +23,18 @@
     campusFilter: "all",
     ftsHits: [],
     shaVerifiedBanner: "",
-    pilotStepsDone: { 1: true, 2: true, 3: true, 4: true, 5: false, 6: false, 7: false },
+    layoutMode: "split", // "split" | "center-full" | "doc-full"
+    zoomPct: 100,
     data: null,
   };
 
   const els = {
     tabCompanion: document.getElementById("tab-companion"),
+    tabQueue: document.getElementById("tab-queue"),
     tabDirectory: document.getElementById("tab-directory"),
-    tabExplainer: document.getElementById("tab-explainer"),
     viewCompanion: document.getElementById("view-companion"),
     viewDirectory: document.getElementById("view-directory"),
-    viewExplainer: document.getElementById("view-explainer"),
-    roleSwitcher: document.getElementById("role-switcher"),
+    roleSelect: document.getElementById("role-select"),
     navReviewCount: document.getElementById("nav-review-count"),
     aiHeaderPill: document.getElementById("ai-header-pill"),
     aiHeaderDot: document.getElementById("ai-header-dot"),
@@ -50,8 +50,11 @@
     scanDrawer: document.getElementById("scan-drawer"),
     drawerDocTitle: document.getElementById("drawer-doc-title"),
     scanStage: document.getElementById("scan-stage"),
+    btnZoomOut: document.getElementById("btn-zoom-out"),
+    btnZoomReset: document.getElementById("btn-zoom-reset"),
+    btnZoomIn: document.getElementById("btn-zoom-in"),
     btnVerifySha: document.getElementById("btn-verify-sha"),
-    companionGrid: document.getElementById("companion-grid"),
+    btnToggleDocFull: document.getElementById("btn-toggle-doc-full"),
     modalBackdrop: document.getElementById("modal-backdrop"),
     modalTitle: document.getElementById("modal-title"),
     modalBody: document.getElementById("modal-body"),
@@ -180,19 +183,17 @@
     recomputeCounts();
     renderHeaderAndBanners();
 
-    els.tabCompanion.classList.toggle("active", state.topView === "companion");
-    if (els.tabDirectory) els.tabDirectory.classList.toggle("active", state.topView === "directory");
-    els.tabExplainer.classList.toggle("active", state.topView === "explainer");
-    els.viewCompanion.hidden = state.topView !== "companion";
-    if (els.viewDirectory) els.viewDirectory.hidden = state.topView !== "directory";
-    els.viewExplainer.hidden = state.topView !== "explainer";
+    const isDir = state.topView === "directory";
+    const isQueueNav = !isDir && state.role === "nurse";
+    els.tabCompanion.classList.toggle("active", !isDir && !isQueueNav);
+    if (els.tabQueue) els.tabQueue.classList.toggle("active", isQueueNav);
+    if (els.tabDirectory) els.tabDirectory.classList.toggle("active", isDir);
 
-    if (state.topView === "directory") {
+    els.viewCompanion.hidden = isDir;
+    if (els.viewDirectory) els.viewDirectory.hidden = !isDir;
+
+    if (isDir) {
       renderDirectoryAndStandardsView();
-      return;
-    }
-    if (state.topView === "explainer") {
-      renderExplainerView();
       return;
     }
 
@@ -206,9 +207,9 @@
     els.navReviewCount.hidden = revCount === 0;
     els.navReviewCount.textContent = String(revCount);
 
-    document.querySelectorAll("#role-switcher .seg-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.role === state.role);
-    });
+    if (els.roleSelect) {
+      els.roleSelect.value = state.role;
+    }
 
     const ai = state.data.ai || { enabled: false, state: "disabled", provider: "off" };
     if (!isAiVisible()) {
@@ -222,11 +223,11 @@
     els.aiHeaderDot.className = "dot";
     if (ai.state === "online") {
       els.aiHeaderDot.classList.add("dot-green");
-      els.aiHeaderLabel.textContent = `AI Assist: Online · ${ai.model_id}`;
+      els.aiHeaderLabel.textContent = "AI Online";
       els.aiRuntimeBanner.innerHTML = "";
     } else if (ai.state === "busy") {
       els.aiHeaderDot.classList.add("dot-amber");
-      els.aiHeaderLabel.textContent = `AI Assist: Busy · Queuing (${ai.queued_count || 0})`;
+      els.aiHeaderLabel.textContent = `AI Busy (${ai.queued_count || 0})`;
       els.aiRuntimeBanner.innerHTML = `
         <div class="info-banner banner-amber">
           <div><strong>AI Service Busy:</strong> Patient lookup, HMS sync, document scanning, viewing, and staff re-linking continue at full speed. New pages queue automatically.</div>
@@ -234,7 +235,7 @@
         </div>`;
     } else if (ai.state === "offline") {
       els.aiHeaderDot.classList.add("dot-red");
-      els.aiHeaderLabel.textContent = `AI Assist: Offline · ${ai.queued_count || 0} Queued`;
+      els.aiHeaderLabel.textContent = `AI Offline (${ai.queued_count || 0} Queued)`;
       els.aiRuntimeBanner.innerHTML = `
         <div class="info-banner banner-amber">
           <div><strong>AI Service Unavailable (Section 7):</strong> All core hospital workflows remain 100% active. ${ai.queued_count || 0} newly scanned document(s) are queued for extraction when AI resumes.</div>
@@ -308,9 +309,22 @@
   }
 
   function renderCenterRolePanel() {
-    const showDrawer = state.role === "doctor" || state.role === "nurse";
-    els.scanDrawer.hidden = !showDrawer;
-    els.companionGrid.classList.toggle("no-drawer", !showDrawer);
+    const supportsViewer = state.role === "doctor" || state.role === "nurse";
+    const effectiveLayout = supportsViewer ? state.layoutMode : "center-full";
+
+    els.viewCompanion.classList.remove("split-mode", "center-full-mode", "doc-full-mode");
+    if (effectiveLayout === "center-full") {
+      els.viewCompanion.classList.add("center-full-mode");
+    } else if (effectiveLayout === "doc-full") {
+      els.viewCompanion.classList.add("doc-full-mode");
+    } else {
+      els.viewCompanion.classList.add("split-mode");
+    }
+
+    if (els.btnToggleDocFull) {
+      els.btnToggleDocFull.textContent =
+        effectiveLayout === "doc-full" ? "⤡ Split View" : "⤢ Enlarge";
+    }
 
     if (state.role === "registration") {
       renderRegistrationRole();
@@ -353,7 +367,10 @@
               <span class="p-status ${stClass}">${esc(p.admission_status)}</span>
             </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn btn-enlarge" data-action="toggle-center-full" title="Expand Patient Details &amp; Summary to full width or return to Split View">
+              ${state.layoutMode === "center-full" ? "⤡ Show Document Viewer" : "⤢ Full Width"}
+            </button>
             <button type="button" class="btn" data-action="export-fhir-bundle" title="Preview or export HL7 FHIR R4 / NRCeS ABDM Patient Bundle">
               FHIR R4 Bundle
             </button>
@@ -750,7 +767,9 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
   }
 
   function renderScanDrawer() {
-    if (els.scanDrawer.hidden) return;
+    if (state.role !== "doctor" && state.role !== "nurse") return;
+    if (state.layoutMode === "center-full") return;
+
     const doc = getDoc(state.selectedDocId);
     if (!doc) {
       els.drawerDocTitle.textContent = "Original Source Document";
@@ -759,9 +778,14 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
     }
 
     els.drawerDocTitle.textContent = doc.title;
+    if (els.btnZoomReset) {
+      els.btnZoomReset.textContent = `${state.zoomPct}%`;
+    }
     const pages = doc.scan_pages || [doc.scan_path];
     const pageIdx = Math.max(0, Math.min(state.selectedPage - 1, pages.length - 1));
     const imgSrc = pages[pageIdx];
+    const basePx = state.layoutMode === "doc-full" ? 780 : 440;
+    const widthPx = Math.round((basePx * state.zoomPct) / 100);
 
     let overlaySvg = "";
     if (state.highlightRegionPx) {
@@ -780,7 +804,7 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
     els.scanStage.innerHTML = `
       ${
         state.shaVerifiedBanner
-          ? `<div class="info-banner banner-blue" style="margin-bottom:10px;padding:7px 11px;font-size:12px;">${esc(state.shaVerifiedBanner)}</div>`
+          ? `<div class="info-banner banner-blue" style="padding:7px 11px;font-size:12px;">${esc(state.shaVerifiedBanner)}</div>`
           : ""
       }
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
@@ -788,28 +812,37 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
           ${esc(doc.doc_id)} · Page ${pageIdx + 1} of ${pages.length}
           ${state.highlightLabel ? ` · <span style="color:var(--mehta-green);">Highlighted: ${esc(state.highlightLabel)}</span>` : ""}
         </div>
-        ${
-          pages.length > 1
-            ? `<div class="segmented">
-                ${pages
-                  .map(
-                    (_, i) => `
-                  <button type="button" class="seg-btn ${i === pageIdx ? "active" : ""}" data-page-btn="${i + 1}">
-                    Page ${i + 1}
-                  </button>`
-                  )
-                  .join("")}
-              </div>`
-            : ""
-        }
+        <div style="display:flex;gap:6px;align-items:center;">
+          ${
+            pages.length > 1
+              ? `<div class="segmented">
+                  ${pages
+                    .map(
+                      (_, i) => `
+                    <button type="button" class="seg-btn ${i === pageIdx ? "active" : ""}" data-page-btn="${i + 1}">
+                      Page ${i + 1}
+                    </button>`
+                    )
+                    .join("")}
+                </div>`
+              : ""
+          }
+          ${
+            state.layoutMode === "doc-full"
+              ? `<button type="button" class="btn btn-xs" data-action="back-to-split">← Back to Patient Summary</button>`
+              : ""
+          }
+        </div>
       </div>
-      <div class="scan-canvas-wrap">
-        <img src="${esc(imgSrc)}" alt="Preserved original scan for ${esc(doc.title)}" />
-        ${overlaySvg}
+      <div class="scan-scroll-viewport">
+        <div class="scan-canvas-wrap" style="width:${widthPx}px;max-width:none;">
+          <img src="${esc(imgSrc)}" alt="Preserved original scan for ${esc(doc.title)}" />
+          ${overlaySvg}
+        </div>
       </div>
       <div class="scan-footer">
         <span>Original Preserved · SHA-256: <code>${esc(doc.sha256.slice(0, 16))}…</code></span>
-        <a href="${esc(imgSrc)}" target="_blank" rel="noopener" style="color:var(--mehta-blue);font-weight:600;text-decoration:none;">Open Full Page ↗</a>
+        <a href="${esc(imgSrc)}" target="_blank" rel="noopener" style="color:var(--mehta-blue);font-weight:600;text-decoration:none;">Open Original Tab ↗</a>
       </div>
     `;
   }
@@ -928,57 +961,6 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
       </div>`;
   }
 
-  function renderExplainerView() {
-    const pilotSteps = [
-      ["Install Hospital Companion locally", "Deploy on Mehta Hospital-controlled server/VM; zero cloud requirement."],
-      ["Connect to approved read-only HMS views", "Verify URI mode=ro + PRAGMA query_only=ON; zero duplicate patient registration."],
-      ["Test patient identification & retrieval", "Confirm sub-second UHID, ward, bed, and doctor lookup across Chetpet & Velappanchavadi."],
-      ["Introduce scanning for a small pilot ward", "Scan directly from the patient's page (Rung 0 + Rung 1 CPU OCR — before turning on AI!)."],
-      ["Test optional AI extraction on hospital documents", "Benchmark candidate local models (5-metric bake-off) and enable verified line-box extraction."],
-      ["Allow staff to review & correct results", "Keep AI Extracted · Needs Review distinct; preserve original extraction + human edit history."],
-      ["Observe time saved before expanding", "Check rung_terminated metrics and clinician retrieval speed before wider hospital rollout."],
-    ];
-
-    els.viewExplainer.innerHTML = `
-      <div class="explainer-wrap">
-        <div class="hero-card">
-          <h1>Mehta Hospital – Hospital Companion</h1>
-          <p style="margin:0;font-size:15.5px;opacity:0.95;max-width:860px;">
-            A calm supporting information layer that brings existing HMS patient details and scanned paper documents together in one organised view — <strong>supporting the hospital without replacing existing software or clinical workflows.</strong>
-          </p>
-        </div>
-
-        <div class="panel" style="padding:20px 22px;">
-          <h2 style="margin:0 0 6px;font-size:17px;color:var(--mehta-blue);">How Patient Information Flows (5 Stages)</h2>
-          <div class="flow-strip">
-            <div class="flow-step"><div class="flow-num">1</div><strong>Existing HMS</strong><div style="font-size:12.5px;color:var(--muted);">Read-only patient identity, admission, ward, bed &amp; doctor.</div></div>
-            <div class="flow-step"><div class="flow-num">2</div><strong>Paper &amp; Reports</strong><div style="font-size:12.5px;color:var(--muted);">Scanned from patient page; immutable original + SHA-256 preserved.</div></div>
-            <div class="flow-step"><div class="flow-num">3</div><strong>Rung 0/1 Organiser</strong><div style="font-size:12.5px;color:var(--muted);">Document type, UHID check &amp; instant SQLite FTS5 search (works with AI Off).</div></div>
-            <div class="flow-step"><div class="flow-num">4</div><strong>Optional AI Layer</strong><div style="font-size:12.5px;color:var(--muted);">Swappable model extracts cited facts with verified line boxes; never diagnoses.</div></div>
-            <div class="flow-step"><div class="flow-num">5</div><strong>One Patient View</strong><div style="font-size:12.5px;color:var(--muted);">Clinicians see history + 1-click jump to original page; corrections audited.</div></div>
-          </div>
-        </div>
-
-        <div class="panel" style="padding:20px 22px;">
-          <h2 style="margin:0 0 12px;font-size:17px;color:var(--mehta-blue);">Interactive 7-Step Local Pilot Rollout (Section 9)</h2>
-          <div class="pilot-list">
-            ${pilotSteps
-              .map(
-                ([title, desc], idx) => `
-              <label class="pilot-item" style="cursor:pointer;">
-                <input type="checkbox" data-pilot-step="${idx + 1}" ${state.pilotStepsDone[idx + 1] ? "checked" : ""} style="margin-top:3px;accent-color:var(--mehta-green);" />
-                <div>
-                  <div style="font-weight:700;font-size:13.5px;">Step ${idx + 1}: ${esc(title)}</div>
-                  <div style="font-size:12.4px;color:var(--muted);margin-top:2px;">${esc(desc)}</div>
-                </div>
-              </label>`
-              )
-              .join("")}
-          </div>
-        </div>
-      </div>`;
-  }
-
   /* Modal Helpers */
   function openModal(title, bodyHtml, submitLabel, onSubmit) {
     els.modalTitle.textContent = title;
@@ -995,16 +977,20 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
 
   /* Actions & Event Delegation */
   document.addEventListener("click", async (ev) => {
-    const t = ev.target.closest("[data-top-view],[data-role],[data-select-pid],[data-subtab],[data-page-btn],[data-action]");
+    const t = ev.target.closest("[data-nav],[data-select-pid],[data-subtab],[data-page-btn],[data-action]");
     if (!t) return;
 
-    if (t.dataset.topView) {
-      state.topView = t.dataset.topView;
-      renderAll();
-      return;
-    }
-    if (t.dataset.role) {
-      state.role = t.dataset.role;
+    if (t.dataset.nav) {
+      if (t.dataset.nav === "directory") {
+        state.topView = "directory";
+      } else if (t.dataset.nav === "queue") {
+        state.topView = "companion";
+        state.role = "nurse";
+        if (state.layoutMode === "doc-full") state.layoutMode = "split";
+      } else {
+        state.topView = "companion";
+        if (state.role === "nurse") state.role = "doctor";
+      }
       renderAll();
       return;
     }
@@ -1033,6 +1019,16 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
     }
 
     const act = t.dataset.action;
+    if (act === "toggle-center-full") {
+      state.layoutMode = state.layoutMode === "center-full" ? "split" : "center-full";
+      renderAll();
+      return;
+    }
+    if (act === "back-to-split") {
+      state.layoutMode = "split";
+      renderAll();
+      return;
+    }
     if (act === "export-fhir-bundle") {
       const p = getPatient(state.selectedPatientId);
       let bundleJson = null;
@@ -1078,6 +1074,7 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
       state.highlightRegionPx = null;
       state.highlightLabel = "";
       state.shaVerifiedBanner = "";
+      if (state.layoutMode === "center-full") state.layoutMode = "split";
       renderAll();
       return;
     }
@@ -1089,6 +1086,7 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
       state.selectedPage = f.source_page || 1;
       state.highlightRegionPx = f.source_region_px || null;
       state.highlightLabel = f.source_region_px ? `${f.label} (${f.coordinate_source})` : `${f.label} (Page Link)`;
+      if (state.layoutMode === "center-full") state.layoutMode = "split";
       renderAll();
       return;
     }
@@ -1451,15 +1449,48 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
     renderPatientDirectory();
   });
 
+  if (els.roleSelect) {
+    els.roleSelect.addEventListener("change", () => {
+      state.role = els.roleSelect.value;
+      state.topView = "companion";
+      if ((state.role === "doctor" || state.role === "nurse") && state.layoutMode === "doc-full") {
+        state.layoutMode = "split";
+      }
+      renderAll();
+    });
+  }
+
+  if (els.btnToggleDocFull) {
+    els.btnToggleDocFull.addEventListener("click", () => {
+      state.layoutMode = state.layoutMode === "doc-full" ? "split" : "doc-full";
+      renderAll();
+    });
+  }
+
+  if (els.btnZoomIn) {
+    els.btnZoomIn.addEventListener("click", () => {
+      state.zoomPct = Math.min(250, state.zoomPct + 25);
+      renderScanDrawer();
+    });
+  }
+
+  if (els.btnZoomOut) {
+    els.btnZoomOut.addEventListener("click", () => {
+      state.zoomPct = Math.max(75, state.zoomPct - 25);
+      renderScanDrawer();
+    });
+  }
+
+  if (els.btnZoomReset) {
+    els.btnZoomReset.addEventListener("click", () => {
+      state.zoomPct = 100;
+      renderScanDrawer();
+    });
+  }
+
   els.filterCampus.addEventListener("change", () => {
     state.campusFilter = els.filterCampus.value;
     renderPatientDirectory();
-  });
-
-  document.addEventListener("change", (ev) => {
-    if (ev.target.dataset && ev.target.dataset.pilotStep) {
-      state.pilotStepsDone[Number(ev.target.dataset.pilotStep)] = ev.target.checked;
-    }
   });
 
   els.modalClose.addEventListener("click", closeModal);
