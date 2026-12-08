@@ -1,0 +1,31 @@
+# Configurable HMS Read-Only Schema Adapter (`hms_field_mapping.toml`)
+# Allows Hospital Companion to connect to Dr. Mehta's existing custom HMS SQL views
+# in 5 minutes WITHOUT changing hospital software — while mapping internally onto
+# universal FHIR R4 / ABDM / NABH standard fields.
+
+[source]
+adapter = "sqlite_readonly_view"        # "sqlite_readonly_view" | "mssql_pyodbc_ro" | "postgres_ro" | "hl7v2_adt_feed"
+patients_view = "hms_patients"
+encounters_view = "hms_encounters"
+
+[patient_columns]
+patient_id = "patient_id"               # e.g. legacy HMS column: "UHID_NO" or "MR_NO"
+full_name = "full_name"                 # e.g. "PAT_FULL_NAME"
+age_display = "age_display"             # e.g. "PAT_AGE_STR"
+sex = "sex"                             # e.g. "GENDER_CD"
+dob = "dob"                             # e.g. "BIRTH_DT" (ISO 8601 YYYY-MM-DD)
+blood_group = "blood_group"             # e.g. "BLD_GRP"
+campus = "campus"                       # "Chetpet" | "Velappanchavadi"
+phone_masked = "phone_masked"           # e.g. "MOB_MASKED"
+known_allergies_hms = "known_allergies_hms"
+abha_address = "abha_address"           # Optional ABDM Health ID
+
+[encounter_columns]
+encounter_id = "encounter_id"           # e.g. "IP_OP_NO"
+department = "department"               # e.g. "DEPT_NAME"
+ward = "ward"                           # e.g. "WARD_DESC"
+room_category = "room_category"         # "General Ward" | "Semi-Private" | "Private AC" | "Deluxe AC" | "PICU" | "Level-III NICU"
+bed = "bed"                             # e.g. "BED_NO"
+assigned_doctor = "assigned_doctor"     # e.g. "PRIMARY_CONSULTANT"
+admission_status = "admission_status"   # "Admitted" | "OP Consultation" | "Discharged"
+icd10_code = "icd10_code"               # Optional ICD-10-CM / WHO ICD-10 code

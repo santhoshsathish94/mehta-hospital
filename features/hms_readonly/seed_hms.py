@@ -1,8 +1,9 @@
-"""Seed temporary fixture representing Dr. Mehta's Hospitals' existing HMS database.
+"""Temporary HMS database fixture grounded in Dr. Mehta's Hospitals' verified public structure.
 
-In production, Hospital Companion never creates or writes to the HMS database; it connects
-to an IT-approved read-only database view. This module creates the local fixture once so
-the application can be evaluated end-to-end with temporary hospital data.
+Uses actual campuses (`Chetpet` Central Campus & `Velappanchavadi` Global Campus),
+actual published inpatient room/ICU categories (`General Ward`, `Semi-Private`,
+`Private AC Room`, `Deluxe AC Room`, `PICU`, `47-Bed Level-III NICU`), actual
+published consultant doctors from `mehtahospital.com`, and standard `ICD-10` / `ABHA` fields.
 """
 from __future__ import annotations
 
@@ -21,7 +22,8 @@ CREATE TABLE IF NOT EXISTS hms_patients (
     blood_group TEXT NOT NULL,
     campus TEXT NOT NULL,
     phone_masked TEXT NOT NULL,
-    known_allergies_hms TEXT NOT NULL
+    known_allergies_hms TEXT NOT NULL,
+    abha_address TEXT
 );
 
 CREATE TABLE IF NOT EXISTS hms_encounters (
@@ -29,12 +31,14 @@ CREATE TABLE IF NOT EXISTS hms_encounters (
     patient_id TEXT NOT NULL REFERENCES hms_patients(patient_id),
     department TEXT NOT NULL,
     ward TEXT NOT NULL,
+    room_category TEXT NOT NULL,
     bed TEXT NOT NULL,
     assigned_doctor TEXT NOT NULL,
     admission_status TEXT NOT NULL,
     admitted_at TEXT NOT NULL,
     discharged_at TEXT,
-    visit_reason_hms TEXT NOT NULL
+    visit_reason_hms TEXT NOT NULL,
+    icd10_code TEXT NOT NULL
 );
 """
 
@@ -49,7 +53,8 @@ HMS_PATIENTS_SEED: List[Tuple] = [
         "O+",
         "Chetpet",
         "+91 98401 •••42",
-        "Ibuprofen (mild GI intolerance)",
+        "Ibuprofen (mild GI intolerance — SNOMED 293619002)",
+        "aarav.subramanian@abdm",
     ),
     (
         "MH-014902",
@@ -60,7 +65,8 @@ HMS_PATIENTS_SEED: List[Tuple] = [
         "B+",
         "Chetpet",
         "+91 94442 •••18",
-        "Sulfonamides (rash)",
+        "Sulfonamides (cutaneous rash — SNOMED 91939003)",
+        "lakshmi.narayanan64@abdm",
     ),
     (
         "MH-014940",
@@ -72,6 +78,7 @@ HMS_PATIENTS_SEED: List[Tuple] = [
         "Chetpet",
         "+91 98845 •••71",
         "No known drug allergies",
+        "kavya.raghavan@abdm",
     ),
     (
         "MH-014788",
@@ -80,9 +87,34 @@ HMS_PATIENTS_SEED: List[Tuple] = [
         "Male",
         "2026-03-29",
         "O+",
-        "Velappanchavadi",
+        "Chetpet",
         "+91 97909 •••63",
         "No known drug allergies",
+        None,
+    ),
+    (
+        "MH-015018",
+        "Arjun Venkatesan",
+        "9 yrs",
+        "Male",
+        "2016-10-05",
+        "A1+",
+        "Chetpet",
+        "+91 98407 •••31",
+        "Avoid NSAIDs (thrombocytopenia precaution)",
+        "arjun.v2016@abdm",
+    ),
+    (
+        "MH-015027",
+        "Gopalakrishnan R.",
+        "58 yrs",
+        "Male",
+        "1967-05-18",
+        "O+",
+        "Velappanchavadi",
+        "+91 94450 •••92",
+        "No known drug allergies",
+        "gopalakrishnan.r@abdm",
     ),
     (
         "MH-014611",
@@ -94,6 +126,7 @@ HMS_PATIENTS_SEED: List[Tuple] = [
         "Chetpet",
         "+91 98410 •••05",
         "Tramadol (nausea)",
+        "sundararajan.v@abdm",
     ),
     (
         "MH-015004",
@@ -104,7 +137,8 @@ HMS_PATIENTS_SEED: List[Tuple] = [
         "B+",
         "Velappanchavadi",
         "+91 99620 •••89",
-        "House dust mites (environmental)",
+        "House dust mites (environmental trigger)",
+        None,
     ),
 ]
 
@@ -114,73 +148,113 @@ HMS_ENCOUNTERS_SEED: List[Tuple] = [
         "ENC-2026-8841",
         "MH-014825",
         "Pediatric",
-        "Pediatric Ward B",
+        "Pediatric Inpatient Block B",
+        "Semi-Private (Twin Sharing)",
         "B-12",
-        "Dr. Kumar",
+        "Dr. Premkumar L K (Dr. Kumar)",
         "Admitted",
         "2026-04-12T08:30:00",
         None,
-        "Acute febrile illness with lower respiratory tract symptoms",
+        "Acute febrile lower respiratory tract illness — IV hydration & monitoring",
+        "J20.9",
     ),
     (
         "ENC-2026-8859",
         "MH-014902",
         "Cardiology",
-        "Cardiology Step-Down",
+        "Cardiac Step-Down Unit",
+        "Private AC Room",
         "C-04",
-        "Dr. Meenakshi Sundaram",
+        "Dr. Naveen Raja R",
         "Admitted",
         "2026-04-12T09:15:00",
         None,
-        "Blood pressure optimisation & exertional dyspnoea evaluation",
+        "Hypertensive heart evaluation & exertional dyspnoea workup",
+        "I10",
     ),
     (
         "ENC-2026-8872",
         "MH-014940",
         "Obstetrics & Gynecology",
-        "Maternity Ward M",
+        "Savitha Ben Maternity Wing",
+        "Deluxe AC Room",
         "M-08",
-        "Dr. Priya Venkatesh",
+        "Dr. Premalatha R",
         "Admitted",
         "2026-04-12T10:40:00",
         None,
-        "36-week antenatal inpatient fetal monitoring",
+        "36-week third-trimester antenatal fetal surveillance",
+        "Z34.83",
     ),
     (
         "ENC-2026-8790",
         "MH-014788",
         "Neonatology (NICU)",
-        "Level-III NICU",
+        "47-Bed Level-III NICU",
+        "Level-III NICU (47 Beds)",
         "N-03",
-        "Dr. Senthil Nathan",
+        "Dr. Lakshmi V",
         "Admitted",
         "2026-04-10T18:10:00",
         None,
-        "Neonatal unconjugated hyperbilirubinaemia post phototherapy",
+        "Neonatal unconjugated hyperbilirubinaemia post LED phototherapy",
+        "P59.9",
+    ),
+    (
+        "ENC-2026-8911",
+        "MH-015018",
+        "PICU",
+        "Pediatric Intensive Care Unit",
+        "Pediatric Intensive Care Unit (PICU)",
+        "PICU-02",
+        "Dr. Sasidaran K",
+        "Admitted",
+        "2026-04-12T13:50:00",
+        None,
+        "Pediatric dengue with warning signs — serial PCV & fluid titration",
+        "A97.1",
+    ),
+    (
+        "ENC-2026-8924",
+        "MH-015027",
+        "Internal Medicine & Diabetology",
+        "Global Campus Medical Wing",
+        "Private AC Room",
+        "V-14",
+        "Dr. Rose Raichel M",
+        "Admitted",
+        "2026-04-12T08:15:00",
+        None,
+        "Type 2 diabetes glycemic optimisation & blood pressure review",
+        "E11.65",
     ),
     (
         "ENC-2026-8615",
         "MH-014611",
         "Orthopedics",
-        "Ortho Inpatient Unit",
+        "Orthopedics & Trauma Ward",
+        "General Ward",
         "OR-06",
-        "Dr. Arvind Rajagopal",
+        "Dr. Navin Balasubramanian",
         "Discharged",
         "2026-04-07T14:00:00",
         "2026-04-10T15:30:00",
-        "Right tibial shaft fracture — interlocking nailing follow-up",
+        "Closed interlocking nailing of right tibial shaft fracture",
+        "S82.201A",
     ),
     (
         "ENC-2026-8903",
         "MH-015004",
-        "Pediatric OP",
-        "Outpatient Block 2",
+        "Pediatrics",
+        "Global Campus Pediatric OPD",
+        "OP Consultation",
         "OP-04",
-        "Dr. Kumar",
+        "Dr. Manoj Kumar D",
         "OP Consultation",
         "2026-04-12T13:00:00",
         None,
-        "Episodic wheeze review & spacer technique check",
+        "Episodic viral/dust-triggered wheeze & valved spacer review",
+        "J45.20",
     ),
 ]
 
@@ -193,11 +267,11 @@ def ensure_hms_seeded(hms_db_path: Path) -> Path:
         cur = conn.execute("SELECT COUNT(*) FROM hms_patients")
         if cur.fetchone()[0] == 0:
             conn.executemany(
-                "INSERT INTO hms_patients VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO hms_patients VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 HMS_PATIENTS_SEED,
             )
             conn.executemany(
-                "INSERT INTO hms_encounters VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO hms_encounters VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 HMS_ENCOUNTERS_SEED,
             )
             conn.commit()
