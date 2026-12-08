@@ -934,15 +934,285 @@ mark {
   border-radius: 3px;
 }
 
-@media (max-width: 1100px) {
-  html, body, .app-shell {
-    height: auto;
-    overflow: auto;
+.mobile-only-inline,
+.mobile-back-bar,
+.mobile-bottom-nav {
+  display: none;
+}
+
+.desktop-only-inline {
+  display: inline-flex;
+}
+
+/* =========================================================================
+   Mobile & Small-Tablet Responsive Drill-Down (<= 900px)
+   Single-Screen Real-Estate Discipline:
+     1. data-mobile-stage="list"     -> ONLY Patient Search & List
+     2. data-mobile-stage="summary"  -> ONLY Patient Details & Summary
+     3. data-mobile-stage="document" -> ONLY Full-Screen Document Viewer
+   ========================================================================= */
+@media (max-width: 900px) {
+  :root {
+    --header-h: 48px;
+    --mnav-h: 54px;
   }
+
+  .desktop-only-inline,
+  .header-nav,
+  .hms-desktop-pill,
+  .role-lbl {
+    display: none !important;
+  }
+
+  .mobile-only-inline {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .topbar-left {
+    gap: 8px;
+  }
+
+  .logo-plate {
+    padding: 2px 6px;
+  }
+
+  .brand-logo {
+    height: 23px;
+  }
+
+  .app-name {
+    font-size: 13px;
+    border-right: none;
+    padding-right: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 440px) {
+    .app-name {
+      display: none;
+    }
+  }
+
+  .role-select-wrap {
+    padding: 3px 6px;
+  }
+
+  .role-select {
+    font-size: 12px;
+  }
+
+  .header-pill {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+
+  /* Leave room for fixed 54px bottom nav (except in full-screen document stage) */
+  .app-shell {
+    height: calc(100dvh - var(--header-h) - var(--mnav-h));
+    width: 100%;
+  }
+
+  body.mobile-doc-fullscreen .app-shell {
+    height: calc(100dvh - var(--header-h));
+  }
+
+  body.mobile-doc-fullscreen .mobile-bottom-nav {
+    display: none !important;
+  }
+
+  .workstation,
   .workstation.split-mode,
   .workstation.center-full-mode,
   .workstation.doc-full-mode {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+
+  /* Stage 1: ONLY Find Patient List */
+  .workstation[data-mobile-stage="list"] .pane-patients {
+    display: flex !important;
+    width: 100%;
+    height: 100%;
+    border-right: none;
+  }
+  .workstation[data-mobile-stage="list"] .pane-center,
+  .workstation[data-mobile-stage="list"] .pane-viewer {
+    display: none !important;
+  }
+
+  /* Stage 2: ONLY Patient Summary & Details */
+  .workstation[data-mobile-stage="summary"] .pane-center {
+    display: block !important;
+    width: 100%;
+    height: 100%;
+    border-right: none;
+  }
+  .workstation[data-mobile-stage="summary"] .pane-patients,
+  .workstation[data-mobile-stage="summary"] .pane-viewer {
+    display: none !important;
+  }
+
+  /* Stage 3: ONLY Full-Screen Document Viewer & Enlarger */
+  .workstation[data-mobile-stage="document"] .pane-viewer {
+    display: flex !important;
+    width: 100%;
+    height: 100%;
+  }
+  .workstation[data-mobile-stage="document"] .pane-patients,
+  .workstation[data-mobile-stage="document"] .pane-center {
+    display: none !important;
+  }
+
+  /* Mobile Sticky Back Bar at Top of Summary Page */
+  .mobile-back-bar {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #F4F9FD;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .patient-item {
+    padding: 11px 12px;
+    border-bottom: 1px solid #EEF3F8;
+    border-radius: 8px;
+  }
+
+  .patient-banner {
+    padding: 12px 14px;
+  }
+
+  .pb-name {
+    font-size: 17px;
+  }
+
+  .pb-ident {
+    font-size: 11.8px;
+    gap: 4px 8px;
+  }
+
+  .hms-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 9px 11px;
+    margin-top: 10px;
+  }
+
+  .hms-kv-val {
+    font-size: 12.2px;
+  }
+
+  .subbar {
+    padding: 8px 12px;
+  }
+
+  .segmented {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .seg-btn {
+    flex: 1;
+    white-space: nowrap;
+    text-align: center;
+    padding: 6px 8px;
+    font-size: 11.6px;
+  }
+
+  .patient-body {
+    padding: 12px 14px 24px;
+    gap: 12px;
+  }
+
+  .facts-grid {
     grid-template-columns: 1fr;
-    height: auto;
+  }
+
+  .doc-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .info-banner {
+    margin: 10px 12px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 9px 12px;
+  }
+
+  /* Mobile Document Viewer Toolbar */
+  .viewer-toolbar {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .viewer-title-wrap {
+    flex: 1 1 140px;
+  }
+
+  .scan-stage {
+    padding: 8px 8px 14px;
+  }
+
+  .directory-scroll {
+    padding: 12px 12px 24px;
+  }
+
+  .hero-card {
+    padding: 16px 16px;
+  }
+
+  .hero-card h1 {
+    font-size: 17.5px;
+  }
+
+  /* Mobile Fixed Bottom Navigation Bar */
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--mnav-h);
+    background: #FFFFFF;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    z-index: 50;
+    box-shadow: 0 -2px 10px rgba(20, 33, 50, 0.06);
+  }
+
+  .mnav-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 2px;
+  }
+
+  .mnav-btn.active {
+    color: var(--header-bg);
+    font-weight: 700;
   }
 }
