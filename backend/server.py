@@ -234,6 +234,14 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                 return False
             return True
         def _send_json(self, obj: Any, status: int = 200) -> None:
+            if status >= 400 and getattr(self, "command", "") == "POST" and not getattr(self, "_body_consumed", False):
+                try:
+                    cl = int(self.headers.get("Content-Length") or "0")
+                    if 0 < cl <= 65536:
+                        _ = self.rfile.read(cl)
+                    self._body_consumed = True
+                except Exception:
+                    pass
             raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -285,6 +293,7 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
             if length < 0 or length > MAX_POST_BYTES:
                 raise OverflowError("Request payload exceeds 10 MB limit")
             raw = self.rfile.read(length) if length > 0 else b"{}"
+            self._body_consumed = True
             try:
                 parsed = json.loads(raw.decode("utf-8"))
             except Exception as exc:

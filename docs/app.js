@@ -23,8 +23,9 @@
     campusFilter: "all",
     ftsHits: [],
     shaVerifiedBanner: "",
-    layoutMode: "split", // "split" | "center-full" | "doc-full" (desktop)
-    mobileStage: "list", // "list" | "summary" | "document" (mobile <= 900px)
+    layoutMode: "split", // "split" | "center-full" | "doc-full" (desktop >= 1221px)
+    tabletPane: "summary", // "summary" | "document" (tablet 681px - 1220px)
+    mobileStage: "list", // "list" | "summary" | "document" (phone <= 680px)
     zoomPct: 100,
     data: null,
   };
@@ -183,14 +184,22 @@
     }
   }
 
-  function isMobileViewport() {
-    return window.matchMedia && window.matchMedia("(max-width: 900px)").matches;
+  function isPhoneViewport() {
+    return window.matchMedia && window.matchMedia("(max-width: 680px)").matches;
+  }
+
+  function isTabletViewport() {
+    return window.matchMedia && window.matchMedia("(min-width: 681px) and (max-width: 1220px)").matches;
   }
 
   function setMobileStage(nextStage, pushHist) {
     state.mobileStage = nextStage;
-    if (pushHist && isMobileViewport() && window.history && window.history.pushState) {
-      window.history.pushState({ mobileStage: nextStage, topView: state.topView }, "");
+    state.tabletPane = nextStage === "document" ? "document" : "summary";
+    if (pushHist && (isPhoneViewport() || isTabletViewport()) && window.history && window.history.pushState) {
+      window.history.pushState(
+        { mobileStage: state.mobileStage, tabletPane: state.tabletPane, topView: state.topView },
+        ""
+      );
     }
   }
 
@@ -212,9 +221,11 @@
     if (els.mtabDirectory) els.mtabDirectory.classList.toggle("active", isDir);
 
     els.viewCompanion.dataset.mobileStage = state.mobileStage;
+    els.viewCompanion.dataset.tabletPane =
+      state.role === "doctor" || state.role === "nurse" ? state.tabletPane : "summary";
     document.body.classList.toggle(
       "mobile-doc-fullscreen",
-      !isDir && state.mobileStage === "document"
+      !isDir && isPhoneViewport() && state.mobileStage === "document"
     );
 
     els.viewCompanion.hidden = isDir;
@@ -406,6 +417,9 @@
           <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn btn-enlarge desktop-only-inline" data-action="toggle-center-full" title="Expand Patient Details &amp; Summary to full width or return to Split View">
               ${state.layoutMode === "center-full" ? "⤡ Show Document Viewer" : "⤢ Full Width"}
+            </button>
+            <button type="button" class="btn btn-enlarge tablet-open-doc-btn" data-action="tablet-open-doc" title="Open selected patient document in viewer">
+              View Document →
             </button>
             <button type="button" class="btn" data-action="export-fhir-bundle" title="Preview or export HL7 FHIR R4 / NRCeS ABDM Patient Bundle">
               FHIR R4 Bundle
@@ -812,8 +826,9 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
 
   function renderScanDrawer() {
     if (state.role !== "doctor" && state.role !== "nurse") return;
-    if (!isMobileViewport() && state.layoutMode === "center-full") return;
-    if (isMobileViewport() && state.mobileStage !== "document") return;
+    if (!isPhoneViewport() && !isTabletViewport() && state.layoutMode === "center-full") return;
+    if (isPhoneViewport() && state.mobileStage !== "document") return;
+    if (isTabletViewport() && state.tabletPane !== "document") return;
 
     const doc = getDoc(state.selectedDocId);
     if (!doc) {
@@ -829,8 +844,13 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
     const pages = doc.scan_pages || [doc.scan_path];
     const pageIdx = Math.max(0, Math.min(state.selectedPage - 1, pages.length - 1));
     const imgSrc = pages[pageIdx];
-    const mobileBasePx = Math.max(290, Math.min((window.innerWidth || 380) - 24, 560));
-    const basePx = isMobileViewport() ? mobileBasePx : (state.layoutMode === "doc-full" ? 780 : 440);
+    const winW = window.innerWidth || 1280;
+    let basePx = state.layoutMode === "doc-full" ? 780 : 440;
+    if (isPhoneViewport()) {
+      basePx = Math.max(280, Math.min(winW - 24, 560));
+    } else if (isTabletViewport()) {
+      basePx = Math.max(420, Math.min(winW - 296, 760));
+    }
     const widthPx = Math.round((basePx * state.zoomPct) / 100);
 
     let overlaySvg = "";
@@ -1077,6 +1097,11 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
     }
     if (act === "mobile-back-summary") {
       setMobileStage("summary", false);
+      renderAll();
+      return;
+    }
+    if (act === "tablet-open-doc") {
+      setMobileStage("document", true);
       renderAll();
       return;
     }
@@ -1521,21 +1546,28 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
       if ((state.role === "doctor" || state.role === "nurse") && state.layoutMode === "doc-full") {
         state.layoutMode = "split";
       }
-      if (isMobileViewport()) {
+      if (isPhoneViewport() || isTabletViewport()) {
         setMobileStage("summary", true);
       }
       renderAll();
     });
   }
 
+  window.addEventListener("resize", () => {
+    renderAll();
+  });
+
   window.addEventListener("popstate", (ev) => {
     if (ev.state && ev.state.mobileStage) {
       state.mobileStage = ev.state.mobileStage;
+      state.tabletPane = ev.state.tabletPane || (ev.state.mobileStage === "document" ? "document" : "summary");
       if (ev.state.topView) state.topView = ev.state.topView;
-    } else if (state.mobileStage === "document") {
+    } else if (state.mobileStage === "document" || state.tabletPane === "document") {
       state.mobileStage = "summary";
+      state.tabletPane = "summary";
     } else {
       state.mobileStage = "list";
+      state.tabletPane = "summary";
     }
     renderAll();
   });

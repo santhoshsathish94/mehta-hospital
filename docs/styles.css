@@ -935,6 +935,8 @@ mark {
 }
 
 .mobile-only-inline,
+.back-summary-btn,
+.tablet-open-doc-btn,
 .mobile-back-bar,
 .mobile-bottom-nav {
   display: none;
@@ -944,14 +946,101 @@ mark {
   display: inline-flex;
 }
 
+/* Compact Laptop Tuning (1221px – 1380px): keep 3 panes comfortable */
+@media (min-width: 1221px) and (max-width: 1380px) {
+  :root {
+    --left-rail-w: 272px;
+  }
+  .workstation.split-mode {
+    grid-template-columns: var(--left-rail-w) minmax(0, 1.12fr) minmax(380px, 0.88fr);
+  }
+  .hms-desktop-pill,
+  .role-lbl {
+    display: none !important;
+  }
+}
+
 /* =========================================================================
-   Mobile & Small-Tablet Responsive Drill-Down (<= 900px)
+   Tier 2: Tablet Portrait & Tablet Landscape (681px – 1220px)
+   2-Pane Master–Detail Real-Estate Discipline:
+     • Left (256px fixed): Find Patient Search & List (always visible)
+     • Right (1fr): Active Detail Pane — flips cleanly between
+       Patient Summary (default) and Document Viewer & Enlarger!
+   ========================================================================= */
+@media (min-width: 681px) and (max-width: 1220px) {
+  :root {
+    --header-h: 50px;
+    --left-rail-w: 256px;
+  }
+
+  .desktop-only-inline,
+  .hms-desktop-pill,
+  .role-lbl {
+    display: none !important;
+  }
+
+  .back-summary-btn,
+  .tablet-open-doc-btn {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    height: 26px;
+  }
+
+  .app-name {
+    font-size: 13.8px;
+  }
+
+  @media (max-width: 860px) {
+    .app-name {
+      display: none;
+    }
+  }
+
+  .nav-link {
+    padding: 5px 9px;
+    font-size: 12.2px;
+  }
+
+  .workstation,
+  .workstation.split-mode,
+  .workstation.center-full-mode,
+  .workstation.doc-full-mode {
+    grid-template-columns: var(--left-rail-w) minmax(0, 1fr) !important;
+  }
+
+  /* Tablet Default / Summary Stage: Left Rail + Full Right Summary */
+  .workstation:not([data-tablet-pane="document"]) .pane-center {
+    display: block !important;
+    border-right: none;
+  }
+  .workstation:not([data-tablet-pane="document"]) .pane-viewer {
+    display: none !important;
+  }
+
+  /* Tablet Document Stage: Left Rail + Full Right Document Viewer & Enlarger */
+  .workstation[data-tablet-pane="document"] .pane-viewer {
+    display: flex !important;
+  }
+  .workstation[data-tablet-pane="document"] .pane-center {
+    display: none !important;
+  }
+}
+
+/* =========================================================================
+   Tier 1: Phones (<= 680px: 320px, 360px, 390px, 430px)
    Single-Screen Real-Estate Discipline:
      1. data-mobile-stage="list"     -> ONLY Patient Search & List
      2. data-mobile-stage="summary"  -> ONLY Patient Details & Summary
      3. data-mobile-stage="document" -> ONLY Full-Screen Document Viewer
    ========================================================================= */
-@media (max-width: 900px) {
+@media (max-width: 680px) {
   :root {
     --header-h: 48px;
     --mnav-h: 54px;
@@ -964,7 +1053,8 @@ mark {
     display: none !important;
   }
 
-  .mobile-only-inline {
+  .mobile-only-inline,
+  .back-summary-btn {
     display: inline-flex;
   }
 
@@ -993,7 +1083,7 @@ mark {
     text-overflow: ellipsis;
   }
 
-  @media (max-width: 440px) {
+  @media (max-width: 480px) {
     .app-name {
       display: none;
     }
