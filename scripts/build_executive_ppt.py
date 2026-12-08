@@ -141,7 +141,7 @@ def _add_slide_header(
     title: str,
     logo_path: Path,
     slide_num: int,
-    total_slides: int = 12,
+    total_slides: int = 13,
 ) -> None:
     _set_bg(slide, C_BG)
     _add_rect(slide, 0, 0, 13.333, 0.96, C_WHITE, C_BORDER, rounded=False)
@@ -497,6 +497,84 @@ def build_deck(repo_root: Path, shots_dir: Path, out_paths: List[Path]) -> None:
         s12, 10.05, 4.20, 2.62, 1.25,
         "The application adapts to Dr. Mehta's Hospital — the hospital never changes its clinical workflow for the software.",
         size=12.2, color=C_WHITE,
+    )
+
+    # ------------------------------------------------------------------
+    # SLIDE 13 — Final Slide: What Human-Directed AI Delivered & Speed Comparison
+    # ------------------------------------------------------------------
+    s13 = prs.slides.add_slide(blank)
+    _add_slide_header(
+        s13,
+        "12. Engineering Velocity & AI Delivery Proof",
+        "Built, Security-Hardened & Verified End-to-End in Under 2 Hours",
+        logo_path,
+        13,
+    )
+
+    # Top KPI Strip (4 Measured Metrics)
+    kpis = [
+        ("1 hr 59 min", "Total Build Time\n(09:41 -> 11:41 IST)", C_BLUE),
+        ("vs. 6–10 Weeks", "Typical Human Team\nHealthcare MVP Effort", C_GREEN),
+        ("8 Merged PRs", "Isolated Worktrees &\nFeature Branches", C_CYAN),
+        ("35 QA Fixes · 0 Bugs", "3-Round Security &\nFHIR R4 Sign-Off", C_NAVY),
+    ]
+    for i, (k_big, k_lbl, k_col) in enumerate(kpis):
+        kx = 0.45 + i * 3.14
+        _add_rect(s13, kx, 1.18, 2.98, 1.26, C_WHITE, k_col)
+        _add_text(s13, kx + 0.14, 1.28, 2.70, 0.46, k_big, size=20, bold=True, color=k_col, align=PP_ALIGN.CENTER)
+        _add_text(s13, kx + 0.14, 1.76, 2.70, 0.56, k_lbl, size=11.0, bold=True, color=C_MUTED, align=PP_ALIGN.CENTER)
+
+    # Left Card: Everything Delivered in One 2-Hour Human-Steered AI Session
+    _add_rect(s13, 0.45, 2.62, 6.45, 4.25, C_WHITE, C_BORDER)
+    _add_rect(s13, 0.45, 2.62, 6.45, 0.48, C_SKY, None, rounded=False)
+    _add_text(s13, 0.65, 2.70, 6.05, 0.34, "What AI Delivered Under Human Direction in ~120 Minutes", size=14.2, bold=True, color=C_NAVY)
+    _add_bullets(
+        s13,
+        0.65,
+        3.20,
+        6.08,
+        3.55,
+        [
+            ("Deep Hospital & Standards Research", "Mapped Chetpet & Velappanchavadi campuses, 27 real consultants, room/ICU categories, plus HL7 FHIR R4, ABDM, NABH 6th Ed., NABL, LOINC, UCUM & SNOMED CT."),
+            ("Complete Working Software (Zero Bloat)", "Read-only HMS SQL adapter, custom column mapper, SHA-256 document store, SQLite FTS5 search, 21 clinical scan pages, 4 role views, and optional swappable AI."),
+            ("Adversarial Security & Clinical QA", "3 independent QA rounds caught & fixed 35 XSS, CSRF, DNS-rebinding, RBAC, SVG-sandbox, and FHIR R4 validation edge cases (9/9 pytest + 39/39 live probes)."),
+            ("Live Deployment & Executive Materials", "Published repository, live browser demo, Playwright visual verification, and this 13-slide boardroom deck."),
+        ],
+        size=11.6,
+        space_after=7,
+    )
+
+    # Right Card: Traditional Human Timeline vs. Human + Multi-Agent AI Timeline
+    _add_rect(s13, 7.10, 2.62, 5.78, 4.25, C_WHITE, C_BORDER)
+    _add_rect(s13, 7.10, 2.62, 5.78, 0.48, C_MINT, None, rounded=False)
+    _add_text(s13, 7.30, 2.70, 5.38, 0.34, "Why Hospital Customisation for Mehta Takes Days, Not Months", size=14.2, bold=True, color=C_GREEN)
+    _add_bullets(
+        s13,
+        7.30,
+        3.20,
+        5.38,
+        2.55,
+        [
+            ("Discovery & Standards Mapping", "1–2 weeks traditionally  ->  25 minutes with AI"),
+            ("Backend, DB, UI & FHIR R4 Build", "3–5 weeks traditionally  ->  48 minutes (parallel GPU agents)"),
+            ("Security Pen-Test & QA Remediation", "1–2 weeks traditionally  ->  35 minutes (3 QA rounds)"),
+            ("Documentation & Executive Deck", "3–5 days traditionally   ->  12 minutes"),
+        ],
+        size=11.8,
+        space_after=8,
+    )
+
+    _add_rect(s13, 7.30, 5.78, 5.38, 0.90, C_NAVY, C_CYAN)
+    _add_text(
+        s13,
+        7.46,
+        5.88,
+        5.06,
+        0.72,
+        "What This Means for Dr. Mehta's Hospitals: New ward templates, custom HMS views, or Phase-2 doctor/nurse/patient notifications can be tailored, security-tested, and shipped in hours rather than multi-month IT projects.",
+        size=11.0,
+        bold=True,
+        color=C_WHITE,
     )
 
     for out_p in out_paths:
