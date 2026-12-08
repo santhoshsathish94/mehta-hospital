@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1040" width="800" height="1040">
+<rect width="800" height="1040" fill="#FCFDFF"/>
+<rect x="18" y="18" width="764" height="1004" rx="10" fill="#FFFFFF" stroke="#CE2029" stroke-width="2"/>
+<rect x="18" y="18" width="764" height="76" rx="10" fill="#CE2029"/>
+<circle cx="52" cy="56" r="16" fill="#89C53F"/>
+<path d="M52 45 v22 M41 56 h22" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+<text x="80" y="50" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">DR. MEHTA'S BIOCHEMISTRY LAB · BATCH SCANNER ALERT: HEADER UHID MISMATCH</text>
+<text x="80" y="74" fill="#DEF2FF" font-family="Segoe UI, Arial, sans-serif" font-size="13">Unmatched Paper Lab Slip — HbA1c &amp; Fasting Lipid Panel (UHID MH-014902 Printed on Header) · Page 1 of 1</text>
+<rect x="36" y="112" width="728" height="54" rx="8" fill="#FFF1F2" stroke="#CE2029" stroke-opacity="0.35"/>
+<text x="52" y="144" fill="#142132" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600">PRINTED SLIP HEADER: UHID MH-014902 | Lakshmi Narayanan | 62y Female | Cardiology Bed C-04</text>
+<text x="52" y="192" fill="#54595F" font-family="Segoe UI, Arial, sans-serif" font-size="12">Document ID: DOC-MH014825-12  |  Type: Laboratory Report  |  Captured: 2026-04-12T17:42:00 by Batch Tray Scanner #2</text>
+<rect x="48" y="270" width="704" height="228" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+<text x="64" y="298" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Biochemistry Values on Scanned Slip</text>
+<text id="L01" data-line-id="L01" data-bbox-px="60,312,680,24" data-handwritten="0" x="66" y="328" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">HbA1c (HPLC)           : 7.6 %    [H]   (Target &lt; 7.0 %)</text>
+<text id="L02" data-line-id="L02" data-bbox-px="60,340,680,24" data-handwritten="0" x="66" y="356" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">LDL Cholesterol        : 118 mg/dL      |   Triglycerides: 162 mg/dL</text>
+<rect x="48" y="561" width="704" height="187" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+<text x="64" y="589" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Companion Association Flag</text>
+<text id="L03" data-line-id="L03" data-bbox-px="60,603,680,24" data-handwritten="0" x="66" y="619" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">Scanned inside MH-014825 batch folder, but slip text identifies UHID MH-014902 (Lakshmi Narayanan).</text>
+<text id="L04" data-line-id="L04" data-bbox-px="60,631,680,24" data-handwritten="0" x="66" y="647" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">Held out of Aarav Subramanian's verified summary — awaiting 1-click staff re-link to MH-014902.</text>
+<text x="48" y="996" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Original Hospital Document Preserved Unmodified · Hospital Companion Local Store (Read-Only Source View)</text>
+</svg>

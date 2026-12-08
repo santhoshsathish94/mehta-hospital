@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1040" width="800" height="1040">
+<rect width="800" height="1040" fill="#FCFDFF"/>
+<rect x="18" y="18" width="764" height="1004" rx="10" fill="#FFFFFF" stroke="#3072C9" stroke-width="2"/>
+<rect x="18" y="18" width="764" height="76" rx="10" fill="#3072C9"/>
+<circle cx="52" cy="56" r="16" fill="#89C53F"/>
+<path d="M52 45 v22 M41 56 h22" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+<text x="80" y="50" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">DR. MEHTA'S CARDIOLOGY STEP-DOWN · MEDICATION SHEET</text>
+<text x="80" y="74" fill="#DEF2FF" font-family="Segoe UI, Arial, sans-serif" font-size="13">Cardiology &amp; Diabetology Inpatient Medication Chart · Page 1 of 1</text>
+<rect x="36" y="112" width="728" height="54" rx="8" fill="#DEF2FF" stroke="#3072C9" stroke-opacity="0.35"/>
+<text x="52" y="144" fill="#142132" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600">UHID: MH-014902 | Lakshmi Narayanan | 62y Female | Allergy: Sulfonamides</text>
+<text x="52" y="192" fill="#54595F" font-family="Segoe UI, Arial, sans-serif" font-size="12">Document ID: DOC-MH014902-02  |  Type: Prescription  |  Captured: 2026-04-12T10:30:00 by Cardiology Ward Nurse</text>
+<rect x="48" y="270" width="704" height="270" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+<text x="64" y="298" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Current Inpatient Regimen</text>
+<text id="L01" data-line-id="L01" data-bbox-px="60,312,680,24" data-handwritten="1" x="66" y="328" fill="#1B365D" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', Georgia, serif" font-size="13.5">1. Tab. Telmisartan 40 mg PO OD (BP today 136/82 mmHg)</text>
+<text id="L02" data-line-id="L02" data-bbox-px="60,340,680,24" data-handwritten="1" x="66" y="356" fill="#1B365D" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', Georgia, serif" font-size="13.5">2. Tab. Rosuvastatin 20 mg + Aspirin 75 mg PO HS</text>
+<text id="L03" data-line-id="L03" data-bbox-px="60,368,680,24" data-handwritten="1" x="66" y="384" fill="#1B365D" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', Georgia, serif" font-size="13.5">3. Tab. Metformin SR 500 mg BD + Empagliflozin 10 mg OD</text>
+<text x="48" y="996" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Original Hospital Document Preserved Unmodified · Hospital Companion Local Store (Read-Only Source View)</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1040" width="800" height="1040">
+<rect width="800" height="1040" fill="#FCFDFF"/>
+<rect x="18" y="18" width="764" height="1004" rx="10" fill="#FFFFFF" stroke="#3072C9" stroke-width="2"/>
+<rect x="18" y="18" width="764" height="76" rx="10" fill="#3072C9"/>
+<circle cx="52" cy="56" r="16" fill="#89C53F"/>
+<path d="M52 45 v22 M41 56 h22" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+<text x="80" y="50" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">DR. MEHTA'S HOSPITALS · CHETPET · PEDIATRIC INPATIENT UNIT</text>
+<text x="80" y="74" fill="#DEF2FF" font-family="Segoe UI, Arial, sans-serif" font-size="13">Pediatric Initial Assessment &amp; Triage Sheet · Page 2 of 2</text>
+<rect x="36" y="112" width="728" height="54" rx="8" fill="#DEF2FF" stroke="#3072C9" stroke-opacity="0.35"/>
+<text x="52" y="144" fill="#142132" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600">UHID: MH-014825 | Aarav Subramanian | 7y Male | Ward: Pediatric B | Bed: B-12 | Dr. Kumar</text>
+<text x="52" y="192" fill="#54595F" font-family="Segoe UI, Arial, sans-serif" font-size="12">Document ID: DOC-MH014825-01  |  Type: Initial Assessment  |  Captured: 2026-04-12T08:42:00 by Staff Nurse Revathi S.</text>
+<rect x="48" y="249" width="704" height="312" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+<text x="64" y="277" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">4-Hourly Pediatric Nursing Observation Chart — Page 2</text>
+<text id="L01" data-line-id="L01" data-bbox-px="60,291,680,24" data-handwritten="1" x="66" y="307" fill="#1B365D" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', Georgia, serif" font-size="13.5">08:30  |  Temp 38.9 °C  |  HR 112 bpm  |  RR 26/min  |  SpO2 97% RA  |  Oral sips tolerated</text>
+<text id="L02" data-line-id="L02" data-bbox-px="60,319,680,24" data-handwritten="1" x="66" y="335" fill="#1B365D" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', Georgia, serif" font-size="13.5">12:30  |  Temp 38.1 °C  |  HR 104 bpm  |  RR 24/min  |  SpO2 98% RA  |  Post Paracetamol 7 mL</text>
+<text id="L03" data-line-id="L03" data-bbox-px="60,347,680,24" data-handwritten="1" x="66" y="363" fill="#1B365D" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', Georgia, serif" font-size="13.5">16:30  |  Temp 37.6 °C  |  HR 98 bpm   |  RR 22/min  |  SpO2 99% RA  |  Playful, good urine output</text>
+<rect x="48" y="613" width="704" height="156" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+<text x="64" y="641" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Intake / Output Balance Summary</text>
+<text id="L04" data-line-id="L04" data-bbox-px="60,655,680,24" data-handwritten="1" x="66" y="671" fill="#1B365D" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', Georgia, serif" font-size="13.5">IV DNS @ 45 mL/hr + Oral ORS 320 mL  |  Urine output: 380 mL / 8 hrs (2.1 mL/kg/hr).</text>
+<text x="48" y="996" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Original Hospital Document Preserved Unmodified · Hospital Companion Local Store (Read-Only Source View)</text>
+</svg>
