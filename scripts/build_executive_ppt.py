@@ -587,7 +587,6 @@ if __name__ == "__main__":
     shots = Path(r"C:\Users\santhoshn\.copilot\session-state\f2afcec4-340a-4aac-b0a9-eca9537e29a6\files\mehta_playwright_shots")
     targets = [
         root / "presentations" / "Mehta_Hospital_Companion_Executive_Deck.pptx",
-        root / "docs" / "assets" / "Mehta_Hospital_Companion_Executive_Deck.pptx",
     ]
     build_deck(root, shots, targets)
     for t in targets:
