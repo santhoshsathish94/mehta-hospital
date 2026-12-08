@@ -109,8 +109,12 @@ def validate_safe_svg(raw_bytes: bytes) -> None:
             local_attr = attr_k.split("}")[-1].lower()
             if local_attr.startswith("on"):
                 raise ValueError(f"Forbidden SVG event attribute '{local_attr}' rejected")
-            if "javascript:" in (attr_v or "").lower() or "data:text/html" in (attr_v or "").lower():
-                raise ValueError("Forbidden executable URI in SVG attribute rejected")
+            compact_val = re.sub(r"[\s\x00-\x1f]+", "", attr_v or "").lower()
+            if any(
+                bad in compact_val
+                for bad in ("javascript:", "vbscript:", "data:text/html", "data:image/svg")
+            ):
+                raise ValueError("Forbidden executable or nested SVG URI in attribute rejected")
 
 
 class DocumentStore:
@@ -400,6 +404,9 @@ class DocumentStore:
         total_bytes = 0
         for rel in doc["scan_pages"]:
             disk_path = self._resolve_scan_path(rel)
+            if not disk_path.is_file():
+                computed_shas.append("missing")
+                continue
             b = disk_path.read_bytes()
             total_bytes += len(b)
             computed_shas.append(hashlib.sha256(b).hexdigest())
