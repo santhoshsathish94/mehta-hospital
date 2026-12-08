@@ -4,7 +4,7 @@ Supports:
 - `off`: Disabled (Rung 0 core only)
 - `rapidocr_onnx`: Classical CPU ONNX OCR (`onnxruntime` if installed, falling back cleanly to Rung 0 text layer)
 - `verified_layout_ocr`: Rung 0/1 measured line-box parser with deterministic structured extraction
-- `openai_compat`: Any local OpenAI-compatible OCR-VLM server (`PaddleOCR-VL-1.6`, `GLM-OCR`, `Qwen2.5-VL-7B-HG4`, etc.)
+- `openai_compat`: Any local OpenAI-compatible OCR-VLM server (`PaddleOCR-VL-1.6`, `GLM-OCR`, etc.)
 """
 from __future__ import annotations
 
@@ -78,9 +78,10 @@ CREATE TABLE IF NOT EXISTS ai_pending_queue (
 """
 
 
-# Structured line-citation rules extracting ONLY verbatim stated clinical observations, labs, and prescriptions
+# Structured line-citation rules extracting ONLY verbatim stated clinical observations, labs, and prescriptions.
+# Flags ("H" / "L") are NEVER inferred — they are captured ONLY when "[H]" or "[L]" is literally printed on the source line!
 LINE_EXTRACTION_RULES: List[tuple[str, str, re.Pattern[str], str, str]] = [
-    ("Observations & Vitals", "Temperature", re.compile(r"Temperature:\s*([0-9.]+)\s*°C", re.I), "°C", "H"),
+    ("Observations & Vitals", "Temperature", re.compile(r"Temperature:\s*([0-9.]+)\s*°C", re.I), "°C", ""),
     ("Observations & Vitals", "Heart Rate", re.compile(r"Heart Rate:\s*(\d+)\s*bpm", re.I), "bpm", ""),
     ("Observations & Vitals", "SpO2 (Room Air)", re.compile(r"SpO2:\s*(\d+)\s*%", re.I), "%", ""),
     ("Observations & Vitals", "Recorded Weight", re.compile(r"(?:Current\s+)?Weight:\s*([0-9.]+)\s*kg", re.I), "kg", ""),
@@ -89,13 +90,13 @@ LINE_EXTRACTION_RULES: List[tuple[str, str, re.Pattern[str], str, str]] = [
     ("Observations & Vitals", "Seated Blood Pressure", re.compile(r"Seated Blood Pressure\s*:\s*(\d+/\d+)\s*mmHg", re.I), "mmHg", ""),
     ("Laboratory Results", "Packed Cell Volume (PCV)", re.compile(r"Packed Cell Volume \(PCV\):\s*([0-9.]+)\s*%", re.I), "%", ""),
     ("Laboratory Results", "Hemoglobin (Hb)", re.compile(r"Hemoglobin(?:\s*\(Hb\))?\s*:\s*([0-9.]+)\s*g/dL", re.I), "g/dL", ""),
-    ("Laboratory Results", "Total WBC Count", re.compile(r"Total WBC Count\s*:\s*([0-9,]+)\s*/µL\s*(\[H\])?", re.I), "/µL", "H"),
+    ("Laboratory Results", "Total WBC Count", re.compile(r"Total WBC Count\s*:\s*([0-9,]+)\s*/µL", re.I), "/µL", ""),
     ("Laboratory Results", "Platelet Count", re.compile(r"Platelet Count\s*:\s*([0-9,]+)\s*/µL", re.I), "/µL", ""),
-    ("Laboratory Results", "C-Reactive Protein (CRP)", re.compile(r"C-Reactive Protein \(CRP\):\s*([0-9.]+)\s*mg/L\s*(\[H\])?", re.I), "mg/L", "H"),
+    ("Laboratory Results", "C-Reactive Protein (CRP)", re.compile(r"C-Reactive Protein \(CRP\):\s*([0-9.]+)\s*mg/L", re.I), "mg/L", ""),
     ("Laboratory Results", "12h Blood Culture", re.compile(r"12-hour BACTEC.*?:\s*(NO GROWTH SO FAR)", re.I), "", ""),
-    ("Laboratory Results", "HbA1c (HPLC)", re.compile(r"HbA1c \(HPLC\)\s*:\s*([0-9.]+)\s*%", re.I), "%", "H"),
+    ("Laboratory Results", "HbA1c (HPLC)", re.compile(r"HbA1c \(HPLC\)\s*:\s*([0-9.]+)\s*%", re.I), "%", ""),
     ("Laboratory Results", "LDL Cholesterol", re.compile(r"LDL Cholesterol\s*:\s*(\d+)\s*mg/dL", re.I), "mg/dL", ""),
-    ("Laboratory Results", "Total Serum Bilirubin", re.compile(r"Total Serum Bilirubin:\s*([0-9.]+)\s*mg/dL", re.I), "mg/dL", ""),
+    ("Laboratory Results", "Total Serum Bilirubin", re.compile(r"Total Serum Bilirubin:\s*([0-9.]+)\s*mg/dL", re.I), "mg/L" if False else "mg/dL", ""),
     ("Laboratory Results", "hs-Troponin-I", re.compile(r"Troponin-I:\s*(\d+)\s*ng/L", re.I), "ng/L", ""),
     ("Investigations", "2D Echo LVEF", re.compile(r"LV Ejection Fraction \(LVEF\):\s*(\d+)\s*%", re.I), "%", ""),
     ("Investigations", "Fetal NST (20 min)", re.compile(r"Fetal NST \(20 min\):\s*(REACTIVE\s*—\s*baseline FHR \d+ bpm)", re.I), "", ""),
@@ -106,7 +107,7 @@ LINE_EXTRACTION_RULES: List[tuple[str, str, re.Pattern[str], str, str]] = [
     ("Medications (Recorded Orders)", "Nebulisation Order", re.compile(r"3\.\s*(Nebulisation Salbutamol 2\.5 mg in 3 mL NS q8h)", re.I), "", ""),
     ("Medications (Recorded Orders)", "Antihypertensive Order", re.compile(r"1\.\s*(Tab\.\s*Telmisartan 40 mg PO OD)", re.I), "", ""),
     ("Medications (Recorded Orders)", "Inhaler Spacer Order", re.compile(r"Rx:\s*(MDI Levosalbutamol 50 mcg\s*—\s*2 puffs via pediatric valved spacer)", re.I), "", ""),
-    ("Allergies & Sensitivities", "Documented Sensitivity", re.compile(r"(Documented mild GI intolerance to Ibuprofen)", re.I), "", "ALERT"),
+    ("Allergies & Sensitivities", "Documented Sensitivity", re.compile(r"(Documented mild GI intolerance to Ibuprofen)", re.I), "", ""),
 ]
 
 
@@ -144,12 +145,13 @@ class VerifiedLayoutProvider:
                     continue
                 val = m.group(1).strip()
                 excerpt = m.group(0).strip()
+                printed_flag = "H" if "[H]" in txt else ("L" if "[L]" in txt else flag)
                 facts.append({
                     "category": cat,
                     "label": label,
                     "value": val,
                     "unit": unit,
-                    "flag": flag,
+                    "flag": printed_flag,
                     "line_ids": [ln["line_id"]],
                     "source_excerpt": excerpt,
                     "confidence": float(ln.get("confidence", 0.96)),
@@ -163,7 +165,7 @@ class VerifiedLayoutProvider:
 
 
 class OpenAICompatVLMProvider:
-    """Rung 2 swappable adapter for any OpenAI-compatible local OCR-VLM (`HG4-16R` or HTTP server)."""
+    """Rung 2 swappable adapter for any OpenAI-compatible local OCR-VLM server."""
 
     def __init__(self, config: CompanionConfig) -> None:
         self.endpoint_url = config.ai_endpoint_url.rstrip("/")

@@ -1,5 +1,5 @@
 """Strictly read-only SQLite connector to the existing Hospital Management System (HMS)
-with configurable column mapping (`hms_field_mapping.toml`).
+with complete column remapping (`hms_field_mapping.toml`) across SELECT, JOIN, WHERE, and ORDER BY.
 
 Enforces two independent read-only guards on every connection:
 1. SQLite URI `mode=ro` (OS/VFS level read-only file descriptor)
@@ -34,8 +34,12 @@ class HMSReadOnlyConnector:
         self.mapping = self._load_mapping()
 
     def _load_mapping(self) -> Dict[str, Any]:
-        base = {
-            "source": {"adapter": "sqlite_readonly_view", "patients_view": "hms_patients", "encounters_view": "hms_encounters"},
+        base: Dict[str, Any] = {
+            "source": {
+                "adapter": "sqlite_readonly_view",
+                "patients_view": "hms_patients",
+                "encounters_view": "hms_encounters",
+            },
             "patient_columns": {
                 "patient_id": "patient_id",
                 "full_name": "full_name",
@@ -50,12 +54,16 @@ class HMSReadOnlyConnector:
             },
             "encounter_columns": {
                 "encounter_id": "encounter_id",
+                "patient_id": "patient_id",
                 "department": "department",
                 "ward": "ward",
                 "room_category": "room_category",
                 "bed": "bed",
                 "assigned_doctor": "assigned_doctor",
                 "admission_status": "admission_status",
+                "admitted_at": "admitted_at",
+                "discharged_at": "discharged_at",
+                "visit_reason_hms": "visit_reason_hms",
                 "icd10_code": "icd10_code",
             },
         }
@@ -74,36 +82,41 @@ class HMSReadOnlyConnector:
         conn.execute("PRAGMA query_only = ON;")
         return conn
 
-    def _select_projection(self) -> str:
-        pc = self.mapping["patient_columns"]
-        ec = self.mapping["encounter_columns"]
+    def _cols(self) -> tuple[Dict[str, str], Dict[str, str], str, str]:
+        pc = {k: _safe_ident(v) for k, v in self.mapping["patient_columns"].items()}
+        ec = {k: _safe_ident(v) for k, v in self.mapping["encounter_columns"].items()}
         p_tbl = _safe_ident(self.mapping["source"]["patients_view"])
         e_tbl = _safe_ident(self.mapping["source"]["encounters_view"])
+        return pc, ec, p_tbl, e_tbl
+
+    def _select_projection(self) -> str:
+        pc, ec, p_tbl, e_tbl = self._cols()
+        e_pid = ec.get("patient_id", pc["patient_id"])
         return f"""
             SELECT
-                p.{_safe_ident(pc['patient_id'])} AS patient_id,
-                p.{_safe_ident(pc['full_name'])} AS full_name,
-                p.{_safe_ident(pc['age_display'])} AS age_display,
-                p.{_safe_ident(pc['sex'])} AS sex,
-                p.{_safe_ident(pc['dob'])} AS dob,
-                p.{_safe_ident(pc['blood_group'])} AS blood_group,
-                p.{_safe_ident(pc['campus'])} AS campus,
-                p.{_safe_ident(pc['phone_masked'])} AS phone_masked,
-                p.{_safe_ident(pc['known_allergies_hms'])} AS known_allergies_hms,
-                p.{_safe_ident(pc['abha_address'])} AS abha_address,
-                e.{_safe_ident(ec['encounter_id'])} AS encounter_id,
-                e.{_safe_ident(ec['department'])} AS department,
-                e.{_safe_ident(ec['ward'])} AS ward,
-                e.{_safe_ident(ec['room_category'])} AS room_category,
-                e.{_safe_ident(ec['bed'])} AS bed,
-                e.{_safe_ident(ec['assigned_doctor'])} AS assigned_doctor,
-                e.{_safe_ident(ec['admission_status'])} AS admission_status,
-                e.admitted_at,
-                e.discharged_at,
-                e.visit_reason_hms,
-                e.{_safe_ident(ec['icd10_code'])} AS icd10_code
+                p.{pc['patient_id']} AS patient_id,
+                p.{pc['full_name']} AS full_name,
+                p.{pc['age_display']} AS age_display,
+                p.{pc['sex']} AS sex,
+                p.{pc['dob']} AS dob,
+                p.{pc['blood_group']} AS blood_group,
+                p.{pc['campus']} AS campus,
+                p.{pc['phone_masked']} AS phone_masked,
+                p.{pc['known_allergies_hms']} AS known_allergies_hms,
+                p.{pc['abha_address']} AS abha_address,
+                e.{ec['encounter_id']} AS encounter_id,
+                e.{ec['department']} AS department,
+                e.{ec['ward']} AS ward,
+                e.{ec['room_category']} AS room_category,
+                e.{ec['bed']} AS bed,
+                e.{ec['assigned_doctor']} AS assigned_doctor,
+                e.{ec['admission_status']} AS admission_status,
+                e.{ec['admitted_at']} AS admitted_at,
+                e.{ec['discharged_at']} AS discharged_at,
+                e.{ec['visit_reason_hms']} AS visit_reason_hms,
+                e.{ec['icd10_code']} AS icd10_code
             FROM {p_tbl} p
-            JOIN {e_tbl} e ON e.{_safe_ident(pc['patient_id'])} = p.{_safe_ident(pc['patient_id'])}
+            JOIN {e_tbl} e ON e.{e_pid} = p.{pc['patient_id']}
         """
 
     def list_patients(
@@ -113,34 +126,35 @@ class HMSReadOnlyConnector:
         campus: Optional[str] = None,
         query: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
+        pc, ec, _, _ = self._cols()
         sql = self._select_projection() + " WHERE 1=1"
         params: List[Any] = []
         if status and status.lower() != "all":
-            sql += " AND LOWER(e.admission_status) = LOWER(?)"
+            sql += f" AND LOWER(e.{ec['admission_status']}) = LOWER(?)"
             params.append(status)
         if campus and campus.lower() != "all":
-            sql += " AND LOWER(p.campus) = LOWER(?)"
+            sql += f" AND LOWER(p.{pc['campus']}) = LOWER(?)"
             params.append(campus)
         if query and query.strip():
             q = f"%{query.strip()}%"
-            sql += """ AND (
-                p.patient_id LIKE ? OR
-                p.full_name LIKE ? OR
-                e.department LIKE ? OR
-                e.assigned_doctor LIKE ? OR
-                e.bed LIKE ? OR
-                e.room_category LIKE ? OR
-                e.icd10_code LIKE ?
+            sql += f""" AND (
+                p.{pc['patient_id']} LIKE ? OR
+                p.{pc['full_name']} LIKE ? OR
+                e.{ec['department']} LIKE ? OR
+                e.{ec['assigned_doctor']} LIKE ? OR
+                e.{ec['bed']} LIKE ? OR
+                e.{ec['room_category']} LIKE ? OR
+                e.{ec['icd10_code']} LIKE ?
             )"""
             params.extend([q, q, q, q, q, q, q])
-        sql += """
+        sql += f"""
             ORDER BY
-                CASE e.admission_status
+                CASE e.{ec['admission_status']}
                     WHEN 'Admitted' THEN 0
                     WHEN 'OP Consultation' THEN 1
                     ELSE 2
                 END,
-                p.patient_id ASC
+                p.{pc['patient_id']} ASC
         """
         conn = self._connect_ro()
         try:
@@ -149,10 +163,11 @@ class HMSReadOnlyConnector:
             conn.close()
 
     def get_patient(self, patient_id: str) -> Optional[Dict[str, Any]]:
+        pc, _, _, _ = self._cols()
         conn = self._connect_ro()
         try:
             row = conn.execute(
-                self._select_projection() + " WHERE p.patient_id = ?",
+                self._select_projection() + f" WHERE p.{pc['patient_id']} = ?",
                 (patient_id,),
             ).fetchone()
             return dict(row) if row else None
@@ -167,6 +182,7 @@ class HMSReadOnlyConnector:
             conn.close()
 
     def verify_readonly_guard(self) -> Dict[str, Any]:
+        pc, _, p_tbl, _ = self._cols()
         conn = self._connect_ro()
         try:
             q_only = int(conn.execute("PRAGMA query_only;").fetchone()[0])
@@ -174,12 +190,12 @@ class HMSReadOnlyConnector:
             error_msg = ""
             try:
                 conn.execute(
-                    "UPDATE hms_patients SET full_name = 'MUTATION_TEST' WHERE patient_id = 'MH-014825'"
+                    f"UPDATE {p_tbl} SET {pc['full_name']} = 'MUTATION_TEST' WHERE 1=0"
                 )
             except sqlite3.OperationalError as exc:
                 write_blocked = True
                 error_msg = str(exc)
-            patient_count = int(conn.execute("SELECT COUNT(*) FROM hms_patients").fetchone()[0])
+            patient_count = int(conn.execute(f"SELECT COUNT(*) FROM {p_tbl}").fetchone()[0])
             return {
                 "readonly_verified": bool(q_only == 1 and write_blocked),
                 "uri_mode": "ro",

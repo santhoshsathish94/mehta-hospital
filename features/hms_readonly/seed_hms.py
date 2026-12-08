@@ -53,7 +53,7 @@ HMS_PATIENTS_SEED: List[Tuple] = [
         "O+",
         "Chetpet",
         "+91 98401 •••42",
-        "Ibuprofen (mild GI intolerance — SNOMED 293619002)",
+        "Ibuprofen (mild GI intolerance — SNOMED 293619005)",
         "aarav.subramanian@abdm",
     ),
     (
@@ -187,7 +187,7 @@ HMS_ENCOUNTERS_SEED: List[Tuple] = [
         "Z34.83",
     ),
     (
-        "ENC-2026-8790",
+        "ENC-2026-8801",
         "MH-014788",
         "Neonatology (NICU)",
         "47-Bed Level-III NICU",

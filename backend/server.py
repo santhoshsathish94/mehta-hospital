@@ -1,26 +1,29 @@
 """Local on-premises HTTP server for Mehta Hospital – Hospital Companion.
 
-Runs cleanly on pure Python stdlib (`http.server` + `sqlite3`):
-- Rung 0 (`0B` Core) is ALWAYS active: read-only HMS (`mode=ro` + `query_only=ON`),
-  `DocumentStore` (`SHA-256` preservation, contextual linking, wrong-patient re-link),
-  and `SQLite FTS5` full-text search across every scanned document.
-- Optional AI Plug-In (`features.ai_understanding`) is loaded lazily ONLY when
-  `config.ai_enabled` is True and the package is installed. With `AI_PROVIDER=off`
-  (or before `feat/ai-understanding` is merged), the entire application runs smoothly
-  with zero AI dependencies.
+Security & Clinical Safety Controls:
+1. Production HMS safety: `ensure_hms_seeded` runs ONLY when `config.demo_seed_hms` is True
+   and the database file does not yet exist; external `MEHTA_HMS_DB` is never opened writable.
+2. CSRF & Content-Type defense: Every POST requires `Content-Type: application/json`,
+   loopback/allowlisted `Origin`/`Host`, and a valid constant-time `X-CSRF-Token`.
+3. Server-enforced Staff Role RBAC (`X-Staff-Role`) + verified staff roster actor attribution.
+4. Uploaded files live in git-ignored `data/scans`, capped at 10 MB, SVG-sanitized, and served
+   with `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox` + `nosniff`.
 """
 from __future__ import annotations
 
 import base64
+import binascii
+import hmac
 import json
 import mimetypes
 import os
+import secrets
 import sys
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict, Optional
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
@@ -42,16 +45,48 @@ from shared.standards import (
     build_fhir_r4_patient_bundle,
 )
 
+MAX_POST_BYTES = 10 * 1024 * 1024
+
+STAFF_SESSION_ROSTER: Dict[str, Dict[str, Any]] = {
+    "doctor": {
+        "staff_id": "STF-DOC-104",
+        "display_name": "Dr. Premkumar L K (Clinician Session)",
+        "permissions": {"upload", "reclassify", "relink", "review_facts", "replay_queue"},
+    },
+    "nurse": {
+        "staff_id": "STF-NRS-219",
+        "display_name": "Staff Nurse Revathi S. / MRD Officer Karthik R.",
+        "permissions": {"upload", "reclassify", "relink"},
+    },
+    "registration": {
+        "staff_id": "STF-REG-042",
+        "display_name": "Registration Desk (HMS Read-Only)",
+        "permissions": set(),
+    },
+    "it": {
+        "staff_id": "STF-IT-007",
+        "display_name": "Hospital IT Administrator",
+        "permissions": {"ai_admin", "replay_queue"},
+    },
+}
+
 
 class CompanionRuntime:
     def __init__(self, config: Optional[CompanionConfig] = None) -> None:
         self.config = config or load_config(REPO_ROOT)
-        self.docs_dir = REPO_ROOT / "docs"
-        ensure_hms_seeded(self.config.hms_db_path)
+        self.docs_dir = (REPO_ROOT / "docs").resolve()
+        self.csrf_token = secrets.token_urlsafe(24)
+
+        if self.config.demo_seed_hms and not self.config.hms_db_path.exists():
+            ensure_hms_seeded(self.config.hms_db_path)
         self.hms = HMSReadOnlyConnector(self.config.hms_db_path)
 
-        scan_manifest = generate_all_scans(self.config.scans_dir)
-        self.doc_store = DocumentStore(self.config.companion_db_path, self.config.scans_dir)
+        scan_manifest = generate_all_scans(self.config.demo_scans_dir, overwrite=False)
+        self.doc_store = DocumentStore(
+            self.config.companion_db_path,
+            self.config.runtime_scans_dir,
+            demo_scans_dir=self.config.demo_scans_dir,
+        )
         self.doc_store.seed_from_manifest(scan_manifest)
 
         # Optional AI plug-in: never required for core hospital operations
@@ -78,7 +113,23 @@ class CompanionRuntime:
             }
         return self.ai_service.status_dict()
 
-    def build_bootstrap_payload(self) -> Dict[str, Any]:
+    def build_fhir_for_patient(self, patient_id: str) -> Dict[str, Any]:
+        bundle_ctx = self.get_patient_bundle(patient_id)
+
+        def _load_first_page(doc_id: str) -> Optional[bytes]:
+            try:
+                return self.doc_store.get_page_bytes(doc_id, page_no=1)
+            except Exception:
+                return None
+
+        return build_fhir_r4_patient_bundle(
+            bundle_ctx["patient"],
+            bundle_ctx["documents"],
+            bundle_ctx["extracted_facts"],
+            page_bytes_loader=_load_first_page,
+        )
+
+    def build_bootstrap_payload(self, include_precomputed_fhir: bool = False) -> Dict[str, Any]:
         patients = self.hms.list_patients()
         all_docs = self.doc_store.list_documents()
         docs_by_pid: Dict[str, list] = {}
@@ -108,7 +159,9 @@ class CompanionRuntime:
         if self.ai_service is not None and self.ai_status_dict().get("state") != "disabled":
             ai_payload = self.ai_service.export_all_patient_ai_views([p["patient_id"] for p in patients])
 
-        return {
+        payload: Dict[str, Any] = {
+            "csrf_token": self.csrf_token,
+            "staff_roster": {k: {"staff_id": v["staff_id"], "display_name": v["display_name"]} for k, v in STAFF_SESSION_ROSTER.items()},
             "hospital": MEHTA_HOSPITAL_PROFILE,
             "doctors_directory": MEHTA_DOCTORS_DIRECTORY,
             "universal_standards": UNIVERSAL_STANDARDS_SUMMARY,
@@ -124,6 +177,12 @@ class CompanionRuntime:
             "extraction_runs": ai_payload["runs"],
             "audit_history": recent_audit,
         }
+        if include_precomputed_fhir:
+            payload["fhir_bundles_by_patient"] = {
+                p["patient_id"]: self.build_fhir_for_patient(p["patient_id"])
+                for p in patients
+            }
+        return payload
 
     def get_patient_bundle(self, patient_id: str) -> Dict[str, Any]:
         patient = self.hms.get_patient(patient_id)
@@ -153,6 +212,10 @@ class CompanionRuntime:
 
 
 def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
+    allowed_origins_env = {
+        x.strip() for x in os.environ.get("MEHTA_ALLOWED_ORIGINS", "").split(",") if x.strip()
+    }
+
     class CompanionHTTPHandler(BaseHTTPRequestHandler):
         def _send_json(self, obj: Any, status: int = 200) -> None:
             raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -160,13 +223,56 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(raw)))
             self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
             self.end_headers()
             self.wfile.write(raw)
 
+        def _verify_post_security_and_role(self, required_perm: str) -> Optional[str]:
+            ctype = (self.headers.get("Content-Type") or "").split(";", 1)[0].strip().lower()
+            if ctype != "application/json":
+                self._send_json({"error": "Content-Type must be application/json"}, status=HTTPStatus.UNSUPPORTED_MEDIA_TYPE)
+                return None
+
+            origin = (self.headers.get("Origin") or "").strip()
+            host = (self.headers.get("Host") or "").strip()
+            if origin:
+                parsed_o = urlparse(origin)
+                origin_host = parsed_o.netloc
+                if origin not in allowed_origins_env and origin_host != host:
+                    self._send_json({"error": "Cross-origin request rejected"}, status=HTTPStatus.FORBIDDEN)
+                    return None
+
+            csrf_hdr = (self.headers.get("X-CSRF-Token") or "").strip()
+            if not csrf_hdr or not hmac.compare_digest(csrf_hdr, runtime.csrf_token):
+                self._send_json({"error": "Missing or invalid X-CSRF-Token"}, status=HTTPStatus.FORBIDDEN)
+                return None
+
+            role_key = (self.headers.get("X-Staff-Role") or "doctor").strip().lower()
+            staff = STAFF_SESSION_ROSTER.get(role_key)
+            if not staff or required_perm not in staff["permissions"]:
+                self._send_json(
+                    {"error": f"Role '{role_key}' is not authorized for '{required_perm}'"},
+                    status=HTTPStatus.FORBIDDEN,
+                )
+                return None
+            return str(staff["display_name"])
+
         def _read_json(self) -> Dict[str, Any]:
-            length = int(self.headers.get("Content-Length", "0"))
+            raw_len = self.headers.get("Content-Length", "0")
+            try:
+                length = int(raw_len)
+            except ValueError as exc:
+                raise ValueError("Invalid Content-Length") from exc
+            if length < 0 or length > MAX_POST_BYTES:
+                raise OverflowError("Request payload exceeds 10 MB limit")
             raw = self.rfile.read(length) if length > 0 else b"{}"
-            return json.loads(raw.decode("utf-8"))
+            try:
+                parsed = json.loads(raw.decode("utf-8"))
+            except Exception as exc:
+                raise ValueError("Malformed JSON request body") from exc
+            if not isinstance(parsed, dict):
+                raise ValueError("JSON body must be an object")
+            return parsed
 
         def log_message(self, fmt: str, *args: Any) -> None:
             if os.environ.get("MEHTA_QUIET_HTTP") == "1":
@@ -191,17 +297,11 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                     self._send_json({"patients": pts})
                     return
                 if path.startswith("/api/patients/") and path.endswith("/fhir-bundle"):
-                    pid = path.split("/")[3]
-                    bundle_ctx = runtime.get_patient_bundle(pid)
-                    fhir_bundle = build_fhir_r4_patient_bundle(
-                        bundle_ctx["patient"],
-                        bundle_ctx["documents"],
-                        bundle_ctx["extracted_facts"],
-                    )
-                    self._send_json(fhir_bundle)
+                    pid = unquote(path.split("/")[3])
+                    self._send_json(runtime.build_fhir_for_patient(pid))
                     return
                 if path.startswith("/api/patients/"):
-                    pid = path.split("/")[3]
+                    pid = unquote(path.split("/")[3])
                     self._send_json(runtime.get_patient_bundle(pid))
                     return
                 if path == "/api/search":
@@ -211,12 +311,18 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                     self._send_json({"query": q, "hits": hits, "engine": f"SQLite FTS5 ({runtime.doc_store.fts_tokenizer})"})
                     return
                 if path.startswith("/api/documents/") and path.endswith("/integrity"):
-                    doc_id = path.split("/")[3]
+                    doc_id = unquote(path.split("/")[3])
                     self._send_json(runtime.doc_store.verify_document_integrity(doc_id))
                     return
                 if path.startswith("/api/documents/") and path.endswith("/lines"):
-                    doc_id = path.split("/")[3]
-                    page_no = int(qs.get("page", ["1"])[0])
+                    doc_id = unquote(path.split("/")[3])
+                    try:
+                        page_no = int(qs.get("page", ["1"])[0])
+                        if page_no < 1:
+                            raise ValueError("page must be >= 1")
+                    except ValueError:
+                        self._send_json({"error": "Query parameter 'page' must be a positive integer"}, status=HTTPStatus.BAD_REQUEST)
+                        return
                     raw_b = runtime.doc_store.get_page_bytes(doc_id, page_no=page_no)
                     self._send_json({"doc_id": doc_id, "page": page_no, "lines": extract_svg_measured_lines(raw_b)})
                     return
@@ -224,17 +330,25 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                     self._send_json(runtime.hms.verify_readonly_guard())
                     return
 
-                # Serve static frontend & preserved scan assets from docs/
-                rel = path.lstrip("/") or "index.html"
-                if rel.startswith("scans/"):
-                    target = (runtime.config.scans_dir / rel.replace("scans/", "")).resolve()
-                    allowed_root = runtime.config.scans_dir.resolve()
+                # Serve static frontend & sandboxed scan files
+                rel = unquote(path.lstrip("/")) or "index.html"
+                is_scan_asset = False
+                is_runtime_upload = False
+                if rel.startswith("runtime-scans/"):
+                    target = (runtime.config.runtime_scans_dir / rel.split("/", 1)[1]).resolve()
+                    allowed_root = runtime.config.runtime_scans_dir.resolve()
+                    is_scan_asset = True
+                    is_runtime_upload = True
+                elif rel.startswith("scans/"):
+                    target = (runtime.config.demo_scans_dir / rel.split("/", 1)[1]).resolve()
+                    allowed_root = runtime.config.demo_scans_dir.resolve()
+                    is_scan_asset = True
                 else:
                     target = (runtime.docs_dir / rel).resolve()
                     allowed_root = runtime.docs_dir.resolve()
 
-                if not str(target).startswith(str(allowed_root)) or not target.is_file():
-                    self._send_json({"error": "Not found"}, status=HTTPStatus.NOT_FOUND)
+                if not target.is_relative_to(allowed_root) or not target.is_file():
+                    self._send_json({"error": "Resource not found"}, status=HTTPStatus.NOT_FOUND)
                     return
 
                 ctype, _ = mimetypes.guess_type(str(target))
@@ -244,25 +358,39 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                 self.send_response(HTTPStatus.OK)
                 self.send_header("Content-Type", ctype or "application/octet-stream")
                 self.send_header("Content-Length", str(len(data)))
+                self.send_header("X-Content-Type-Options", "nosniff")
+                if is_scan_asset:
+                    self.send_header(
+                        "Content-Security-Policy",
+                        "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox",
+                    )
+                if is_runtime_upload and qs.get("download", ["0"])[0] == "1":
+                    self.send_header("Content-Disposition", f'attachment; filename="{target.name}"')
                 self.end_headers()
                 self.wfile.write(data)
-            except KeyError as exc:
-                self._send_json({"error": str(exc)}, status=HTTPStatus.NOT_FOUND)
-            except Exception as exc:
-                self._send_json({"error": str(exc)}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
+            except KeyError:
+                self._send_json({"error": "Requested record not found"}, status=HTTPStatus.NOT_FOUND)
+            except Exception:
+                self._send_json({"error": "Internal server error"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
 
         def do_POST(self) -> None:
             parsed = urlparse(self.path)
             path = parsed.path
             try:
-                body = self._read_json()
                 if path == "/api/documents/upload":
+                    actor = self._verify_post_security_and_role("upload")
+                    if not actor:
+                        return
+                    body = self._read_json()
                     pid = str(body["patient_id"]).strip()
                     if not runtime.hms.get_patient(pid):
                         self._send_json({"error": f"Unknown HMS patient_id: {pid}"}, status=HTTPStatus.BAD_REQUEST)
                         return
                     if body.get("content_base64"):
-                        raw_bytes = base64.b64decode(body["content_base64"])
+                        try:
+                            raw_bytes = base64.b64decode(str(body["content_base64"]), validate=True)
+                        except binascii.Error as exc:
+                            raise ValueError("Invalid base64 upload content") from exc
                     else:
                         text_body = (
                             str(body.get("text_content", "")).strip()
@@ -272,6 +400,7 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                             text_body.replace("&", "&amp;")
                             .replace("<", "&lt;")
                             .replace(">", "&gt;")
+                            .replace('"', "&quot;")
                         )
                         svg_doc = (
                             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1040" width="800" height="1040">'
@@ -291,7 +420,7 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                         doc_type=str(body.get("doc_type") or "Doctor's Note"),
                         raw_bytes=raw_bytes,
                         filename=str(body.get("filename") or "ward_scan.svg"),
-                        captured_by=str(body.get("actor") or "Staff Nurse Revathi S."),
+                        captured_by=actor,
                         document_date=body.get("document_date"),
                         intake_source=str(body.get("intake_source") or "patient_page"),
                     )
@@ -302,18 +431,26 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                     return
 
                 if path.startswith("/api/documents/") and path.endswith("/reclassify"):
-                    doc_id = path.split("/")[3]
+                    actor = self._verify_post_security_and_role("reclassify")
+                    if not actor:
+                        return
+                    body = self._read_json()
+                    doc_id = unquote(path.split("/")[3])
                     updated = runtime.doc_store.reclassify_document(
                         doc_id=doc_id,
                         new_doc_type=str(body["doc_type"]),
-                        actor=str(body.get("actor") or "MRD Officer Karthik R."),
+                        actor=actor,
                         note=str(body.get("note") or ""),
                     )
                     self._send_json({"document": updated})
                     return
 
                 if path.startswith("/api/documents/") and path.endswith("/relink"):
-                    doc_id = path.split("/")[3]
+                    actor = self._verify_post_security_and_role("relink")
+                    if not actor:
+                        return
+                    body = self._read_json()
+                    doc_id = unquote(path.split("/")[3])
                     new_pid = str(body["new_patient_id"]).strip()
                     if not runtime.hms.get_patient(new_pid):
                         self._send_json({"error": f"Unknown target HMS patient_id: {new_pid}"}, status=HTTPStatus.BAD_REQUEST)
@@ -321,7 +458,7 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                     updated = runtime.doc_store.relink_document_patient(
                         doc_id=doc_id,
                         new_patient_id=new_pid,
-                        actor=str(body.get("actor") or "MRD Officer Karthik R."),
+                        actor=actor,
                         reason=str(body.get("reason") or ""),
                     )
                     if runtime.ai_service is not None:
@@ -338,6 +475,10 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                         )
                         return
                     if path == "/api/ai/mode":
+                        actor = self._verify_post_security_and_role("ai_admin")
+                        if not actor:
+                            return
+                        body = self._read_json()
                         st = runtime.ai_service.set_runtime_mode(
                             mode=str(body["mode"]),
                             provider_override=body.get("provider"),
@@ -346,33 +487,44 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                         self._send_json({"ai": st})
                         return
                     if path == "/api/ai/process-queue":
+                        actor = self._verify_post_security_and_role("replay_queue")
+                        if not actor:
+                            return
+                        _ = self._read_json()
                         res = runtime.ai_service.process_offline_queue()
                         self._send_json(res)
                         return
-                    if path.endswith("/confirm"):
-                        fact_id = path.split("/")[3]
-                        f_out = runtime.ai_service.confirm_fact(
-                            fact_id=fact_id,
-                            reviewer=str(body.get("actor") or "Dr. Kumar"),
-                        )
+                    if path.startswith("/api/ai/facts/") and path.endswith("/confirm"):
+                        actor = self._verify_post_security_and_role("review_facts")
+                        if not actor:
+                            return
+                        _ = self._read_json()
+                        fact_id = unquote(path.split("/")[4])
+                        f_out = runtime.ai_service.confirm_fact(fact_id=fact_id, reviewer=actor)
                         self._send_json({"fact": f_out})
                         return
-                    if path.endswith("/correct"):
-                        fact_id = path.split("/")[3]
+                    if path.startswith("/api/ai/facts/") and path.endswith("/correct"):
+                        actor = self._verify_post_security_and_role("review_facts")
+                        if not actor:
+                            return
+                        body = self._read_json()
+                        fact_id = unquote(path.split("/")[4])
                         f_out = runtime.ai_service.correct_fact(
                             fact_id=fact_id,
                             new_value=str(body["value"]),
-                            reviewer=str(body.get("actor") or "Dr. Kumar"),
+                            reviewer=actor,
                             note=str(body.get("note") or ""),
                         )
                         self._send_json({"fact": f_out})
                         return
 
                 self._send_json({"error": "Unknown endpoint"}, status=HTTPStatus.NOT_FOUND)
+            except OverflowError as exc:
+                self._send_json({"error": str(exc)}, status=HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
             except (KeyError, ValueError) as exc:
                 self._send_json({"error": str(exc)}, status=HTTPStatus.BAD_REQUEST)
-            except Exception as exc:
-                self._send_json({"error": str(exc)}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
+            except Exception:
+                self._send_json({"error": "Internal server error"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
 
     return CompanionHTTPHandler
 

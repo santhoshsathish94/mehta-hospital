@@ -71,6 +71,37 @@
       .replace(/"/g, "&quot;");
   }
 
+  function renderSafeSnippet(raw) {
+    return esc(raw || "")
+      .replace(/\x01MARK_OPEN\x01/g, "<mark>")
+      .replace(/\x01MARK_CLOSE\x01/g, "</mark>");
+  }
+
+  async function sha256HexBrowser(textOrBytes) {
+    const data = typeof textOrBytes === "string" ? new TextEncoder().encode(textOrBytes) : textOrBytes;
+    if (window.crypto && window.crypto.subtle) {
+      const digest = await window.crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+    return "sha256-unavailable-insecure-context";
+  }
+
+  async function apiPost(url, bodyObj, roleOverride) {
+    const csrf = (state.data && state.data.csrf_token) || "";
+    const roleHdr = roleOverride || state.role || "doctor";
+    return fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrf,
+        "X-Staff-Role": roleHdr,
+      },
+      body: JSON.stringify(bodyObj || {}),
+    });
+  }
+
   async function loadBootstrap() {
     try {
       const r = await fetch("/api/bootstrap", { cache: "no-store" });
@@ -181,7 +212,7 @@
 
     const ai = state.data.ai || { enabled: false, state: "disabled", provider: "off" };
     if (!isAiVisible()) {
-      // Opus 5.5 Rule: When AI_PROVIDER=off, AI UI chrome is cleanly absent (not broken/offline!)
+      // When AI_PROVIDER=off, AI UI chrome is cleanly omitted (not shown as broken/offline)
       els.aiHeaderPill.hidden = true;
       els.aiRuntimeBanner.innerHTML = "";
       return;
@@ -241,7 +272,7 @@
             <button type="button" class="source-jump" data-action="open-doc" data-pid="${esc(h.patient_id)}" data-doc="${esc(h.doc_id)}" data-page="1">
               ${esc(h.patient_id)} · ${esc(h.title)} ↗
             </button>
-            <div style="color:var(--muted);margin-top:2px;">${h.match_snippet || ""}</div>
+            <div style="color:var(--muted);margin-top:2px;">${renderSafeSnippet(h.match_snippet)}</div>
           </div>`
           )
           .join("")}
@@ -503,14 +534,18 @@
                           Source p.${f.source_page} ↗
                         </button>
                       </div>
-                      <div style="display:flex;gap:5px;">
-                        ${
-                          f.review_status === "ai_unreviewed"
-                            ? `<button type="button" class="btn btn-sm" data-action="confirm-fact" data-fact-id="${esc(f.fact_id)}">Confirm</button>`
-                            : ""
-                        }
-                        <button type="button" class="btn btn-sm" data-action="edit-fact" data-fact-id="${esc(f.fact_id)}">Edit Value</button>
-                      </div>
+                      ${
+                        state.role === "doctor"
+                          ? `<div style="display:flex;gap:5px;">
+                              ${
+                                f.review_status === "ai_unreviewed"
+                                  ? `<button type="button" class="btn btn-sm" data-action="confirm-fact" data-fact-id="${esc(f.fact_id)}">Confirm</button>`
+                                  : ""
+                              }
+                              <button type="button" class="btn btn-sm" data-action="edit-fact" data-fact-id="${esc(f.fact_id)}">Edit Value</button>
+                            </div>`
+                          : `<span style="font-size:11.2px;color:var(--muted);">Clinician review only</span>`
+                      }
                     </div>
                   </div>`;
               })
@@ -705,7 +740,7 @@
           <h4>3. Hot-Swappable Model &amp; Library Ladder (companion.toml — Zero Vendor Lock-In)</h4>
           <pre style="margin:0;background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;font-size:12px;overflow-x:auto;"># Rung 0 (Always On): sqlite3 mode=ro + zxing-cpp barcode + pypdfium2 + SQLite FTS5
 # Rung 1 (CPU ONNX) : RapidOCR PP-OCRv5 (~15 MB Apache-2.0, zero GPU)
-# Rung 2 (Optional) : Swap any benchmark-winning local OCR-VLM in 1 line (HG4-16R or OpenAI-compat)
+# Rung 2 (Optional) : Swap any benchmark-winning local OCR-VLM in 1 line
 [ai]
 provider = "${esc(ai.provider)}"
 model_id = "${esc(ai.model_id || "PaddleOCR-VL-1.6-0.9B")}"
@@ -1006,14 +1041,11 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
         if (r.ok) bundleJson = await r.json();
       }
       if (!bundleJson) {
-        bundleJson = {
+        bundleJson = (state.data.fhir_bundles_by_patient || {})[p.patient_id] || {
           resourceType: "Bundle",
           id: `bundle-${p.patient_id.toLowerCase()}`,
-          meta: { profile: ["https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"] },
           type: "collection",
-          patient: { uhid: p.patient_id, name: p.full_name, abha: p.abha_address, icd10: p.icd10_code },
-          documents: getPatientDocs(p.patient_id).map((d) => ({ id: d.doc_id, hiType: d.abdm_hi_type, sha256: d.sha256 })),
-          observations: getPatientFacts(p.patient_id).map((f) => ({ label: f.label, loinc: f.loinc_code, value: f.value, unit: f.unit, status: f.review_status })),
+          entry: [],
         };
       }
       const pretty = JSON.stringify(bundleJson, null, 2);
@@ -1064,17 +1096,13 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
     if (act === "confirm-fact") {
       const factId = t.dataset.factId;
       if (state.liveApi) {
-        await fetch(`/api/ai/facts/${factId}/confirm`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ actor: getPatient(state.selectedPatientId).assigned_doctor }),
-        });
-        await loadBootstrap();
+        const res = await apiPost(`/api/ai/facts/${encodeURIComponent(factId)}/confirm`, {}, "doctor");
+        if (res.ok) await loadBootstrap();
       } else {
         const f = getPatientFacts(state.selectedPatientId).find((x) => x.fact_id === factId);
         if (f) {
           f.review_status = "human_confirmed";
-          f.reviewed_by = getPatient(state.selectedPatientId).assigned_doctor;
+          f.reviewed_by = "Dr. Premkumar L K (Clinician Session)";
           state.data.audit_history.unshift({
             audit_id: "AUD-LOCAL",
             entity_type: "fact",
@@ -1113,15 +1141,11 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
         async (fd) => {
           const newVal = fd.get("value");
           const note = fd.get("note");
-          const actor = getPatient(state.selectedPatientId).assigned_doctor;
           if (state.liveApi) {
-            await fetch(`/api/ai/facts/${factId}/correct`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ value: newVal, note, actor }),
-            });
-            await loadBootstrap();
+            const res = await apiPost(`/api/ai/facts/${encodeURIComponent(factId)}/correct`, { value: newVal, note }, "doctor");
+            if (res.ok) await loadBootstrap();
           } else {
+            const actor = "Dr. Premkumar L K (Clinician Session)";
             const oldVal = f.value;
             f.value = newVal;
             f.review_status = "human_corrected";
@@ -1165,12 +1189,8 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
         async (fd) => {
           const newType = fd.get("doc_type");
           if (state.liveApi) {
-            await fetch(`/api/documents/${doc.doc_id}/reclassify`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ doc_type: newType, actor: "MRD Officer Karthik R." }),
-            });
-            await loadBootstrap();
+            const res = await apiPost(`/api/documents/${encodeURIComponent(doc.doc_id)}/reclassify`, { doc_type: newType });
+            if (res.ok) await loadBootstrap();
           } else {
             const beforeType = doc.doc_type;
             doc.doc_type = newType;
@@ -1223,29 +1243,28 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
           const newPid = fd.get("new_patient_id");
           const reason = fd.get("reason");
           if (state.liveApi) {
-            await fetch(`/api/documents/${doc.doc_id}/relink`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ new_patient_id: newPid, reason, actor: "MRD Officer Karthik R." }),
-            });
-            await loadBootstrap();
+            const res = await apiPost(`/api/documents/${encodeURIComponent(doc.doc_id)}/relink`, { new_patient_id: newPid, reason });
+            if (res.ok) await loadBootstrap();
           } else {
             const oldPid = doc.patient_id;
+            if (oldPid === newPid) return;
             doc.patient_id = newPid;
             doc.needs_association_review = false;
             doc.suggested_patient_id = null;
-            state.data.audit_history.unshift({
-              audit_id: "AUD-RELINK",
-              entity_type: "document",
-              entity_id: doc.doc_id,
-              patient_id: oldPid,
-              action: "relink_patient",
-              actor: "MRD Officer Karthik R.",
-              before: { patient_id: oldPid },
-              after: { patient_id: newPid },
-              note: reason,
-              created_at: new Date().toISOString(),
-            });
+            for (const targetPid of [oldPid, newPid]) {
+              state.data.audit_history.unshift({
+                audit_id: "AUD-RELINK",
+                entity_type: "document",
+                entity_id: doc.doc_id,
+                patient_id: targetPid,
+                action: "relink_patient",
+                actor: "MRD Officer Karthik R.",
+                before: { patient_id: oldPid },
+                after: { patient_id: newPid },
+                note: reason,
+                created_at: new Date().toISOString(),
+              });
+            }
             renderAll();
           }
         }
@@ -1281,16 +1300,11 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
           const docType = fd.get("doc_type");
           const textContent = fd.get("text_content");
           if (state.liveApi) {
-            const res = await fetch("/api/documents/upload", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                patient_id: p.patient_id,
-                title,
-                doc_type: docType,
-                text_content: textContent,
-                actor: "Staff Nurse Revathi S.",
-              }),
+            const res = await apiPost("/api/documents/upload", {
+              patient_id: p.patient_id,
+              title,
+              doc_type: docType,
+              text_content: textContent,
             });
             if (res.ok) {
               const created = await res.json();
@@ -1301,6 +1315,7 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
           } else {
             const newId = `DOC-${p.patient_id.replace("-", "")}-NEW${Math.floor(Math.random() * 90 + 10)}`;
             const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1040"><rect width="800" height="1040" fill="#fff"/><rect x="18" y="18" width="764" height="72" rx="10" fill="#3072C9"/><text x="42" y="60" fill="#fff" font-family="sans-serif" font-size="16" font-weight="700">DR. MEHTA'S HOSPITALS · ${esc(p.patient_id)} · ${esc(title)}</text><text x="48" y="160" fill="#142132" font-family="sans-serif" font-size="15">${esc(textContent)}</text></svg>`;
+            const realSha = await sha256HexBrowser(svgMarkup);
             const dataUri = "data:image/svg+xml;utf8," + encodeURIComponent(svgMarkup);
             state.data.documents.unshift({
               doc_id: newId,
@@ -1311,8 +1326,9 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
               page_count: 1,
               scan_path: dataUri,
               scan_pages: [dataUri],
-              sha256: "e3b0c44298fc1c149afbf4c8996fb924",
-              captured_by: "Staff Nurse Revathi S.",
+              sha256: realSha,
+              page_sha256s: [realSha],
+              captured_by: "Staff Nurse Revathi S. (Static Demo)",
               captured_at: new Date().toISOString(),
               needs_association_review: false,
             });
@@ -1330,11 +1346,7 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
     if (act === "set-ai-mode") {
       const mode = t.dataset.mode;
       if (state.liveApi) {
-        const res = await fetch("/api/ai/mode", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode }),
-        });
+        const res = await apiPost("/api/ai/mode", { mode }, "it");
         if (res.ok) {
           await loadBootstrap();
           return;
@@ -1358,13 +1370,8 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
 
     if (act === "replay-ai-queue") {
       if (state.liveApi) {
-        await fetch("/api/ai/mode", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: "online" }),
-        });
-        await fetch("/api/ai/process-queue", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
-        await loadBootstrap();
+        const res = await apiPost("/api/ai/process-queue", {});
+        if (res.ok) await loadBootstrap();
       } else {
         state.data.ai.state = "online";
         state.data.ai.queued_count = 0;
@@ -1378,17 +1385,37 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
     const doc = getDoc(state.selectedDocId);
     if (!doc) return;
     if (state.liveApi) {
-      const r = await fetch(`/api/documents/${doc.doc_id}/integrity`);
+      const r = await fetch(`/api/documents/${encodeURIComponent(doc.doc_id)}/integrity`);
       if (r.ok) {
         const info = await r.json();
         state.shaVerifiedBanner = info.intact
-          ? `✓ Original file verified intact (${info.bytes} bytes · SHA-256 ${info.computed_sha256.slice(0, 16)}…)`
+          ? `✓ All ${info.pages_verified} page(s) verified intact (${info.bytes} bytes · SHA-256 ${info.computed_sha256.slice(0, 16)}…)`
           : "Integrity mismatch detected!";
         renderScanDrawer();
         return;
       }
     }
-    state.shaVerifiedBanner = `✓ Original file SHA-256 verified (${doc.sha256.slice(0, 20)}…)`;
+    try {
+      const pages = doc.scan_pages || [doc.scan_path];
+      const computed = [];
+      for (const pUrl of pages) {
+        if (pUrl.startsWith("data:image/svg+xml;utf8,")) {
+          const decoded = decodeURIComponent(pUrl.split(",", 2)[1]);
+          computed.push(await sha256HexBrowser(decoded));
+        } else {
+          const resp = await fetch(pUrl, { cache: "no-store" });
+          const buf = await resp.arrayBuffer();
+          computed.push(await sha256HexBrowser(buf));
+        }
+      }
+      const expected = doc.page_sha256s || [doc.sha256];
+      const ok = computed.length === expected.length && computed.every((h, idx) => h === expected[idx]);
+      state.shaVerifiedBanner = ok
+        ? `✓ Static Demo: Computed WebCrypto SHA-256 verified across ${computed.length} page(s) (${computed[0].slice(0, 16)}…)`
+        : "Static Demo: SHA-256 mismatch!";
+    } catch (_) {
+      state.shaVerifiedBanner = `Static Demo: Unable to fetch scan bytes for verification`;
+    }
     renderScanDrawer();
   });
 
