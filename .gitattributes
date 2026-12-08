@@ -1,0 +1,4 @@
+# Preserve exact byte-for-byte SHA-256 checksums on clinical scan files across OS line endings
+docs/scans/* binary
+*.png binary
+*.pdf binary
