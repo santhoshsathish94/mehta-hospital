@@ -6,6 +6,7 @@ jumps directly to its exact highlighted region on the original page.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import os
 import xml.etree.ElementTree as ET
@@ -484,6 +485,14 @@ def _xml_escape(text: str) -> str:
     )
 
 
+def _logo_data_uri() -> str:
+    logo_path = Path(__file__).resolve().parents[2] / "docs" / "assets" / "mehta-logo.png"
+    if logo_path.is_file():
+        b64 = base64.b64encode(logo_path.read_bytes()).decode("ascii")
+        return f"data:image/png;base64,{b64}"
+    return ""
+
+
 def _render_svg_page(spec: Dict, page_num: int = 1) -> str:
     sections = spec["sections"] if page_num == 1 else spec.get("page2_sections", spec["sections"])
     is_hw = spec.get("handwritten", False)
@@ -493,16 +502,22 @@ def _render_svg_page(spec: Dict, page_num: int = 1) -> str:
     body_font = "'Segoe Print', 'Bradley Hand', 'Comic Sans MS', Georgia, serif" if is_hw else "'Inter', 'Segoe UI', Arial, sans-serif"
     ink_col = "#1B365D" if is_hw else "#142132"
     line_counter = 0
+    logo_uri = _logo_data_uri()
+    logo_header_el = (
+        f'<rect x="30" y="28" width="142" height="54" rx="8" fill="#FFFFFF"/>'
+        f'<image href="{logo_uri}" x="36" y="33" width="130" height="44" preserveAspectRatio="xMidYMid meet"/>'
+        if logo_uri
+        else '<rect x="30" y="28" width="142" height="54" rx="8" fill="#FFFFFF"/><text x="44" y="60" fill="#3072C9" font-size="13" font-weight="700">Dr. Mehta\'s</text>'
+    )
 
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1040" width="800" height="1040">',
         '<rect width="800" height="1040" fill="#FCFDFF"/>',
         f'<rect x="18" y="18" width="764" height="1004" rx="10" fill="#FFFFFF" stroke="{border_col}" stroke-width="2"/>',
         f'<rect x="18" y="18" width="764" height="76" rx="10" fill="{border_col}"/>',
-        '<circle cx="52" cy="56" r="16" fill="#89C53F"/>',
-        '<path d="M52 45 v22 M41 56 h22" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>',
-        f'<text x="80" y="50" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">{_xml_escape(spec["header_dept"])}</text>',
-        f'<text x="80" y="74" fill="#DEF2FF" font-family="Segoe UI, Arial, sans-serif" font-size="13">{_xml_escape(spec["title"])} · Page {page_num} of {spec["page_count"]}</text>',
+        logo_header_el,
+        f'<text x="186" y="50" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">{_xml_escape(spec["header_dept"])}</text>',
+        f'<text x="186" y="74" fill="#DEF2FF" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">{_xml_escape(spec["title"])} · Page {page_num} of {spec["page_count"]}</text>',
         f'<rect x="36" y="112" width="728" height="54" rx="8" fill="{banner_bg}" stroke="{border_col}" stroke-opacity="0.35"/>',
         f'<text x="52" y="144" fill="#142132" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600">{_xml_escape(spec["patient_banner"])}</text>',
         f'<text x="52" y="192" fill="#54595F" font-family="Segoe UI, Arial, sans-serif" font-size="12">Document ID: {_xml_escape(spec["doc_id"])}  |  Type: {_xml_escape(spec["doc_type"])}  |  Captured: {_xml_escape(spec["captured_at"])} by {_xml_escape(spec["captured_by"])}</text>',

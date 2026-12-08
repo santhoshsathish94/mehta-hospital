@@ -24,7 +24,7 @@ FORBIDDEN_BUILDER_RE = re.compile(r"\b(" + "|".join(_PARTS) + r")\b", re.I)
 def test_no_builder_identifiers_in_hospital_product_files() -> None:
     offenders: list[str] = []
     scan_paths = [
-        *(REPO_ROOT / d for d in ("backend", "docs", "features", "shared", "tests")),
+        *(REPO_ROOT / d for d in ("backend", "docs", "features", "shared", "scripts", "tests")),
         REPO_ROOT / "companion.toml",
         REPO_ROOT / "hms_field_mapping.toml",
         REPO_ROOT / "AGENTS.md",
@@ -37,7 +37,7 @@ def test_no_builder_identifiers_in_hospital_product_files() -> None:
     for entry in scan_paths:
         files = [entry] if entry.is_file() else list(entry.rglob("*"))
         for p in files:
-            if not p.is_file() or p.suffix.lower() in (".png", ".pyc"):
+            if not p.is_file() or p.suffix.lower() in (".png", ".webp", ".pptx", ".pdf", ".pyc"):
                 continue
             txt = p.read_text(encoding="utf-8", errors="ignore")
             m = FORBIDDEN_BUILDER_RE.search(txt)

@@ -63,19 +63,22 @@ button, input, select, textarea {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
-.brand-mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: linear-gradient(140deg, var(--mehta-blue), var(--mehta-cyan));
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.brand-logo {
+  height: 42px;
+  width: auto;
+  display: block;
+  object-fit: contain;
   flex-shrink: 0;
-  box-shadow: 0 3px 10px rgba(48, 114, 201, 0.22);
+}
+
+.brand-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border-strong);
+  flex-shrink: 0;
 }
 
 .brand-title {

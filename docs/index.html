@@ -4,19 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. Mehta's Hospitals — Hospital Companion</title>
+  <link rel="icon" type="image/png" href="assets/mehta-logo.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar" role="banner">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="10" fill="#89C53F" fill-opacity="0.24"/>
-          <path d="M12 6v12M6 12h12" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
-        </svg>
-      </div>
+      <img
+        src="assets/mehta-logo.png"
+        alt="Dr. Mehta's Hospitals — 90+ Years of Excellence"
+        class="brand-logo"
+      />
+      <div class="brand-divider" aria-hidden="true"></div>
       <div>
-        <div class="brand-title">Dr. Mehta's Hospitals · Hospital Companion</div>
+        <div class="brand-title">Hospital Companion</div>
         <div class="brand-sub">Chetpet (044 4005 4005) &amp; Velappanchavadi Global Campus (044 4047 4047) · NABH &amp; NABL</div>
       </div>
     </div>
@@ -33,6 +34,18 @@
           How It Works &amp; 7-Step Pilot
         </button>
       </nav>
+
+      <a
+        href="assets/Mehta_Hospital_Companion_Executive_Deck.pptx"
+        download="Mehta_Hospital_Companion_Executive_Deck.pptx"
+        class="btn btn-sm"
+        title="Download Executive PowerPoint Presentation (.pptx)"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+        </svg>
+        Executive PPT
+      </a>
 
       <div class="segmented" id="role-switcher" aria-label="Hospital Staff Role">
         <button type="button" class="seg-btn active" data-role="doctor">Doctor</button>
