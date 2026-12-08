@@ -1,0 +1,886 @@
+{
+  "hospital": {
+    "name": "Dr. Mehta's Hospitals",
+    "campuses": [
+      "Chetpet",
+      "Velappanchavadi"
+    ],
+    "companion_version": "1.0.0-pilot"
+  },
+  "hms_guard": {
+    "readonly_verified": true,
+    "uri_mode": "ro",
+    "pragma_query_only": true,
+    "write_attempt_rejected": true,
+    "rejection_reason": "attempt to write a readonly database",
+    "hms_patients_synced": 6,
+    "duplicate_registration_allowed": false
+  },
+  "document_types": [
+    "Initial Assessment",
+    "Doctor's Note",
+    "Prescription",
+    "Laboratory Report",
+    "Investigation Report",
+    "Discharge Summary"
+  ],
+  "ai": {
+    "enabled": false,
+    "provider": "off",
+    "model_id": "None (Rung 0 Deterministic Core Only)",
+    "model_version": "-",
+    "state": "disabled",
+    "queued_count": 0,
+    "clubbed_cache_hits": 0,
+    "rung_stats": {
+      "rung0_native": 18
+    }
+  },
+  "patients": [
+    {
+      "patient_id": "MH-014788",
+      "full_name": "Baby of Divya Karthik",
+      "age_display": "14 days",
+      "sex": "Male",
+      "dob": "2026-03-29",
+      "blood_group": "O+",
+      "campus": "Velappanchavadi",
+      "phone_masked": "+91 97909 •••63",
+      "known_allergies_hms": "No known drug allergies",
+      "encounter_id": "ENC-2026-8790",
+      "department": "Neonatology (NICU)",
+      "ward": "Level-III NICU",
+      "bed": "N-03",
+      "assigned_doctor": "Dr. Senthil Nathan",
+      "admission_status": "Admitted",
+      "admitted_at": "2026-04-10T18:10:00",
+      "discharged_at": null,
+      "visit_reason_hms": "Neonatal unconjugated hyperbilirubinaemia post phototherapy",
+      "document_count": 1,
+      "review_needed_count": 0
+    },
+    {
+      "patient_id": "MH-014825",
+      "full_name": "Aarav Subramanian",
+      "age_display": "7 yrs",
+      "sex": "Male",
+      "dob": "2018-08-14",
+      "blood_group": "O+",
+      "campus": "Chetpet",
+      "phone_masked": "+91 98401 •••42",
+      "known_allergies_hms": "Ibuprofen (mild GI intolerance)",
+      "encounter_id": "ENC-2026-8841",
+      "department": "Pediatric",
+      "ward": "Pediatric Ward B",
+      "bed": "B-12",
+      "assigned_doctor": "Dr. Kumar",
+      "admission_status": "Admitted",
+      "admitted_at": "2026-04-12T08:30:00",
+      "discharged_at": null,
+      "visit_reason_hms": "Acute febrile illness with lower respiratory tract symptoms",
+      "document_count": 12,
+      "review_needed_count": 1
+    },
+    {
+      "patient_id": "MH-014902",
+      "full_name": "Lakshmi Narayanan",
+      "age_display": "62 yrs",
+      "sex": "Female",
+      "dob": "1964-02-09",
+      "blood_group": "B+",
+      "campus": "Chetpet",
+      "phone_masked": "+91 94442 •••18",
+      "known_allergies_hms": "Sulfonamides (rash)",
+      "encounter_id": "ENC-2026-8859",
+      "department": "Cardiology",
+      "ward": "Cardiology Step-Down",
+      "bed": "C-04",
+      "assigned_doctor": "Dr. Meenakshi Sundaram",
+      "admission_status": "Admitted",
+      "admitted_at": "2026-04-12T09:15:00",
+      "discharged_at": null,
+      "visit_reason_hms": "Blood pressure optimisation & exertional dyspnoea evaluation",
+      "document_count": 2,
+      "review_needed_count": 0
+    },
+    {
+      "patient_id": "MH-014940",
+      "full_name": "Kavya Raghavan",
+      "age_display": "29 yrs",
+      "sex": "Female",
+      "dob": "1996-11-23",
+      "blood_group": "A+",
+      "campus": "Chetpet",
+      "phone_masked": "+91 98845 •••71",
+      "known_allergies_hms": "No known drug allergies",
+      "encounter_id": "ENC-2026-8872",
+      "department": "Obstetrics & Gynecology",
+      "ward": "Maternity Ward M",
+      "bed": "M-08",
+      "assigned_doctor": "Dr. Priya Venkatesh",
+      "admission_status": "Admitted",
+      "admitted_at": "2026-04-12T10:40:00",
+      "discharged_at": null,
+      "visit_reason_hms": "36-week antenatal inpatient fetal monitoring",
+      "document_count": 1,
+      "review_needed_count": 0
+    },
+    {
+      "patient_id": "MH-015004",
+      "full_name": "Ananya Krishnan",
+      "age_display": "4 yrs",
+      "sex": "Female",
+      "dob": "2021-12-19",
+      "blood_group": "B+",
+      "campus": "Velappanchavadi",
+      "phone_masked": "+91 99620 •••89",
+      "known_allergies_hms": "House dust mites (environmental)",
+      "encounter_id": "ENC-2026-8903",
+      "department": "Pediatric OP",
+      "ward": "Outpatient Block 2",
+      "bed": "OP-04",
+      "assigned_doctor": "Dr. Kumar",
+      "admission_status": "OP Consultation",
+      "admitted_at": "2026-04-12T13:00:00",
+      "discharged_at": null,
+      "visit_reason_hms": "Episodic wheeze review & spacer technique check",
+      "document_count": 1,
+      "review_needed_count": 0
+    },
+    {
+      "patient_id": "MH-014611",
+      "full_name": "Sundararajan V.",
+      "age_display": "54 yrs",
+      "sex": "Male",
+      "dob": "1971-07-04",
+      "blood_group": "AB+",
+      "campus": "Chetpet",
+      "phone_masked": "+91 98410 •••05",
+      "known_allergies_hms": "Tramadol (nausea)",
+      "encounter_id": "ENC-2026-8615",
+      "department": "Orthopedics",
+      "ward": "Ortho Inpatient Unit",
+      "bed": "OR-06",
+      "assigned_doctor": "Dr. Arvind Rajagopal",
+      "admission_status": "Discharged",
+      "admitted_at": "2026-04-07T14:00:00",
+      "discharged_at": "2026-04-10T15:30:00",
+      "visit_reason_hms": "Right tibial shaft fracture — interlocking nailing follow-up",
+      "document_count": 1,
+      "review_needed_count": 0
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "DOC-MH014825-12",
+      "patient_id": "MH-014825",
+      "title": "Unmatched Paper Lab Slip — HbA1c & Fasting Lipid Panel (UHID MH-014902 Printed on Header)",
+      "doc_type": "Laboratory Report",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014825-12_p1.svg",
+      "sha256": "309e40b72e3f342316274b7069abd73a44e5e915144447dc1c1d1afe9f8cee89",
+      "captured_by": "Batch Tray Scanner #2",
+      "captured_at": "2026-04-12T17:42:00",
+      "intake_source": "batch_tray",
+      "detected_header_uhid": "MH-014902",
+      "needs_association_review": true,
+      "suggested_patient_id": "MH-014902",
+      "scan_pages": [
+        "scans/DOC-MH014825-12_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014825-08",
+      "patient_id": "MH-014825",
+      "title": "Blood Culture Preliminary 12-Hour Aerobic Status",
+      "doc_type": "Laboratory Report",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014825-08_p1.svg",
+      "sha256": "89b5da786f92f957685287f866951b61bf56e37d5213f8f8fe10130638ca0f12",
+      "captured_by": "Microbiology Lab Scan",
+      "captured_at": "2026-04-12T20:05:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014825",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014825-08_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014825-05",
+      "patient_id": "MH-014825",
+      "title": "Evening Pediatric Ward Round Progress Note",
+      "doc_type": "Doctor's Note",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014825-05_p1.svg",
+      "sha256": "f8c03cd91f49facda4acb795730a5c76e7764885bdf7258db3674155b2264941",
+      "captured_by": "Staff Nurse Revathi S.",
+      "captured_at": "2026-04-12T17:10:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014825",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014825-05_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014825-10",
+      "patient_id": "MH-014825",
+      "title": "Nebulisation & Respiratory Therapy Administration Log",
+      "doc_type": "Initial Assessment",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014825-10_p1.svg",
+      "sha256": "73d2786dda8decf2f09c383e4f039308831f5dfb1ebec686ddb942dc0989259c",
+      "captured_by": "Respiratory Therapist K. Manoj",
+      "captured_at": "2026-04-12T16:50:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014825",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014825-10_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH015004-01",
+      "patient_id": "MH-015004",
+      "title": "Pediatric OP Wheeze Assessment & Spacer Prescription",
+      "doc_type": "Prescription",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH015004-01_p1.svg",
+      "sha256": "b9040f9d3cc1825df3449a062dfcfbcc5eb1fd2ca6ae964080907a23625b7c62",
+      "captured_by": "Velappanchavadi OP Desk",
+      "captured_at": "2026-04-12T13:15:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-015004",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH015004-01_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014825-09",
+      "patient_id": "MH-014825",
+      "title": "Urine Routine & Microscopy Report",
+      "doc_type": "Laboratory Report",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014825-09_p1.svg",
+      "sha256": "db16f157abfa535cb74ae152a1eaa87e729f8276f744cc1d3edf5c8aca91f3cb",
+      "captured_by": "Pathology Desk Scan",
+      "captured_at": "2026-04-12T12:10:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014825",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014825-09_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014825-04",
+      "patient_id": "MH-014825",
+      "title": "Chest Radiograph (PA View) — Investigation Report",
+      "doc_type": "Investigation Report",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014825-04_p1.svg",
+      "sha256": "dc67247302ae517637c883be18aacbe4c09799820334eac9f3cfb7136657c9c1",
+      "captured_by": "Radiology Desk Scan",
+      "captured_at": "2026-04-12T11:30:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014825",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014825-04_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014940-01",
+      "patient_id": "MH-014940",
+      "title": "36-Week Antenatal Assessment & Non-Stress Test (NST)",
+      "doc_type": "Investigation Report",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014940-01_p1.svg",
+      "sha256": "f416fffb6c57e639f1dc3dfe4d5be9fe738d43963fd18aac73a8f6b003d1d833",
+      "captured_by": "Maternity Nurse Anitha P.",
+      "captured_at": "2026-04-12T11:15:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014940",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014940-01_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014825-03",
+      "patient_id": "MH-014825",
+      "title": "Inpatient Pediatric Medication & Nebulisation Chart",
+      "doc_type": "Prescription",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014825-03_p1.svg",
+      "sha256": "477c0a41db5da51d243488058a5c111318feb4852b81199e5960580ec039a5cc",
+      "captured_by": "Ward Pharmacist / Nurse Scan",
+      "captured_at": "2026-04-12T10:45:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014825",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014825-03_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014902-02",
+      "patient_id": "MH-014902",
+      "title": "Cardiology & Diabetology Inpatient Medication Chart",
+      "doc_type": "Prescription",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014902-02_p1.svg",
+      "sha256": "8e142cca60d90d44bc7798b619afe591f893493f564d68ab9770a2d3cbf676ba",
+      "captured_by": "Cardiology Ward Nurse",
+      "captured_at": "2026-04-12T10:30:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014902",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014902-02_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014825-02",
+      "patient_id": "MH-014825",
+      "title": "Hematology & Acute Phase Panel (CBC + CRP)",
+      "doc_type": "Laboratory Report",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014825-02_p1.svg",
+      "sha256": "f5918122b017a488ef8576a452ef12ed92c2115144ab43a5f59ae0342d262904",
+      "captured_by": "Lab Interface Scan · MRD",
+      "captured_at": "2026-04-12T10:18:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014825",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014825-02_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014902-01",
+      "patient_id": "MH-014902",
+      "title": "2D Echocardiography & 12-Lead ECG Investigation Report",
+      "doc_type": "Investigation Report",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014902-01_p1.svg",
+      "sha256": "9b1c56a84f00375533b4c5f2f700430f5e2e8b8d817cf501f98ddfbfc81db63c",
+      "captured_by": "Cardiology Lab Tech",
+      "captured_at": "2026-04-12T09:50:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014902",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014902-01_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014825-07",
+      "patient_id": "MH-014825",
+      "title": "Immunisation & Growth Percentile Card Copy",
+      "doc_type": "Initial Assessment",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014825-07_p1.svg",
+      "sha256": "5f2b45fd560d60b4a63a80301346898b0a8e77d6822530f14e4f4b10cedd57d2",
+      "captured_by": "MRD Intake Desk",
+      "captured_at": "2026-04-12T09:05:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014825",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014825-07_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014825-01",
+      "patient_id": "MH-014825",
+      "title": "Pediatric Initial Assessment & Triage Sheet",
+      "doc_type": "Initial Assessment",
+      "document_date": "2026-04-12",
+      "page_count": 2,
+      "scan_path": "scans/DOC-MH014825-01_p1.svg",
+      "sha256": "3bfa51fc9a2611cf2f6c20562a10a4ec3bcf5fa210b28977a0ed08cae389c7c7",
+      "captured_by": "Staff Nurse Revathi S.",
+      "captured_at": "2026-04-12T08:42:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014825",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014825-01_p1.svg",
+        "scans/DOC-MH014825-01_p2.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014788-01",
+      "patient_id": "MH-014788",
+      "title": "NICU Neonatal Bilirubin & Phototherapy Chart",
+      "doc_type": "Laboratory Report",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014788-01_p1.svg",
+      "sha256": "e5f3c45f45a90de4b612eceea736507d4eb0edf953443dbef967715030ae1f45",
+      "captured_by": "NICU Charge Nurse Deepa M.",
+      "captured_at": "2026-04-12T07:45:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014788",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014788-01_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014611-01",
+      "patient_id": "MH-014611",
+      "title": "Orthopedics Post-Operative Discharge Summary (Right Tibial ORIF)",
+      "doc_type": "Discharge Summary",
+      "document_date": "2026-04-10",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014611-01_p1.svg",
+      "sha256": "a6d59236f3c6a035c76c19c6ee2beb6643961cec5332698e55539e29e4219d05",
+      "captured_by": "Orthopedics Discharge Desk",
+      "captured_at": "2026-04-10T15:30:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014611",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014611-01_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014825-06",
+      "patient_id": "MH-014825",
+      "title": "Prior OP Visit Note — Seasonal Viral Bronchitis (Nov 2025)",
+      "doc_type": "Doctor's Note",
+      "document_date": "2025-11-18",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014825-06_p1.svg",
+      "sha256": "33168d306189f17805f4ae8eff0c3b70a064047209522db1876604a1a0c86965",
+      "captured_by": "MRD Historical Archive Scan",
+      "captured_at": "2025-11-18T11:20:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014825",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014825-06_p1.svg"
+      ]
+    },
+    {
+      "doc_id": "DOC-MH014825-11",
+      "patient_id": "MH-014825",
+      "title": "Prior Discharge Summary — Acute Gastroenteritis (Aug 2023)",
+      "doc_type": "Discharge Summary",
+      "document_date": "2023-08-09",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014825-11_p1.svg",
+      "sha256": "d6e2f5b52cc6e29441ba154dad12b570b60386c5891bd655794d4be97786759b",
+      "captured_by": "MRD Historical Archive Scan",
+      "captured_at": "2023-08-09T14:00:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-014825",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH014825-11_p1.svg"
+      ]
+    }
+  ],
+  "review_queue_documents": [
+    {
+      "doc_id": "DOC-MH014825-12",
+      "patient_id": "MH-014825",
+      "title": "Unmatched Paper Lab Slip — HbA1c & Fasting Lipid Panel (UHID MH-014902 Printed on Header)",
+      "doc_type": "Laboratory Report",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH014825-12_p1.svg",
+      "sha256": "309e40b72e3f342316274b7069abd73a44e5e915144447dc1c1d1afe9f8cee89",
+      "captured_by": "Batch Tray Scanner #2",
+      "captured_at": "2026-04-12T17:42:00",
+      "intake_source": "batch_tray",
+      "detected_header_uhid": "MH-014902",
+      "needs_association_review": true,
+      "suggested_patient_id": "MH-014902",
+      "scan_pages": [
+        "scans/DOC-MH014825-12_p1.svg"
+      ]
+    }
+  ],
+  "ai_summaries_by_patient": {},
+  "ai_facts_by_patient": {},
+  "extraction_runs": [],
+  "audit_history": [
+    {
+      "audit_id": "AUD-45452037DC",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014825-08",
+      "patient_id": "MH-014825",
+      "action": "ingest_document",
+      "actor": "Microbiology Lab Scan",
+      "before_json": null,
+      "after_json": "{\"title\": \"Blood Culture Preliminary 12-Hour Aerobic Status\", \"doc_type\": \"Laboratory Report\", \"sha256\": \"89b5da786f92f957685287f866951b61bf56e37d5213f8f8fe10130638ca0f12\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T20:05:00",
+      "before": null,
+      "after": {
+        "title": "Blood Culture Preliminary 12-Hour Aerobic Status",
+        "doc_type": "Laboratory Report",
+        "sha256": "89b5da786f92f957685287f866951b61bf56e37d5213f8f8fe10130638ca0f12",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-0EDE2BE319",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014825-12",
+      "patient_id": "MH-014825",
+      "action": "ingest_document",
+      "actor": "Batch Tray Scanner #2",
+      "before_json": null,
+      "after_json": "{\"title\": \"Unmatched Paper Lab Slip — HbA1c & Fasting Lipid Panel (UHID MH-014902 Printed on Header)\", \"doc_type\": \"Laboratory Report\", \"sha256\": \"309e40b72e3f342316274b7069abd73a44e5e915144447dc1c1d1afe9f8cee89\", \"needs_association_review\": true}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T17:42:00",
+      "before": null,
+      "after": {
+        "title": "Unmatched Paper Lab Slip — HbA1c & Fasting Lipid Panel (UHID MH-014902 Printed on Header)",
+        "doc_type": "Laboratory Report",
+        "sha256": "309e40b72e3f342316274b7069abd73a44e5e915144447dc1c1d1afe9f8cee89",
+        "needs_association_review": true
+      }
+    },
+    {
+      "audit_id": "AUD-AC9054260B",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014825-05",
+      "patient_id": "MH-014825",
+      "action": "ingest_document",
+      "actor": "Staff Nurse Revathi S.",
+      "before_json": null,
+      "after_json": "{\"title\": \"Evening Pediatric Ward Round Progress Note\", \"doc_type\": \"Doctor's Note\", \"sha256\": \"f8c03cd91f49facda4acb795730a5c76e7764885bdf7258db3674155b2264941\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T17:10:00",
+      "before": null,
+      "after": {
+        "title": "Evening Pediatric Ward Round Progress Note",
+        "doc_type": "Doctor's Note",
+        "sha256": "f8c03cd91f49facda4acb795730a5c76e7764885bdf7258db3674155b2264941",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-663CC1A25D",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014825-10",
+      "patient_id": "MH-014825",
+      "action": "ingest_document",
+      "actor": "Respiratory Therapist K. Manoj",
+      "before_json": null,
+      "after_json": "{\"title\": \"Nebulisation & Respiratory Therapy Administration Log\", \"doc_type\": \"Initial Assessment\", \"sha256\": \"73d2786dda8decf2f09c383e4f039308831f5dfb1ebec686ddb942dc0989259c\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T16:50:00",
+      "before": null,
+      "after": {
+        "title": "Nebulisation & Respiratory Therapy Administration Log",
+        "doc_type": "Initial Assessment",
+        "sha256": "73d2786dda8decf2f09c383e4f039308831f5dfb1ebec686ddb942dc0989259c",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-33511BBCCD",
+      "entity_type": "document",
+      "entity_id": "DOC-MH015004-01",
+      "patient_id": "MH-015004",
+      "action": "ingest_document",
+      "actor": "Velappanchavadi OP Desk",
+      "before_json": null,
+      "after_json": "{\"title\": \"Pediatric OP Wheeze Assessment & Spacer Prescription\", \"doc_type\": \"Prescription\", \"sha256\": \"b9040f9d3cc1825df3449a062dfcfbcc5eb1fd2ca6ae964080907a23625b7c62\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T13:15:00",
+      "before": null,
+      "after": {
+        "title": "Pediatric OP Wheeze Assessment & Spacer Prescription",
+        "doc_type": "Prescription",
+        "sha256": "b9040f9d3cc1825df3449a062dfcfbcc5eb1fd2ca6ae964080907a23625b7c62",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-269973E5A2",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014825-09",
+      "patient_id": "MH-014825",
+      "action": "ingest_document",
+      "actor": "Pathology Desk Scan",
+      "before_json": null,
+      "after_json": "{\"title\": \"Urine Routine & Microscopy Report\", \"doc_type\": \"Laboratory Report\", \"sha256\": \"db16f157abfa535cb74ae152a1eaa87e729f8276f744cc1d3edf5c8aca91f3cb\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T12:10:00",
+      "before": null,
+      "after": {
+        "title": "Urine Routine & Microscopy Report",
+        "doc_type": "Laboratory Report",
+        "sha256": "db16f157abfa535cb74ae152a1eaa87e729f8276f744cc1d3edf5c8aca91f3cb",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-E984154140",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014825-04",
+      "patient_id": "MH-014825",
+      "action": "ingest_document",
+      "actor": "Radiology Desk Scan",
+      "before_json": null,
+      "after_json": "{\"title\": \"Chest Radiograph (PA View) — Investigation Report\", \"doc_type\": \"Investigation Report\", \"sha256\": \"dc67247302ae517637c883be18aacbe4c09799820334eac9f3cfb7136657c9c1\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T11:30:00",
+      "before": null,
+      "after": {
+        "title": "Chest Radiograph (PA View) — Investigation Report",
+        "doc_type": "Investigation Report",
+        "sha256": "dc67247302ae517637c883be18aacbe4c09799820334eac9f3cfb7136657c9c1",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-DD3FA43DC9",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014940-01",
+      "patient_id": "MH-014940",
+      "action": "ingest_document",
+      "actor": "Maternity Nurse Anitha P.",
+      "before_json": null,
+      "after_json": "{\"title\": \"36-Week Antenatal Assessment & Non-Stress Test (NST)\", \"doc_type\": \"Investigation Report\", \"sha256\": \"f416fffb6c57e639f1dc3dfe4d5be9fe738d43963fd18aac73a8f6b003d1d833\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T11:15:00",
+      "before": null,
+      "after": {
+        "title": "36-Week Antenatal Assessment & Non-Stress Test (NST)",
+        "doc_type": "Investigation Report",
+        "sha256": "f416fffb6c57e639f1dc3dfe4d5be9fe738d43963fd18aac73a8f6b003d1d833",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-407F4203FE",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014825-03",
+      "patient_id": "MH-014825",
+      "action": "ingest_document",
+      "actor": "Ward Pharmacist / Nurse Scan",
+      "before_json": null,
+      "after_json": "{\"title\": \"Inpatient Pediatric Medication & Nebulisation Chart\", \"doc_type\": \"Prescription\", \"sha256\": \"477c0a41db5da51d243488058a5c111318feb4852b81199e5960580ec039a5cc\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T10:45:00",
+      "before": null,
+      "after": {
+        "title": "Inpatient Pediatric Medication & Nebulisation Chart",
+        "doc_type": "Prescription",
+        "sha256": "477c0a41db5da51d243488058a5c111318feb4852b81199e5960580ec039a5cc",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-72CFE280AB",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014902-02",
+      "patient_id": "MH-014902",
+      "action": "ingest_document",
+      "actor": "Cardiology Ward Nurse",
+      "before_json": null,
+      "after_json": "{\"title\": \"Cardiology & Diabetology Inpatient Medication Chart\", \"doc_type\": \"Prescription\", \"sha256\": \"8e142cca60d90d44bc7798b619afe591f893493f564d68ab9770a2d3cbf676ba\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T10:30:00",
+      "before": null,
+      "after": {
+        "title": "Cardiology & Diabetology Inpatient Medication Chart",
+        "doc_type": "Prescription",
+        "sha256": "8e142cca60d90d44bc7798b619afe591f893493f564d68ab9770a2d3cbf676ba",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-09F2A24C0F",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014825-02",
+      "patient_id": "MH-014825",
+      "action": "ingest_document",
+      "actor": "Lab Interface Scan · MRD",
+      "before_json": null,
+      "after_json": "{\"title\": \"Hematology & Acute Phase Panel (CBC + CRP)\", \"doc_type\": \"Laboratory Report\", \"sha256\": \"f5918122b017a488ef8576a452ef12ed92c2115144ab43a5f59ae0342d262904\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T10:18:00",
+      "before": null,
+      "after": {
+        "title": "Hematology & Acute Phase Panel (CBC + CRP)",
+        "doc_type": "Laboratory Report",
+        "sha256": "f5918122b017a488ef8576a452ef12ed92c2115144ab43a5f59ae0342d262904",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-2B31C59781",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014902-01",
+      "patient_id": "MH-014902",
+      "action": "ingest_document",
+      "actor": "Cardiology Lab Tech",
+      "before_json": null,
+      "after_json": "{\"title\": \"2D Echocardiography & 12-Lead ECG Investigation Report\", \"doc_type\": \"Investigation Report\", \"sha256\": \"9b1c56a84f00375533b4c5f2f700430f5e2e8b8d817cf501f98ddfbfc81db63c\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T09:50:00",
+      "before": null,
+      "after": {
+        "title": "2D Echocardiography & 12-Lead ECG Investigation Report",
+        "doc_type": "Investigation Report",
+        "sha256": "9b1c56a84f00375533b4c5f2f700430f5e2e8b8d817cf501f98ddfbfc81db63c",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-337C99D923",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014825-07",
+      "patient_id": "MH-014825",
+      "action": "ingest_document",
+      "actor": "MRD Intake Desk",
+      "before_json": null,
+      "after_json": "{\"title\": \"Immunisation & Growth Percentile Card Copy\", \"doc_type\": \"Initial Assessment\", \"sha256\": \"5f2b45fd560d60b4a63a80301346898b0a8e77d6822530f14e4f4b10cedd57d2\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T09:05:00",
+      "before": null,
+      "after": {
+        "title": "Immunisation & Growth Percentile Card Copy",
+        "doc_type": "Initial Assessment",
+        "sha256": "5f2b45fd560d60b4a63a80301346898b0a8e77d6822530f14e4f4b10cedd57d2",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-25947E1520",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014825-01",
+      "patient_id": "MH-014825",
+      "action": "ingest_document",
+      "actor": "Staff Nurse Revathi S.",
+      "before_json": null,
+      "after_json": "{\"title\": \"Pediatric Initial Assessment & Triage Sheet\", \"doc_type\": \"Initial Assessment\", \"sha256\": \"3bfa51fc9a2611cf2f6c20562a10a4ec3bcf5fa210b28977a0ed08cae389c7c7\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T08:42:00",
+      "before": null,
+      "after": {
+        "title": "Pediatric Initial Assessment & Triage Sheet",
+        "doc_type": "Initial Assessment",
+        "sha256": "3bfa51fc9a2611cf2f6c20562a10a4ec3bcf5fa210b28977a0ed08cae389c7c7",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-C115953E6A",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014788-01",
+      "patient_id": "MH-014788",
+      "action": "ingest_document",
+      "actor": "NICU Charge Nurse Deepa M.",
+      "before_json": null,
+      "after_json": "{\"title\": \"NICU Neonatal Bilirubin & Phototherapy Chart\", \"doc_type\": \"Laboratory Report\", \"sha256\": \"e5f3c45f45a90de4b612eceea736507d4eb0edf953443dbef967715030ae1f45\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T07:45:00",
+      "before": null,
+      "after": {
+        "title": "NICU Neonatal Bilirubin & Phototherapy Chart",
+        "doc_type": "Laboratory Report",
+        "sha256": "e5f3c45f45a90de4b612eceea736507d4eb0edf953443dbef967715030ae1f45",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-337F3FB076",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014611-01",
+      "patient_id": "MH-014611",
+      "action": "ingest_document",
+      "actor": "Orthopedics Discharge Desk",
+      "before_json": null,
+      "after_json": "{\"title\": \"Orthopedics Post-Operative Discharge Summary (Right Tibial ORIF)\", \"doc_type\": \"Discharge Summary\", \"sha256\": \"a6d59236f3c6a035c76c19c6ee2beb6643961cec5332698e55539e29e4219d05\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-10T15:30:00",
+      "before": null,
+      "after": {
+        "title": "Orthopedics Post-Operative Discharge Summary (Right Tibial ORIF)",
+        "doc_type": "Discharge Summary",
+        "sha256": "a6d59236f3c6a035c76c19c6ee2beb6643961cec5332698e55539e29e4219d05",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-2630671F42",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014825-06",
+      "patient_id": "MH-014825",
+      "action": "ingest_document",
+      "actor": "MRD Historical Archive Scan",
+      "before_json": null,
+      "after_json": "{\"title\": \"Prior OP Visit Note — Seasonal Viral Bronchitis (Nov 2025)\", \"doc_type\": \"Doctor's Note\", \"sha256\": \"33168d306189f17805f4ae8eff0c3b70a064047209522db1876604a1a0c86965\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2025-11-18T11:20:00",
+      "before": null,
+      "after": {
+        "title": "Prior OP Visit Note — Seasonal Viral Bronchitis (Nov 2025)",
+        "doc_type": "Doctor's Note",
+        "sha256": "33168d306189f17805f4ae8eff0c3b70a064047209522db1876604a1a0c86965",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-F5D105BC58",
+      "entity_type": "document",
+      "entity_id": "DOC-MH014825-11",
+      "patient_id": "MH-014825",
+      "action": "ingest_document",
+      "actor": "MRD Historical Archive Scan",
+      "before_json": null,
+      "after_json": "{\"title\": \"Prior Discharge Summary — Acute Gastroenteritis (Aug 2023)\", \"doc_type\": \"Discharge Summary\", \"sha256\": \"d6e2f5b52cc6e29441ba154dad12b570b60386c5891bd655794d4be97786759b\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2023-08-09T14:00:00",
+      "before": null,
+      "after": {
+        "title": "Prior Discharge Summary — Acute Gastroenteritis (Aug 2023)",
+        "doc_type": "Discharge Summary",
+        "sha256": "d6e2f5b52cc6e29441ba154dad12b570b60386c5891bd655794d4be97786759b",
+        "needs_association_review": false
+      }
+    }
+  ]
+}
