@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Literal, Optional
 from features.document_management import DocumentStore, extract_svg_measured_lines
 from shared.config import CompanionConfig
 from shared.db import append_audit, connect_companion_db, utc_now_iso
+from shared.standards import enrich_fact_loinc
 
 from .provider_protocol import (
     FORBIDDEN_DIAGNOSTIC_PATTERNS,
@@ -85,6 +86,8 @@ LINE_EXTRACTION_RULES: List[tuple[str, str, re.Pattern[str], str, str]] = [
     ("Observations & Vitals", "Recorded Weight", re.compile(r"(?:Current\s+)?Weight:\s*([0-9.]+)\s*kg", re.I), "kg", ""),
     ("Observations & Vitals", "16:30 Ward Temp Trend", re.compile(r"16:30\s*\|\s*Temp\s*([0-9.]+)\s*°C", re.I), "°C", ""),
     ("Observations & Vitals", "Maternal Blood Pressure", re.compile(r"Maternal BP:\s*(\d+/\d+)\s*mmHg", re.I), "mmHg", ""),
+    ("Observations & Vitals", "Seated Blood Pressure", re.compile(r"Seated Blood Pressure\s*:\s*(\d+/\d+)\s*mmHg", re.I), "mmHg", ""),
+    ("Laboratory Results", "Packed Cell Volume (PCV)", re.compile(r"Packed Cell Volume \(PCV\):\s*([0-9.]+)\s*%", re.I), "%", ""),
     ("Laboratory Results", "Hemoglobin (Hb)", re.compile(r"Hemoglobin(?:\s*\(Hb\))?\s*:\s*([0-9.]+)\s*g/dL", re.I), "g/dL", ""),
     ("Laboratory Results", "Total WBC Count", re.compile(r"Total WBC Count\s*:\s*([0-9,]+)\s*/µL\s*(\[H\])?", re.I), "/µL", "H"),
     ("Laboratory Results", "Platelet Count", re.compile(r"Platelet Count\s*:\s*([0-9,]+)\s*/µL", re.I), "/µL", ""),
@@ -449,6 +452,10 @@ class AIUnderstandingService:
         d["line_ids"] = json.loads(d.pop("line_ids_json", "[]"))
         raw_box = d.pop("source_region_px_json", None)
         d["source_region_px"] = json.loads(raw_box) if raw_box else None
+        loinc_meta = enrich_fact_loinc(d.get("label", ""))
+        if loinc_meta:
+            d["loinc_code"] = loinc_meta["loinc"]
+            d["ucum_unit"] = loinc_meta["ucum"]
         return d
 
     def list_patient_facts(self, patient_id: str) -> List[Dict[str, Any]]:

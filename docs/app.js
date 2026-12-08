@@ -29,8 +29,10 @@
 
   const els = {
     tabCompanion: document.getElementById("tab-companion"),
+    tabDirectory: document.getElementById("tab-directory"),
     tabExplainer: document.getElementById("tab-explainer"),
     viewCompanion: document.getElementById("view-companion"),
+    viewDirectory: document.getElementById("view-directory"),
     viewExplainer: document.getElementById("view-explainer"),
     roleSwitcher: document.getElementById("role-switcher"),
     navReviewCount: document.getElementById("nav-review-count"),
@@ -148,10 +150,16 @@
     renderHeaderAndBanners();
 
     els.tabCompanion.classList.toggle("active", state.topView === "companion");
+    if (els.tabDirectory) els.tabDirectory.classList.toggle("active", state.topView === "directory");
     els.tabExplainer.classList.toggle("active", state.topView === "explainer");
     els.viewCompanion.hidden = state.topView !== "companion";
+    if (els.viewDirectory) els.viewDirectory.hidden = state.topView !== "directory";
     els.viewExplainer.hidden = state.topView !== "explainer";
 
+    if (state.topView === "directory") {
+      renderDirectoryAndStandardsView();
+      return;
+    }
     if (state.topView === "explainer") {
       renderExplainerView();
       return;
@@ -309,10 +317,15 @@
               <span>· ${esc(p.age_display)}, ${esc(p.sex)}</span>
               <span>· Blood Group: <strong>${esc(p.blood_group)}</strong></span>
               <span>· Campus: <strong>${esc(p.campus)}</strong></span>
+              ${p.icd10_code ? `<span>· ICD-10: <strong>${esc(p.icd10_code)}</strong></span>` : ""}
+              ${p.abha_address ? `<span>· ABHA: <code>${esc(p.abha_address)}</code></span>` : ""}
               <span class="p-status ${stClass}">${esc(p.admission_status)}</span>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn" data-action="export-fhir-bundle" title="Preview or export HL7 FHIR R4 / NRCeS ABDM Patient Bundle">
+              FHIR R4 Bundle
+            </button>
             <button type="button" class="btn btn-primary" data-action="open-upload-modal">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
@@ -328,8 +341,8 @@
             <div class="hms-kv-val">${esc(p.department)} · ${esc(p.ward)}</div>
           </div>
           <div>
-            <div class="hms-kv-lbl">Bed / Location</div>
-            <div class="hms-kv-val">${esc(p.bed)}</div>
+            <div class="hms-kv-lbl">Bed &amp; Room Category</div>
+            <div class="hms-kv-val">${esc(p.bed)}${p.room_category ? ` · ${esc(p.room_category)}` : ""}</div>
           </div>
           <div>
             <div class="hms-kv-lbl">Assigned Doctor</div>
@@ -469,7 +482,7 @@
                 return `
                   <div class="fact-row">
                     <div class="fact-main">
-                      <span class="fact-lbl">${esc(f.label)}</span>
+                      <span class="fact-lbl">${esc(f.label)} ${f.loinc_code ? `<code style="font-size:10.5px;color:var(--muted);">LOINC ${esc(f.loinc_code)}</code>` : ""}</span>
                       <span class="fact-val ${flagCls}">${esc(f.value)}${f.unit ? " " + esc(f.unit) : ""}</span>
                     </div>
                     ${
@@ -524,6 +537,7 @@
                   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                     <span class="doc-title">${esc(d.title)}</span>
                     <span class="p-status st-op">${esc(d.doc_type)}</span>
+                    ${d.abdm_hi_type ? `<code style="font-size:11px;color:var(--mehta-blue-deep);">${esc(d.abdm_hi_type)}</code>` : ""}
                     ${
                       d.needs_association_review
                         ? `<span class="prov-badge prov-mismatch">Header UHID Mismatch (${esc(d.detected_header_uhid || "Review")})</span>`
@@ -765,6 +779,120 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
     `;
   }
 
+  function renderDirectoryAndStandardsView() {
+    const hosp = state.data.hospital || {};
+    const campuses = hosp.campuses || [];
+    const docsDir = state.data.doctors_directory || [];
+    const stds = state.data.universal_standards || [];
+    const rooms = hosp.room_and_ward_categories || [];
+
+    els.viewDirectory.innerHTML = `
+      <div class="explainer-wrap">
+        <div class="hero-card">
+          <h1>${esc(hosp.brand_name || "Dr. Mehta's Hospitals")} — Verified Institutional Directory &amp; Universal Standards</h1>
+          <p style="margin:0;font-size:15px;opacity:0.95;max-width:920px;">
+            Founded ${esc(hosp.founded_year || 1933)} · ${esc(hosp.total_beds || "400+ beds")} · ${esc(hosp.specialties_count || "50+")} Specialties ·
+            Built so Hospital Companion adapts to custom legacy HMS schemas immediately (<code>hms_field_mapping.toml</code>) while enabling full universal interoperability (<strong>HL7 FHIR R4 / NRCeS ABDM v7.0, NABH 6th Ed., NABL ISO 15189, LOINC &amp; UCUM</strong>).
+          </p>
+        </div>
+
+        <div class="facts-grid">
+          ${campuses
+            .map(
+              (c) => `
+            <div class="panel" style="padding:18px 20px;">
+              <h2 style="margin:0 0 6px;font-size:16.5px;color:var(--mehta-blue);">${esc(c.name)} (${c.beds}+ Beds)</h2>
+              <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">${esc(c.address)}</div>
+              <div style="font-size:13px;"><strong>24×7 Emergency:</strong> <span style="color:var(--mehta-alert);font-weight:700;">${esc(c.emergency_phone)}</span></div>
+              <div style="font-size:13px;"><strong>Switchboard / Telecalling:</strong> ${esc(c.switchboard)}</div>
+              <div style="font-size:13px;"><strong>Appointments Mobile:</strong> ${esc(c.appointments_mobile)}</div>
+              <div style="margin-top:9px;font-size:12.2px;color:var(--mehta-green);font-weight:600;">
+                Centres of Excellence: ${esc((c.centres_of_excellence || []).join(" · "))}
+              </div>
+            </div>`
+            )
+            .join("")}
+        </div>
+
+        <div class="panel" style="padding:18px 20px;">
+          <h2 style="margin:0 0 8px;font-size:16.5px;color:var(--mehta-blue);">Published Inpatient Room Categories &amp; Critical Care Units</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${rooms
+              .map(
+                (r) => `<span class="status-pill hms-pill"><strong>${esc(r.category)}</strong> <code>(${esc(r.code)})</code></span>`
+              )
+              .join("")}
+          </div>
+          <div style="margin-top:9px;font-size:12.5px;color:var(--muted);">
+            <strong>Accreditations:</strong> ${esc((hosp.accreditations || []).join("  |  "))} ·
+            <strong>Satellites:</strong> ${esc((hosp.spoke_clinics_and_pharmacies || []).join(" · "))}
+          </div>
+        </div>
+
+        <div class="panel" style="padding:18px 20px;">
+          <h2 style="margin:0 0 10px;font-size:16.5px;color:var(--mehta-blue);">
+            Universal Clinical Standards vs. Custom HMS Schema Adapter (Dual-Path Readiness)
+          </h2>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+              <thead>
+                <tr style="background:#EEF5FC;text-align:left;">
+                  <th style="padding:9px 10px;border-bottom:1px solid var(--border);">Clinical Domain</th>
+                  <th style="padding:9px 10px;border-bottom:1px solid var(--border);">Universal Standard Adopted</th>
+                  <th style="padding:9px 10px;border-bottom:1px solid var(--border);">Zero-Disruption Custom Mehta Adapter</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${stds
+                  .map(
+                    (s) => `
+                  <tr>
+                    <td style="padding:8px 10px;border-bottom:1px solid var(--border);font-weight:700;">${esc(s.domain)}</td>
+                    <td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--mehta-green);font-weight:600;">${esc(s.standard)}</td>
+                    <td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--muted);">${esc(s.custom_adapter)}</td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:18px 20px;">
+          <h2 style="margin:0 0 10px;font-size:16.5px;color:var(--mehta-blue);">
+            Published Consultant Doctors Directory (${docsDir.length} Specialists · Chetpet &amp; Velappanchavadi)
+          </h2>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:12.8px;">
+              <thead>
+                <tr style="background:#EEF5FC;text-align:left;">
+                  <th style="padding:8px 10px;border-bottom:1px solid var(--border);">Consultant</th>
+                  <th style="padding:8px 10px;border-bottom:1px solid var(--border);">Designation &amp; Specialty</th>
+                  <th style="padding:8px 10px;border-bottom:1px solid var(--border);">Campus</th>
+                  <th style="padding:8px 10px;border-bottom:1px solid var(--border);">Languages</th>
+                  <th style="padding:8px 10px;border-bottom:1px solid var(--border);">Published Schedule</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${docsDir
+                  .map(
+                    (d) => `
+                  <tr>
+                    <td style="padding:7px 10px;border-bottom:1px solid var(--border);font-weight:700;">${esc(d.name)}</td>
+                    <td style="padding:7px 10px;border-bottom:1px solid var(--border);">${esc(d.role)}</td>
+                    <td style="padding:7px 10px;border-bottom:1px solid var(--border);"><span class="p-status st-op">${esc(d.campus)}</span></td>
+                    <td style="padding:7px 10px;border-bottom:1px solid var(--border);color:var(--muted);">${esc(d.languages)}</td>
+                    <td style="padding:7px 10px;border-bottom:1px solid var(--border);color:var(--muted);">${esc(d.schedule)}</td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>`;
+  }
+
   function renderExplainerView() {
     const pilotSteps = [
       ["Install Hospital Companion locally", "Deploy on Mehta Hospital-controlled server/VM; zero cloud requirement."],
@@ -870,6 +998,47 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
     }
 
     const act = t.dataset.action;
+    if (act === "export-fhir-bundle") {
+      const p = getPatient(state.selectedPatientId);
+      let bundleJson = null;
+      if (state.liveApi) {
+        const r = await fetch(`/api/patients/${encodeURIComponent(p.patient_id)}/fhir-bundle`);
+        if (r.ok) bundleJson = await r.json();
+      }
+      if (!bundleJson) {
+        bundleJson = {
+          resourceType: "Bundle",
+          id: `bundle-${p.patient_id.toLowerCase()}`,
+          meta: { profile: ["https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"] },
+          type: "collection",
+          patient: { uhid: p.patient_id, name: p.full_name, abha: p.abha_address, icd10: p.icd10_code },
+          documents: getPatientDocs(p.patient_id).map((d) => ({ id: d.doc_id, hiType: d.abdm_hi_type, sha256: d.sha256 })),
+          observations: getPatientFacts(p.patient_id).map((f) => ({ label: f.label, loinc: f.loinc_code, value: f.value, unit: f.unit, status: f.review_status })),
+        };
+      }
+      const pretty = JSON.stringify(bundleJson, null, 2);
+      openModal(
+        `HL7 FHIR R4 (NRCeS ABDM) Bundle — ${p.patient_id}`,
+        `<div style="font-size:12.5px;color:var(--muted);">
+          Universal standards export combining read-only HMS Patient/Encounter, SHA-256 DocumentReferences, and LOINC-coded Observations.
+        </div>
+        <pre style="max-height:320px;overflow:auto;background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;font-size:11.5px;margin:0;">${esc(pretty)}</pre>`,
+        "Download .json",
+        async () => {
+          const blob = new Blob([pretty], { type: "application/fhir+json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${p.patient_id}_ABDM_FHIR_R4_Bundle.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        }
+      );
+      return;
+    }
+
     if (act === "open-doc") {
       state.selectedPatientId = t.dataset.pid || state.selectedPatientId;
       state.selectedDocId = t.dataset.doc;
@@ -1160,7 +1329,7 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
 
     if (act === "set-ai-mode") {
       const mode = t.dataset.mode;
-      if (state.liveApi && state.data.ai && state.data.ai.provider !== "off") {
+      if (state.liveApi) {
         const res = await fetch("/api/ai/mode", {
           method: "POST",
           headers: { "Content-Type": "application/json" },

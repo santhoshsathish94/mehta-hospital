@@ -35,6 +35,12 @@ from features.document_management import (
 from features.hms_readonly import HMSReadOnlyConnector, ensure_hms_seeded
 from shared.config import CompanionConfig, load_config
 from shared.db import connect_companion_db, list_audit_events
+from shared.standards import (
+    MEHTA_DOCTORS_DIRECTORY,
+    MEHTA_HOSPITAL_PROFILE,
+    UNIVERSAL_STANDARDS_SUMMARY,
+    build_fhir_r4_patient_bundle,
+)
 
 
 class CompanionRuntime:
@@ -103,11 +109,10 @@ class CompanionRuntime:
             ai_payload = self.ai_service.export_all_patient_ai_views([p["patient_id"] for p in patients])
 
         return {
-            "hospital": {
-                "name": "Dr. Mehta's Hospitals",
-                "campuses": ["Chetpet", "Velappanchavadi"],
-                "companion_version": "1.0.0-pilot",
-            },
+            "hospital": MEHTA_HOSPITAL_PROFILE,
+            "doctors_directory": MEHTA_DOCTORS_DIRECTORY,
+            "universal_standards": UNIVERSAL_STANDARDS_SUMMARY,
+            "hms_field_mapping": self.hms.mapping,
             "hms_guard": hms_guard,
             "document_types": list(DOCUMENT_TYPES),
             "ai": self.ai_status_dict(),
@@ -184,6 +189,16 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                         query=qs.get("q", [None])[0],
                     )
                     self._send_json({"patients": pts})
+                    return
+                if path.startswith("/api/patients/") and path.endswith("/fhir-bundle"):
+                    pid = path.split("/")[3]
+                    bundle_ctx = runtime.get_patient_bundle(pid)
+                    fhir_bundle = build_fhir_r4_patient_bundle(
+                        bundle_ctx["patient"],
+                        bundle_ctx["documents"],
+                        bundle_ctx["extracted_facts"],
+                    )
+                    self._send_json(fhir_bundle)
                     return
                 if path.startswith("/api/patients/"):
                     pid = path.split("/")[3]

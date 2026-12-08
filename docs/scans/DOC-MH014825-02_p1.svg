@@ -19,7 +19,7 @@
 <text x="64" y="579" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Inflammatory Biochemistry</text>
 <text id="L05" data-line-id="L05" data-bbox-px="60,593,680,24" data-handwritten="0" x="66" y="609" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">C-Reactive Protein (CRP): 38.4 mg/L  [H]  (Ref: &lt; 5.0 mg/L — Nephelometry)</text>
 <rect x="48" y="748" width="704" height="124" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
-<text x="64" y="776" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Pathologist Verification</text>
-<text id="L06" data-line-id="L06" data-bbox-px="60,790,680,24" data-handwritten="0" x="66" y="806" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">Verified by Dr. R. Balasubramanian, MD (Pathology) · Original NABL report archived.</text>
+<text x="64" y="776" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">NABL ISO 15189 Pathologist Verification</text>
+<text id="L06" data-line-id="L06" data-bbox-px="60,790,680,24" data-handwritten="0" x="66" y="806" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">Verified by Dr. Lydia Jeris W, Consultant Pathologist · ABDM DiagnosticReportRecord archived.</text>
 <text x="48" y="996" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Original Hospital Document Preserved Unmodified · Hospital Companion Local Store (Read-Only Source View)</text>
 </svg>

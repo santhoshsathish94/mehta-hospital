@@ -32,23 +32,23 @@ SCAN_SPECS: List[Dict] = [
         "needs_association_review": False,
         "handwritten": True,
         "header_dept": "DR. MEHTA'S HOSPITALS · CHETPET · PEDIATRIC INPATIENT UNIT",
-        "patient_banner": "UHID: MH-014825 | Aarav Subramanian | 7y Male | Ward: Pediatric B | Bed: B-12 | Dr. Kumar",
+        "patient_banner": "UHID: MH-014825 | Aarav Subramanian | 7y Male | Semi-Private Bed: B-12 | Dr. Premkumar L K (Dr. Kumar)",
         "sections": [
-            ("Presenting History (Handwritten Triage)", [
+            ("NABH AAC.4 Chief Complaint & Presenting History (Handwritten Triage)", [
                 "3-day high-grade intermittent fever (peak 39.2 C at home) with wet cough & reduced oral intake.",
-                "No history of seizures, lethargy, or rash today. Immunisations up to date per mother.",
+                "No history of seizures, lethargy, or rash today. PEWS Score: 2 (Low-Moderate). Fall-Risk: Low.",
             ], (6, 22, 88, 15)),
-            ("Admission Vitals & Anthropometry (08:30 AM)", [
-                "Temperature: 38.9 °C (Axillary)    |   Heart Rate: 112 bpm",
-                "SpO2: 97 % on Room Air             |   Resp. Rate: 26 /min",
-                "Weight: 22.4 kg                    |   BP: 98/64 mmHg",
+            ("LOINC 85353-1 Admission Vital Signs & Anthropometry (08:30 AM)", [
+                "Temperature: 38.9 °C (LOINC 8310-5) |   Heart Rate: 112 bpm (LOINC 8867-4)",
+                "SpO2: 97 % on Room Air (59408-5)    |   Resp. Rate: 26 /min (LOINC 9279-1)",
+                "Weight: 22.4 kg (LOINC 29463-7)     |   BP: 98/64 mmHg (LOINC 85354-9)",
             ], (6, 41, 88, 18)),
-            ("Known Allergies & Prior Sensitivities", [
-                "Documented mild GI intolerance to Ibuprofen (prefer Paracetamol for antipyresis).",
+            ("SNOMED CT Allergies & Prior Sensitivities", [
+                "Documented mild GI intolerance to Ibuprofen (prefer Paracetamol for antipyretics).",
                 "No known beta-lactam anaphylaxis.",
             ], (6, 63, 88, 14)),
-            ("Initial Clinical Impression Note (Dr. Kumar — Signed)", [
-                "Admit to Bed B-12 for IV hydration, antipyretic support, CBC + quantitative CRP, and CXR PA view.",
+            ("Initial Clinical Assessment Plan (Dr. Premkumar L K — Signed within NABH Timeline)", [
+                "ICD-10 J20.9: Admit to Bed B-12 for IV hydration, antipyretics, NABL CBC+CRP & CXR PA.",
             ], (6, 80, 88, 12)),
         ],
         "page2_sections": [
@@ -85,8 +85,8 @@ SCAN_SPECS: List[Dict] = [
             ("Inflammatory Biochemistry", [
                 "C-Reactive Protein (CRP): 38.4 mg/L  [H]  (Ref: < 5.0 mg/L — Nephelometry)",
             ], (6, 53, 88, 14)),
-            ("Pathologist Verification", [
-                "Verified by Dr. R. Balasubramanian, MD (Pathology) · Original NABL report archived.",
+            ("NABL ISO 15189 Pathologist Verification", [
+                "Verified by Dr. Lydia Jeris W, Consultant Pathologist · ABDM DiagnosticReportRecord archived.",
             ], (6, 72, 88, 12)),
         ],
     },
@@ -134,8 +134,8 @@ SCAN_SPECS: List[Dict] = [
                 "Both costophrenic angles are clear; no focal lobar consolidation or pleural effusion.",
                 "Cardiac silhouette normal in size (CTR 0.46).",
             ], (6, 25, 88, 24)),
-            ("Radiologist Summary", [
-                "Reported by Dr. S. Nandhini, DMRD, DNB · Correlate with clinical & lab findings.",
+            ("DICOM DX Radiologist Summary", [
+                "Reported by Dr. Ajith Shankar P S, Consultant Radiology & Imaging Sciences · Study #RAD-3091.",
             ], (6, 55, 88, 13)),
         ],
     },
@@ -214,8 +214,8 @@ SCAN_SPECS: List[Dict] = [
         "header_dept": "DR. MEHTA'S MICROBIOLOGY LABORATORY · BACTEC AUTOMATED SYSTEM",
         "patient_banner": "UHID: MH-014825 | Aarav Subramanian | Sample: Peripheral Blood Culture #MIC-1194",
         "sections": [
-            ("Interim Culture Status", [
-                "12-hour BACTEC aerobic bottle incubation: NO GROWTH SO FAR (Final report at 48–72 hours).",
+            ("Interim NABL Culture Status (LOINC 600-7)", [
+                "12-hour BACTEC aerobic bottle incubation: NO GROWTH SO FAR — Reviewed by Dr. Pushkala Subramanian (Microbiology).",
             ], (6, 28, 88, 20)),
         ],
     },
@@ -316,7 +316,7 @@ SCAN_SPECS: List[Dict] = [
         "needs_association_review": False,
         "handwritten": False,
         "header_dept": "DR. MEHTA'S HEART & VASCULAR CENTRE · CHETPET",
-        "patient_banner": "UHID: MH-014902 | Lakshmi Narayanan | 62y Female | Bed: C-04 | Dr. Meenakshi Sundaram",
+        "patient_banner": "UHID: MH-014902 | Lakshmi Narayanan | 62y Female | Private AC Bed: C-04 | Dr. Naveen Raja R",
         "sections": [
             ("2D Echo & Doppler Findings", [
                 "LV Ejection Fraction (LVEF): 54 %  |  Concentric Grade I LV diastolic dysfunction.",
@@ -360,7 +360,7 @@ SCAN_SPECS: List[Dict] = [
         "needs_association_review": False,
         "handwritten": True,
         "header_dept": "DR. MEHTA'S MATERNITY & OBGY CENTRE · CHETPET",
-        "patient_banner": "UHID: MH-014940 | Kavya Raghavan | 29y Female | G2P1L1 @ 36w+2d | Bed: M-08 | Dr. Priya Venkatesh",
+        "patient_banner": "UHID: MH-014940 | Kavya Raghavan | 29y Female | G2P1L1 @ 36w+2d | Deluxe AC Bed: M-08 | Dr. Premalatha R",
         "sections": [
             ("Maternal & Fetal Observations", [
                 "Maternal BP: 116/74 mmHg  |  Hemoglobin: 11.4 g/dL  |  Fasting/2h OGTT: 86 / 128 mg/dL (Normal).",
@@ -379,8 +379,8 @@ SCAN_SPECS: List[Dict] = [
         "association_confidence": 0.99,
         "needs_association_review": False,
         "handwritten": True,
-        "header_dept": "DR. MEHTA'S LEVEL-III NICU · VELAPPANCHAVADI CAMPUS",
-        "patient_banner": "UHID: MH-014788 | Baby of Divya Karthik | 14d Male | Warmer: N-03 | Dr. Senthil Nathan",
+        "header_dept": "DR. MEHTA'S 47-BED LEVEL-III NICU · CHETPET CENTRAL CAMPUS",
+        "patient_banner": "UHID: MH-014788 | Baby of Divya Karthik | 14d Male | Warmer: N-03 | Dr. Lakshmi V",
         "sections": [
             ("Serial Bilirubin & Feeding Trend", [
                 "Total Serum Bilirubin: 13.8 mg/dL (down from 17.4 mg/dL pre-LED phototherapy; Direct: 0.5 mg/dL).",
@@ -400,12 +400,12 @@ SCAN_SPECS: List[Dict] = [
         "needs_association_review": False,
         "handwritten": False,
         "header_dept": "DR. MEHTA'S ORTHOPEDICS & TRAUMA UNIT · CHETPET",
-        "patient_banner": "UHID: MH-014611 | Sundararajan V. | 54y Male | Status: Discharged | Dr. Arvind Rajagopal",
+        "patient_banner": "UHID: MH-014611 | Sundararajan V. | 54y Male | Status: Discharged | Dr. Navin Balasubramanian",
         "sections": [
-            ("Operative Procedure & Discharge Advice", [
+            ("NABH AAC.14 Standardized Operative & Discharge Summary (ICD-10 S82.201A)", [
                 "Closed interlocking intramedullary nailing of right tibial shaft fracture performed uneventfully.",
                 "Post-op Check X-Ray: satisfactory anatomical alignment & hardware position; wound clean & dry.",
-                "Advice: Non-weight-bearing walker ambulation x 4 weeks; Suture review on 20-Apr-2026.",
+                "Advice: Non-weight-bearing walker x 4 weeks; Suture review 20-Apr-2026. Emergency: 044 4005 4005.",
             ], (6, 25, 88, 28)),
         ],
     },
@@ -421,13 +421,55 @@ SCAN_SPECS: List[Dict] = [
         "needs_association_review": False,
         "handwritten": True,
         "header_dept": "DR. MEHTA'S HOSPITALS · VELAPPANCHAVADI · PEDIATRIC OP",
-        "patient_banner": "UHID: MH-015004 | Ananya Krishnan | 4y Female | OP Consultation | Dr. Kumar",
+        "patient_banner": "UHID: MH-015004 | Ananya Krishnan | 4y Female | OP Consultation | Dr. Manoj Kumar D",
         "sections": [
-            ("OP Clinical Assessment & Inhaler Plan", [
+            ("ABDM OPConsultRecord & PrescriptionRecord (ICD-10 J45.20)", [
                 "Afebrile (37.0 °C), mild expiratory wheeze after dust exposure, SpO2 98% RA, Weight 15.8 kg.",
                 "Rx: MDI Levosalbutamol 50 mcg — 2 puffs via pediatric valved spacer + mask q6h x 3 days.",
-                "Known Trigger / Sensitivity: House dust mites.",
+                "Known Trigger / Sensitivity: House dust mites. Velappanchavadi Emergency: 044 4047 4047.",
             ], (6, 25, 88, 28)),
+        ],
+    },
+    {
+        "doc_id": "DOC-MH015018-01",
+        "patient_id": "MH-015018",
+        "title": "PICU Hourly Hemodynamic, Hematocrit & Fluid Balance Sheet",
+        "doc_type": "Initial Assessment",
+        "page_count": 1,
+        "captured_by": "PICU Charge Nurse Kavitha M.",
+        "captured_at": "2026-04-12T14:20:00",
+        "association_confidence": 0.99,
+        "needs_association_review": False,
+        "handwritten": True,
+        "header_dept": "DR. MEHTA'S PEDIATRIC INTENSIVE CARE UNIT (PICU) · CHETPET",
+        "patient_banner": "UHID: MH-015018 | Arjun Venkatesan | 9y Male | Bed: PICU-02 | Dr. Sasidaran K",
+        "sections": [
+            ("PICU Critical Monitoring (LOINC 85353-1 + PEWS)", [
+                "Temperature: 37.8 °C  |  Heart Rate: 96 bpm  |  SpO2: 99 % RA  |  BP: 104/68 mmHg (Warm peripheries)",
+                "Platelet Count: 92,000 /µL (rising from 78,000 /µL)  |  Packed Cell Volume (PCV): 38.5 % (stable).",
+                "Weight: 28.0 kg  |  Strict isotonic fluid titration @ 3 mL/kg/hr; urine output 1.8 mL/kg/hr.",
+            ], (6, 25, 88, 28)),
+        ],
+    },
+    {
+        "doc_id": "DOC-MH015027-01",
+        "patient_id": "MH-015027",
+        "title": "Internal Medicine & Diabetology Glycemic & Renal Panel",
+        "doc_type": "Laboratory Report",
+        "page_count": 1,
+        "captured_by": "Velappanchavadi NABL Lab",
+        "captured_at": "2026-04-12T08:55:00",
+        "association_confidence": 0.99,
+        "needs_association_review": False,
+        "handwritten": False,
+        "header_dept": "DR. MEHTA'S GLOBAL CAMPUS · VELAPPANCHAVADI · NABL BIOCHEMISTRY",
+        "patient_banner": "UHID: MH-015027 | Gopalakrishnan R. | 58y Male | Private AC Bed: V-14 | Dr. Rose Raichel M",
+        "sections": [
+            ("NABL Glycemic & Metabolic Profile (Verified by Dr. Lydia Jeris W)", [
+                "HbA1c (HPLC)           : 8.4 %    [H]   (LOINC 4548-4 · Ref < 7.0 %)",
+                "Hemoglobin (Hb)        : 13.4 g/dL      (LOINC 718-7)  |  NEWS2 Score: 1",
+                "Seated Blood Pressure  : 132/80 mmHg    (LOINC 85354-9)",
+            ], (6, 25, 88, 26)),
         ],
     },
 ]

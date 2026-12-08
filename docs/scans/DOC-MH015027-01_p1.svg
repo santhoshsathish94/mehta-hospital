@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1040" width="800" height="1040">
+<rect width="800" height="1040" fill="#FCFDFF"/>
+<rect x="18" y="18" width="764" height="1004" rx="10" fill="#FFFFFF" stroke="#3072C9" stroke-width="2"/>
+<rect x="18" y="18" width="764" height="76" rx="10" fill="#3072C9"/>
+<circle cx="52" cy="56" r="16" fill="#89C53F"/>
+<path d="M52 45 v22 M41 56 h22" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+<text x="80" y="50" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">DR. MEHTA'S GLOBAL CAMPUS · VELAPPANCHAVADI · NABL BIOCHEMISTRY</text>
+<text x="80" y="74" fill="#DEF2FF" font-family="Segoe UI, Arial, sans-serif" font-size="13">Internal Medicine &amp; Diabetology Glycemic &amp; Renal Panel · Page 1 of 1</text>
+<rect x="36" y="112" width="728" height="54" rx="8" fill="#DEF2FF" stroke="#3072C9" stroke-opacity="0.35"/>
+<text x="52" y="144" fill="#142132" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600">UHID: MH-015027 | Gopalakrishnan R. | 58y Male | Private AC Bed: V-14 | Dr. Rose Raichel M</text>
+<text x="52" y="192" fill="#54595F" font-family="Segoe UI, Arial, sans-serif" font-size="12">Document ID: DOC-MH015027-01  |  Type: Laboratory Report  |  Captured: 2026-04-12T08:55:00 by Velappanchavadi NABL Lab</text>
+<rect x="48" y="260" width="704" height="270" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+<text x="64" y="288" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">NABL Glycemic &amp; Metabolic Profile (Verified by Dr. Lydia Jeris W)</text>
+<text id="L01" data-line-id="L01" data-bbox-px="60,302,680,24" data-handwritten="0" x="66" y="318" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">HbA1c (HPLC)           : 8.4 %    [H]   (LOINC 4548-4 · Ref &lt; 7.0 %)</text>
+<text id="L02" data-line-id="L02" data-bbox-px="60,330,680,24" data-handwritten="0" x="66" y="346" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">Hemoglobin (Hb)        : 13.4 g/dL      (LOINC 718-7)  |  NEWS2 Score: 1</text>
+<text id="L03" data-line-id="L03" data-bbox-px="60,358,680,24" data-handwritten="0" x="66" y="374" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">Seated Blood Pressure  : 132/80 mmHg    (LOINC 85354-9)</text>
+<text x="48" y="996" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Original Hospital Document Preserved Unmodified · Hospital Companion Local Store (Read-Only Source View)</text>
+</svg>

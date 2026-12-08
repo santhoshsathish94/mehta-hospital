@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from shared.db import append_audit, connect_companion_db, utc_now_iso
+from shared.standards import ABDM_HI_TYPE_BY_DOCTYPE
 from .sample_scans import extract_svg_measured_lines
 
 DOCUMENT_TYPES: tuple[str, ...] = (
@@ -290,6 +291,11 @@ class DocumentStore:
         d = dict(row)
         d["scan_pages"] = json.loads(d.pop("scan_pages_json", "[]"))
         d["needs_association_review"] = bool(d["needs_association_review"])
+        std_meta = ABDM_HI_TYPE_BY_DOCTYPE.get(d.get("doc_type", ""))
+        if std_meta:
+            d["abdm_hi_type"] = std_meta["abdm_hi_type"]
+            d["nabh_clause"] = std_meta["nabh_clause"]
+            d["loinc_doc_code"] = std_meta["loinc_doc_code"]
         return d
 
     def get_document(self, doc_id: str) -> Optional[Dict[str, Any]]:

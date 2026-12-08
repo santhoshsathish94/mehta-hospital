@@ -1,11 +1,403 @@
 {
   "hospital": {
-    "name": "Dr. Mehta's Hospitals",
-    "campuses": [
-      "Chetpet",
-      "Velappanchavadi"
+    "legal_name": "Mehta Multispeciality Hospitals India Pvt. Ltd.",
+    "brand_name": "Dr. Mehta's Hospitals",
+    "founded_year": 1933,
+    "founders": [
+      "Dr. Anantrai Jayanatilal Mehta",
+      "Dr. Savitha Ben Mehta"
     ],
-    "companion_version": "1.0.0-pilot"
+    "leadership": [
+      {
+        "name": "Mr. Dilip Mehta",
+        "role": "Chairperson Emeritus"
+      },
+      {
+        "name": "Dr. Sameer Mehta",
+        "role": "Chairperson"
+      },
+      {
+        "name": "Dr. Pranav Mehta",
+        "role": "Director"
+      },
+      {
+        "name": "Dr. Kannan N",
+        "role": "Group Director, Academics & Medical Advisory"
+      }
+    ],
+    "total_beds": "400+ (Chetpet 220+ · Velappanchavadi Global Campus 200 · 47-Bed Level-III NICU)",
+    "specialties_count": "50+",
+    "accreditations": [
+      "NABH 6th Edition Accredited (Chetpet H-2016-0384)",
+      "NABH 5th Edition Accredited (Velappanchavadi Global Campus)",
+      "NABL Accredited Medical Testing Laboratory (ISO 15189, 2025–2029)",
+      "NABH Accredited Emergency Department"
+    ],
+    "campuses": [
+      {
+        "id": "chetpet",
+        "name": "Chetpet — Central Campus",
+        "address": "No. 2/1, 2, 3, McNichols Road, 3rd Lane, Chetpet, Chennai – 600 031",
+        "emergency_phone": "044 4005 4005",
+        "switchboard": "044 4227 1001 / 1002 / 1003 / 1004 / 1005 / 1234",
+        "appointments_mobile": "+91 98400 81326 / +91 73977 76331",
+        "beds": 220,
+        "centres_of_excellence": [
+          "Pediatrics",
+          "Obstetrics & Gynaecology",
+          "Level-III NICU",
+          "Pediatric Intensive Care Unit (PICU)",
+          "Emergency Medicine"
+        ]
+      },
+      {
+        "id": "velappanchavadi",
+        "name": "Velappanchavadi — Global Campus",
+        "address": "No. 50, Poonamallee High Road, Velappanchavadi, Thiruverkadu, Chennai – 600 077",
+        "emergency_phone": "044 4047 4047",
+        "switchboard": "044 4047 4001 / 044 4047 4057",
+        "appointments_mobile": "+91 87548 89666 / +91 98400 81326",
+        "beds": 200,
+        "centres_of_excellence": [
+          "Cardiology & Cardiac Sciences",
+          "Pediatrics",
+          "Obstetrics & Gynaecology",
+          "Level-III NICU",
+          "Emergency Medicine"
+        ]
+      }
+    ],
+    "spoke_clinics_and_pharmacies": [
+      "Ayanavaram Pharmacy Branch",
+      "Vyasarpadi Consultation, Lab & Pharmacy Spoke",
+      "Ayappakkam Consultation, Lab & Pharmacy Spoke"
+    ],
+    "room_and_ward_categories": [
+      {
+        "category": "General Ward",
+        "code": "GEN",
+        "typical_prefix": "GW"
+      },
+      {
+        "category": "Semi-Private (Twin Sharing)",
+        "code": "SEMI",
+        "typical_prefix": "B"
+      },
+      {
+        "category": "Private AC Room",
+        "code": "PVT-AC",
+        "typical_prefix": "P"
+      },
+      {
+        "category": "Deluxe AC Room",
+        "code": "DLX-AC",
+        "typical_prefix": "D"
+      },
+      {
+        "category": "Pediatric Intensive Care Unit (PICU)",
+        "code": "PICU",
+        "typical_prefix": "PICU"
+      },
+      {
+        "category": "Level-III NICU (47 Beds)",
+        "code": "NICU-L3",
+        "typical_prefix": "NICU"
+      },
+      {
+        "category": "Cardiac & Adult ICU / Step-Down",
+        "code": "CCU",
+        "typical_prefix": "C"
+      },
+      {
+        "category": "Maternity & Birthing Suite",
+        "code": "MAT",
+        "typical_prefix": "M"
+      }
+    ]
+  },
+  "doctors_directory": [
+    {
+      "name": "Dr. Gowrishankar N C",
+      "role": "Head of Pediatrics & Pediatric Pulmonologist",
+      "department": "Pediatrics",
+      "campus": "Chetpet",
+      "languages": "Tamil, English",
+      "schedule": "Mon–Sat 11:00 AM – 12:45 PM"
+    },
+    {
+      "name": "Dr. Premkumar L K",
+      "role": "Deputy Head of Pediatrics",
+      "department": "Pediatrics",
+      "campus": "Chetpet",
+      "languages": "Tamil, English",
+      "schedule": "Mon–Sat 09:30 AM – 01:00 PM"
+    },
+    {
+      "name": "Dr. Gnanabalan M",
+      "role": "Senior Consultant Pediatrician",
+      "department": "Pediatrics",
+      "campus": "Chetpet",
+      "languages": "Tamil, English",
+      "schedule": "Mon–Sat 10:00 AM – 05:00 PM"
+    },
+    {
+      "name": "Dr. Thangavelu S",
+      "role": "Senior Consultant Pediatrician",
+      "department": "Pediatrics",
+      "campus": "Chetpet",
+      "languages": "Tamil, English",
+      "schedule": "Mon–Sat 11:30 AM – 01:30 PM"
+    },
+    {
+      "name": "Dr. Divya M",
+      "role": "Consultant Pediatrician",
+      "department": "Pediatrics",
+      "campus": "Chetpet",
+      "languages": "Tamil, English",
+      "schedule": "Mon–Sat 02:00 PM – 05:00 PM"
+    },
+    {
+      "name": "Dr. Manoj Kumar D",
+      "role": "Deputy Head & Consultant, Pediatrics",
+      "department": "Pediatrics",
+      "campus": "Velappanchavadi",
+      "languages": "Tamil, Telugu, English",
+      "schedule": "Mon–Sat 09:00 AM – 03:00 PM"
+    },
+    {
+      "name": "Dr. Vidhyasagar K",
+      "role": "Consultant, Pediatrics",
+      "department": "Pediatrics",
+      "campus": "Velappanchavadi",
+      "languages": "Tamil, Hindi, English",
+      "schedule": "Mon–Sat 09:00 AM – 03:00 PM"
+    },
+    {
+      "name": "Dr. Sasidaran K",
+      "role": "HOD, Pediatric Intensive Care Unit (PICU)",
+      "department": "PICU",
+      "campus": "Chetpet",
+      "languages": "Tamil, English",
+      "schedule": "24×7 Critical Care"
+    },
+    {
+      "name": "Dr. Sandip Kumar",
+      "role": "Consultant, PICU",
+      "department": "PICU",
+      "campus": "Chetpet",
+      "languages": "Tamil, Hindi, English",
+      "schedule": "24×7 Critical Care"
+    },
+    {
+      "name": "Dr. Muthiah Periyakaruppan",
+      "role": "Deputy Head & Consultant, PICU",
+      "department": "PICU",
+      "campus": "Velappanchavadi",
+      "languages": "Tamil, English, Hindi",
+      "schedule": "Mon–Sat 09:00 AM – 04:00 PM"
+    },
+    {
+      "name": "Dr. Lakshmi V",
+      "role": "Head & Senior Consultant, Level-III NICU",
+      "department": "Neonatology (NICU)",
+      "campus": "Chetpet",
+      "languages": "Tamil, English, Hindi, Malayalam, Telugu",
+      "schedule": "Mon–Sat 11:30 AM – 01:30 PM"
+    },
+    {
+      "name": "Dr. Mangala Barathi",
+      "role": "Consultant Neonatologist",
+      "department": "Neonatology (NICU)",
+      "campus": "Chetpet",
+      "languages": "Tamil, English",
+      "schedule": "NICU Inpatient"
+    },
+    {
+      "name": "Dr. Premalatha R",
+      "role": "HOD & Senior Consultant, Obstetrics & Gynecology",
+      "department": "Obstetrics & Gynecology",
+      "campus": "Chetpet",
+      "languages": "Tamil, English",
+      "schedule": "Mon–Sat 10:30 AM – 12:30 PM"
+    },
+    {
+      "name": "Dr. Nandita A Thakkar",
+      "role": "Senior Consultant, Obstetrics & Gynecology",
+      "department": "Obstetrics & Gynecology",
+      "campus": "Chetpet",
+      "languages": "Tamil, Gujarati, Hindi, Kutchi, English",
+      "schedule": "Mon–Sat 06:00 PM – 07:00 PM"
+    },
+    {
+      "name": "Dr. Priya Kannappan",
+      "role": "Consultant, Obstetrics & Gynecology",
+      "department": "Obstetrics & Gynecology",
+      "campus": "Chetpet",
+      "languages": "Tamil, English, Hindi",
+      "schedule": "Mon–Sat 11:00 AM – 03:00 PM"
+    },
+    {
+      "name": "Dr. Devinivetha S",
+      "role": "Consultant, Obstetrics & Gynecology",
+      "department": "Obstetrics & Gynecology",
+      "campus": "Velappanchavadi",
+      "languages": "Tamil, Hindi, English",
+      "schedule": "Mon–Sat 03:00 PM – 08:00 PM"
+    },
+    {
+      "name": "Dr. Naveen Raja R",
+      "role": "Senior Consultant, Cardiology",
+      "department": "Cardiology",
+      "campus": "Chetpet",
+      "languages": "Tamil, English, Telugu",
+      "schedule": "Mon–Sat Cardiac OPD & Cath Lab"
+    },
+    {
+      "name": "Dr. Vandhanaa Natarajan",
+      "role": "Consultant, Pediatric Cardiology",
+      "department": "Pediatric Cardiology",
+      "campus": "Chetpet",
+      "languages": "Tamil, English",
+      "schedule": "Mon–Sat Pediatric Echo"
+    },
+    {
+      "name": "Dr. Rajesh Kumar R",
+      "role": "Consultant, Pediatric Cardiology",
+      "department": "Pediatric Cardiology",
+      "campus": "Velappanchavadi",
+      "languages": "Tamil, English",
+      "schedule": "Mon–Sat By Appointment"
+    },
+    {
+      "name": "Dr. Navin Balasubramanian",
+      "role": "Head & Senior Consultant, Orthopedics",
+      "department": "Orthopedics",
+      "campus": "Chetpet",
+      "languages": "Tamil, English",
+      "schedule": "Mon–Sat 10:00 AM – 01:00 PM"
+    },
+    {
+      "name": "Dr. Ilavarasan M D",
+      "role": "Senior Consultant & Orthopedic Surgeon",
+      "department": "Orthopedics",
+      "campus": "Chetpet",
+      "languages": "Tamil, English, Hindi",
+      "schedule": "Mon–Sat 04:00 PM – 05:00 PM"
+    },
+    {
+      "name": "Dr. Goutham Kumar A P",
+      "role": "Consultant, Internal Medicine & Diabetology (MD, CCDM)",
+      "department": "Internal Medicine & Diabetology",
+      "campus": "Chetpet",
+      "languages": "Tamil, English",
+      "schedule": "Mon–Sat 12:00 PM – 07:00 PM"
+    },
+    {
+      "name": "Dr. Rose Raichel M",
+      "role": "Senior Consultant, Internal Medicine",
+      "department": "Internal Medicine",
+      "campus": "Velappanchavadi",
+      "languages": "Tamil, English, Hindi",
+      "schedule": "Mon–Sat Morning OPD"
+    },
+    {
+      "name": "Dr. Divya Bharathi Manamohan",
+      "role": "Head & Consultant, Emergency Medicine",
+      "department": "Emergency Medicine",
+      "campus": "Velappanchavadi",
+      "languages": "Tamil, English, Hindi",
+      "schedule": "24×7 Emergency"
+    },
+    {
+      "name": "Dr. Lydia Jeris W",
+      "role": "Consultant, NABL Pathology",
+      "department": "Pathology",
+      "campus": "Velappanchavadi",
+      "languages": "Tamil, English",
+      "schedule": "Mon–Sat 09:30 AM – 04:30 PM"
+    },
+    {
+      "name": "Dr. Pushkala Subramanian",
+      "role": "Consultant, NABL Microbiology",
+      "department": "Microbiology",
+      "campus": "Velappanchavadi",
+      "languages": "Tamil, Hindi, English",
+      "schedule": "NABL Lab Signatory"
+    },
+    {
+      "name": "Dr. Ajith Shankar P S",
+      "role": "Consultant, Radiology & Imaging Sciences",
+      "department": "Radiology",
+      "campus": "Velappanchavadi",
+      "languages": "Tamil, English",
+      "schedule": "CT / MRI / Digital X-Ray / USG"
+    }
+  ],
+  "universal_standards": [
+    {
+      "domain": "Patient Identity & Admission",
+      "standard": "HL7 FHIR R4 Patient/Encounter + ABDM ABHA + HL7 v2 ADT (A01/A02/A03/A04)",
+      "custom_adapter": "Maps legacy HMS SQL columns via hms_field_mapping.toml + Code-128 UHID stickers"
+    },
+    {
+      "domain": "Vital Signs & Nursing Charts",
+      "standard": "LOINC 85353-1 Vital Signs Panel + UCUM units + Pediatric PEWS / Adult NEWS2",
+      "custom_adapter": "Reads paper/digital 4-hourly observation & intake-output sheets"
+    },
+    {
+      "domain": "Initial Intake Assessment",
+      "standard": "NABH 6th Ed. AAC.4 + ABDM HealthDocumentRecord (LOINC 47039-3)",
+      "custom_adapter": "Preserves handwritten triage forms while indexing allergies, pain & fall-risk"
+    },
+    {
+      "domain": "Pathology & Microbiology",
+      "standard": "NABL ISO 15189 + ABDM DiagnosticReportRecord + LOINC analyte codes + UCUM",
+      "custom_adapter": "Rung 0 native PDF/SVG parser extracts born-digital LIS tables with 0 AI"
+    },
+    {
+      "domain": "Radiology & Cardiology Scans",
+      "standard": "DICOM Study/Modality (DX, US, CT, MR, ECG) + LOINC 18748-4 Imaging Report",
+      "custom_adapter": "Links report PDFs/scans to encounter UHID and study accession numbers"
+    },
+    {
+      "domain": "Prescriptions & MAR",
+      "standard": "ABDM PrescriptionRecord + FHIR MedicationRequest + SNOMED CT route",
+      "custom_adapter": "Captures handwritten/printed drug orders strictly as stated (no auto-dosing)"
+    },
+    {
+      "domain": "Discharge Summary",
+      "standard": "NABH AAC.14 14-Element Summary + ABDM DischargeSummaryRecord + ICD-10",
+      "custom_adapter": "Connects historical & current discharge summaries with campus emergency contacts"
+    }
+  ],
+  "hms_field_mapping": {
+    "source": {
+      "adapter": "sqlite_readonly_view",
+      "patients_view": "hms_patients",
+      "encounters_view": "hms_encounters"
+    },
+    "patient_columns": {
+      "patient_id": "patient_id",
+      "full_name": "full_name",
+      "age_display": "age_display",
+      "sex": "sex",
+      "dob": "dob",
+      "blood_group": "blood_group",
+      "campus": "campus",
+      "phone_masked": "phone_masked",
+      "known_allergies_hms": "known_allergies_hms",
+      "abha_address": "abha_address"
+    },
+    "encounter_columns": {
+      "encounter_id": "encounter_id",
+      "department": "department",
+      "ward": "ward",
+      "room_category": "room_category",
+      "bed": "bed",
+      "assigned_doctor": "assigned_doctor",
+      "admission_status": "admission_status",
+      "icd10_code": "icd10_code"
+    }
   },
   "hms_guard": {
     "readonly_verified": true,
@@ -13,8 +405,9 @@
     "pragma_query_only": true,
     "write_attempt_rejected": true,
     "rejection_reason": "attempt to write a readonly database",
-    "hms_patients_synced": 6,
-    "duplicate_registration_allowed": false
+    "hms_patients_synced": 8,
+    "duplicate_registration_allowed": false,
+    "schema_adapter": "sqlite_readonly_view"
   },
   "document_types": [
     "Initial Assessment",
@@ -25,15 +418,15 @@
     "Discharge Summary"
   ],
   "ai": {
-    "enabled": false,
-    "provider": "off",
-    "model_id": "None (Rung 0 Deterministic Core Only)",
-    "model_version": "-",
-    "state": "disabled",
+    "enabled": true,
+    "provider": "verified_layout_ocr",
+    "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+    "model_version": "2026.04",
+    "state": "online",
     "queued_count": 0,
     "clubbed_cache_hits": 0,
     "rung_stats": {
-      "rung0_native": 18
+      "rung0_native": 21
     }
   },
   "patients": [
@@ -44,18 +437,21 @@
       "sex": "Male",
       "dob": "2026-03-29",
       "blood_group": "O+",
-      "campus": "Velappanchavadi",
+      "campus": "Chetpet",
       "phone_masked": "+91 97909 •••63",
       "known_allergies_hms": "No known drug allergies",
+      "abha_address": null,
       "encounter_id": "ENC-2026-8790",
       "department": "Neonatology (NICU)",
-      "ward": "Level-III NICU",
+      "ward": "47-Bed Level-III NICU",
+      "room_category": "Level-III NICU (47 Beds)",
       "bed": "N-03",
-      "assigned_doctor": "Dr. Senthil Nathan",
+      "assigned_doctor": "Dr. Lakshmi V",
       "admission_status": "Admitted",
       "admitted_at": "2026-04-10T18:10:00",
       "discharged_at": null,
-      "visit_reason_hms": "Neonatal unconjugated hyperbilirubinaemia post phototherapy",
+      "visit_reason_hms": "Neonatal unconjugated hyperbilirubinaemia post LED phototherapy",
+      "icd10_code": "P59.9",
       "document_count": 1,
       "review_needed_count": 0
     },
@@ -68,16 +464,19 @@
       "blood_group": "O+",
       "campus": "Chetpet",
       "phone_masked": "+91 98401 •••42",
-      "known_allergies_hms": "Ibuprofen (mild GI intolerance)",
+      "known_allergies_hms": "Ibuprofen (mild GI intolerance — SNOMED 293619002)",
+      "abha_address": "aarav.subramanian@abdm",
       "encounter_id": "ENC-2026-8841",
       "department": "Pediatric",
-      "ward": "Pediatric Ward B",
+      "ward": "Pediatric Inpatient Block B",
+      "room_category": "Semi-Private (Twin Sharing)",
       "bed": "B-12",
-      "assigned_doctor": "Dr. Kumar",
+      "assigned_doctor": "Dr. Premkumar L K (Dr. Kumar)",
       "admission_status": "Admitted",
       "admitted_at": "2026-04-12T08:30:00",
       "discharged_at": null,
-      "visit_reason_hms": "Acute febrile illness with lower respiratory tract symptoms",
+      "visit_reason_hms": "Acute febrile lower respiratory tract illness — IV hydration & monitoring",
+      "icd10_code": "J20.9",
       "document_count": 12,
       "review_needed_count": 1
     },
@@ -90,16 +489,19 @@
       "blood_group": "B+",
       "campus": "Chetpet",
       "phone_masked": "+91 94442 •••18",
-      "known_allergies_hms": "Sulfonamides (rash)",
+      "known_allergies_hms": "Sulfonamides (cutaneous rash — SNOMED 91939003)",
+      "abha_address": "lakshmi.narayanan64@abdm",
       "encounter_id": "ENC-2026-8859",
       "department": "Cardiology",
-      "ward": "Cardiology Step-Down",
+      "ward": "Cardiac Step-Down Unit",
+      "room_category": "Private AC Room",
       "bed": "C-04",
-      "assigned_doctor": "Dr. Meenakshi Sundaram",
+      "assigned_doctor": "Dr. Naveen Raja R",
       "admission_status": "Admitted",
       "admitted_at": "2026-04-12T09:15:00",
       "discharged_at": null,
-      "visit_reason_hms": "Blood pressure optimisation & exertional dyspnoea evaluation",
+      "visit_reason_hms": "Hypertensive heart evaluation & exertional dyspnoea workup",
+      "icd10_code": "I10",
       "document_count": 2,
       "review_needed_count": 0
     },
@@ -113,15 +515,68 @@
       "campus": "Chetpet",
       "phone_masked": "+91 98845 •••71",
       "known_allergies_hms": "No known drug allergies",
+      "abha_address": "kavya.raghavan@abdm",
       "encounter_id": "ENC-2026-8872",
       "department": "Obstetrics & Gynecology",
-      "ward": "Maternity Ward M",
+      "ward": "Savitha Ben Maternity Wing",
+      "room_category": "Deluxe AC Room",
       "bed": "M-08",
-      "assigned_doctor": "Dr. Priya Venkatesh",
+      "assigned_doctor": "Dr. Premalatha R",
       "admission_status": "Admitted",
       "admitted_at": "2026-04-12T10:40:00",
       "discharged_at": null,
-      "visit_reason_hms": "36-week antenatal inpatient fetal monitoring",
+      "visit_reason_hms": "36-week third-trimester antenatal fetal surveillance",
+      "icd10_code": "Z34.83",
+      "document_count": 1,
+      "review_needed_count": 0
+    },
+    {
+      "patient_id": "MH-015018",
+      "full_name": "Arjun Venkatesan",
+      "age_display": "9 yrs",
+      "sex": "Male",
+      "dob": "2016-10-05",
+      "blood_group": "A1+",
+      "campus": "Chetpet",
+      "phone_masked": "+91 98407 •••31",
+      "known_allergies_hms": "Avoid NSAIDs (thrombocytopenia precaution)",
+      "abha_address": "arjun.v2016@abdm",
+      "encounter_id": "ENC-2026-8911",
+      "department": "PICU",
+      "ward": "Pediatric Intensive Care Unit",
+      "room_category": "Pediatric Intensive Care Unit (PICU)",
+      "bed": "PICU-02",
+      "assigned_doctor": "Dr. Sasidaran K",
+      "admission_status": "Admitted",
+      "admitted_at": "2026-04-12T13:50:00",
+      "discharged_at": null,
+      "visit_reason_hms": "Pediatric dengue with warning signs — serial PCV & fluid titration",
+      "icd10_code": "A97.1",
+      "document_count": 1,
+      "review_needed_count": 0
+    },
+    {
+      "patient_id": "MH-015027",
+      "full_name": "Gopalakrishnan R.",
+      "age_display": "58 yrs",
+      "sex": "Male",
+      "dob": "1967-05-18",
+      "blood_group": "O+",
+      "campus": "Velappanchavadi",
+      "phone_masked": "+91 94450 •••92",
+      "known_allergies_hms": "No known drug allergies",
+      "abha_address": "gopalakrishnan.r@abdm",
+      "encounter_id": "ENC-2026-8924",
+      "department": "Internal Medicine & Diabetology",
+      "ward": "Global Campus Medical Wing",
+      "room_category": "Private AC Room",
+      "bed": "V-14",
+      "assigned_doctor": "Dr. Rose Raichel M",
+      "admission_status": "Admitted",
+      "admitted_at": "2026-04-12T08:15:00",
+      "discharged_at": null,
+      "visit_reason_hms": "Type 2 diabetes glycemic optimisation & blood pressure review",
+      "icd10_code": "E11.65",
       "document_count": 1,
       "review_needed_count": 0
     },
@@ -134,16 +589,19 @@
       "blood_group": "B+",
       "campus": "Velappanchavadi",
       "phone_masked": "+91 99620 •••89",
-      "known_allergies_hms": "House dust mites (environmental)",
+      "known_allergies_hms": "House dust mites (environmental trigger)",
+      "abha_address": null,
       "encounter_id": "ENC-2026-8903",
-      "department": "Pediatric OP",
-      "ward": "Outpatient Block 2",
+      "department": "Pediatrics",
+      "ward": "Global Campus Pediatric OPD",
+      "room_category": "OP Consultation",
       "bed": "OP-04",
-      "assigned_doctor": "Dr. Kumar",
+      "assigned_doctor": "Dr. Manoj Kumar D",
       "admission_status": "OP Consultation",
       "admitted_at": "2026-04-12T13:00:00",
       "discharged_at": null,
-      "visit_reason_hms": "Episodic wheeze review & spacer technique check",
+      "visit_reason_hms": "Episodic viral/dust-triggered wheeze & valved spacer review",
+      "icd10_code": "J45.20",
       "document_count": 1,
       "review_needed_count": 0
     },
@@ -157,15 +615,18 @@
       "campus": "Chetpet",
       "phone_masked": "+91 98410 •••05",
       "known_allergies_hms": "Tramadol (nausea)",
+      "abha_address": "sundararajan.v@abdm",
       "encounter_id": "ENC-2026-8615",
       "department": "Orthopedics",
-      "ward": "Ortho Inpatient Unit",
+      "ward": "Orthopedics & Trauma Ward",
+      "room_category": "General Ward",
       "bed": "OR-06",
-      "assigned_doctor": "Dr. Arvind Rajagopal",
+      "assigned_doctor": "Dr. Navin Balasubramanian",
       "admission_status": "Discharged",
       "admitted_at": "2026-04-07T14:00:00",
       "discharged_at": "2026-04-10T15:30:00",
-      "visit_reason_hms": "Right tibial shaft fracture — interlocking nailing follow-up",
+      "visit_reason_hms": "Closed interlocking nailing of right tibial shaft fracture",
+      "icd10_code": "S82.201A",
       "document_count": 1,
       "review_needed_count": 0
     }
@@ -188,7 +649,10 @@
       "suggested_patient_id": "MH-014902",
       "scan_pages": [
         "scans/DOC-MH014825-12_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "DiagnosticReportRecord",
+      "nabh_clause": "NABL ISO 15189:2022 — Verified Diagnostic Laboratory Report",
+      "loinc_doc_code": "11502-2"
     },
     {
       "doc_id": "DOC-MH014825-08",
@@ -198,7 +662,7 @@
       "document_date": "2026-04-12",
       "page_count": 1,
       "scan_path": "scans/DOC-MH014825-08_p1.svg",
-      "sha256": "89b5da786f92f957685287f866951b61bf56e37d5213f8f8fe10130638ca0f12",
+      "sha256": "e3c0e2316bebf3473e6f467575a7991010ab494f44ed7d93e1a0c5700b9ae738",
       "captured_by": "Microbiology Lab Scan",
       "captured_at": "2026-04-12T20:05:00",
       "intake_source": "patient_page",
@@ -207,7 +671,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014825-08_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "DiagnosticReportRecord",
+      "nabh_clause": "NABL ISO 15189:2022 — Verified Diagnostic Laboratory Report",
+      "loinc_doc_code": "11502-2"
     },
     {
       "doc_id": "DOC-MH014825-05",
@@ -226,7 +693,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014825-05_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "OPConsultRecord",
+      "nabh_clause": "NABH 6th Ed. COP.1 — Clinical Progress & Consultation Record",
+      "loinc_doc_code": "11506-3"
     },
     {
       "doc_id": "DOC-MH014825-10",
@@ -245,7 +715,32 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014825-10_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "HealthDocumentRecord",
+      "nabh_clause": "NABH 6th Ed. AAC.4 — Inpatient Initial Medical & Nursing Assessment",
+      "loinc_doc_code": "47039-3"
+    },
+    {
+      "doc_id": "DOC-MH015018-01",
+      "patient_id": "MH-015018",
+      "title": "PICU Hourly Hemodynamic, Hematocrit & Fluid Balance Sheet",
+      "doc_type": "Initial Assessment",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH015018-01_p1.svg",
+      "sha256": "b9d56c5dd15dd69861f09623a8df15046192ebda67fcbffdd6806d0662577617",
+      "captured_by": "PICU Charge Nurse Kavitha M.",
+      "captured_at": "2026-04-12T14:20:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-015018",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH015018-01_p1.svg"
+      ],
+      "abdm_hi_type": "HealthDocumentRecord",
+      "nabh_clause": "NABH 6th Ed. AAC.4 — Inpatient Initial Medical & Nursing Assessment",
+      "loinc_doc_code": "47039-3"
     },
     {
       "doc_id": "DOC-MH015004-01",
@@ -255,7 +750,7 @@
       "document_date": "2026-04-12",
       "page_count": 1,
       "scan_path": "scans/DOC-MH015004-01_p1.svg",
-      "sha256": "b9040f9d3cc1825df3449a062dfcfbcc5eb1fd2ca6ae964080907a23625b7c62",
+      "sha256": "9c5e1cf37c2de569f069af48df0e6912a438cdbdc24dda2dc6c1439b97a57f61",
       "captured_by": "Velappanchavadi OP Desk",
       "captured_at": "2026-04-12T13:15:00",
       "intake_source": "patient_page",
@@ -264,7 +759,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH015004-01_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "PrescriptionRecord",
+      "nabh_clause": "NABH 6th Ed. MOM.4 — Standardized Legible Medication Order",
+      "loinc_doc_code": "57833-6"
     },
     {
       "doc_id": "DOC-MH014825-09",
@@ -283,7 +781,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014825-09_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "DiagnosticReportRecord",
+      "nabh_clause": "NABL ISO 15189:2022 — Verified Diagnostic Laboratory Report",
+      "loinc_doc_code": "11502-2"
     },
     {
       "doc_id": "DOC-MH014825-04",
@@ -293,7 +794,7 @@
       "document_date": "2026-04-12",
       "page_count": 1,
       "scan_path": "scans/DOC-MH014825-04_p1.svg",
-      "sha256": "dc67247302ae517637c883be18aacbe4c09799820334eac9f3cfb7136657c9c1",
+      "sha256": "735f4f7e7045a7a335facc8e27173cb4128068621b85d728b07d2c14f43e6338",
       "captured_by": "Radiology Desk Scan",
       "captured_at": "2026-04-12T11:30:00",
       "intake_source": "patient_page",
@@ -302,7 +803,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014825-04_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "DiagnosticReportRecord",
+      "nabh_clause": "NABH AAC.6 / DICOM — Diagnostic Imaging & Cardiac Investigation",
+      "loinc_doc_code": "18748-4"
     },
     {
       "doc_id": "DOC-MH014940-01",
@@ -312,7 +816,7 @@
       "document_date": "2026-04-12",
       "page_count": 1,
       "scan_path": "scans/DOC-MH014940-01_p1.svg",
-      "sha256": "f416fffb6c57e639f1dc3dfe4d5be9fe738d43963fd18aac73a8f6b003d1d833",
+      "sha256": "8f02376ea16f088f91341367c69dfa6a80ba55f4eb99b5b584efbe316b4bfc72",
       "captured_by": "Maternity Nurse Anitha P.",
       "captured_at": "2026-04-12T11:15:00",
       "intake_source": "patient_page",
@@ -321,7 +825,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014940-01_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "DiagnosticReportRecord",
+      "nabh_clause": "NABH AAC.6 / DICOM — Diagnostic Imaging & Cardiac Investigation",
+      "loinc_doc_code": "18748-4"
     },
     {
       "doc_id": "DOC-MH014825-03",
@@ -340,7 +847,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014825-03_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "PrescriptionRecord",
+      "nabh_clause": "NABH 6th Ed. MOM.4 — Standardized Legible Medication Order",
+      "loinc_doc_code": "57833-6"
     },
     {
       "doc_id": "DOC-MH014902-02",
@@ -359,7 +869,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014902-02_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "PrescriptionRecord",
+      "nabh_clause": "NABH 6th Ed. MOM.4 — Standardized Legible Medication Order",
+      "loinc_doc_code": "57833-6"
     },
     {
       "doc_id": "DOC-MH014825-02",
@@ -369,7 +882,7 @@
       "document_date": "2026-04-12",
       "page_count": 1,
       "scan_path": "scans/DOC-MH014825-02_p1.svg",
-      "sha256": "f5918122b017a488ef8576a452ef12ed92c2115144ab43a5f59ae0342d262904",
+      "sha256": "5ce45e3c5dfe61f03e722a8a279aefa80c54a188082429bdd2e1600668ce3f26",
       "captured_by": "Lab Interface Scan · MRD",
       "captured_at": "2026-04-12T10:18:00",
       "intake_source": "patient_page",
@@ -378,7 +891,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014825-02_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "DiagnosticReportRecord",
+      "nabh_clause": "NABL ISO 15189:2022 — Verified Diagnostic Laboratory Report",
+      "loinc_doc_code": "11502-2"
     },
     {
       "doc_id": "DOC-MH014902-01",
@@ -388,7 +904,7 @@
       "document_date": "2026-04-12",
       "page_count": 1,
       "scan_path": "scans/DOC-MH014902-01_p1.svg",
-      "sha256": "9b1c56a84f00375533b4c5f2f700430f5e2e8b8d817cf501f98ddfbfc81db63c",
+      "sha256": "083ab96ab0317fa0ac6ccdbaba97a1a6d3130fd79eab7b664180fbac883f05d9",
       "captured_by": "Cardiology Lab Tech",
       "captured_at": "2026-04-12T09:50:00",
       "intake_source": "patient_page",
@@ -397,7 +913,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014902-01_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "DiagnosticReportRecord",
+      "nabh_clause": "NABH AAC.6 / DICOM — Diagnostic Imaging & Cardiac Investigation",
+      "loinc_doc_code": "18748-4"
     },
     {
       "doc_id": "DOC-MH014825-07",
@@ -416,7 +935,32 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014825-07_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "HealthDocumentRecord",
+      "nabh_clause": "NABH 6th Ed. AAC.4 — Inpatient Initial Medical & Nursing Assessment",
+      "loinc_doc_code": "47039-3"
+    },
+    {
+      "doc_id": "DOC-MH015027-01",
+      "patient_id": "MH-015027",
+      "title": "Internal Medicine & Diabetology Glycemic & Renal Panel",
+      "doc_type": "Laboratory Report",
+      "document_date": "2026-04-12",
+      "page_count": 1,
+      "scan_path": "scans/DOC-MH015027-01_p1.svg",
+      "sha256": "020bb3e527106a7daf82861ca90426e8bd9acc5fe9e7b1ae5bbc2e535729d7a4",
+      "captured_by": "Velappanchavadi NABL Lab",
+      "captured_at": "2026-04-12T08:55:00",
+      "intake_source": "patient_page",
+      "detected_header_uhid": "MH-015027",
+      "needs_association_review": false,
+      "suggested_patient_id": null,
+      "scan_pages": [
+        "scans/DOC-MH015027-01_p1.svg"
+      ],
+      "abdm_hi_type": "DiagnosticReportRecord",
+      "nabh_clause": "NABL ISO 15189:2022 — Verified Diagnostic Laboratory Report",
+      "loinc_doc_code": "11502-2"
     },
     {
       "doc_id": "DOC-MH014825-01",
@@ -426,7 +970,7 @@
       "document_date": "2026-04-12",
       "page_count": 2,
       "scan_path": "scans/DOC-MH014825-01_p1.svg",
-      "sha256": "3bfa51fc9a2611cf2f6c20562a10a4ec3bcf5fa210b28977a0ed08cae389c7c7",
+      "sha256": "53a289f8c49e7546aa562aa44bf8a6fb419f6c7bfe6f14437782fcd939a68086",
       "captured_by": "Staff Nurse Revathi S.",
       "captured_at": "2026-04-12T08:42:00",
       "intake_source": "patient_page",
@@ -436,7 +980,10 @@
       "scan_pages": [
         "scans/DOC-MH014825-01_p1.svg",
         "scans/DOC-MH014825-01_p2.svg"
-      ]
+      ],
+      "abdm_hi_type": "HealthDocumentRecord",
+      "nabh_clause": "NABH 6th Ed. AAC.4 — Inpatient Initial Medical & Nursing Assessment",
+      "loinc_doc_code": "47039-3"
     },
     {
       "doc_id": "DOC-MH014788-01",
@@ -446,7 +993,7 @@
       "document_date": "2026-04-12",
       "page_count": 1,
       "scan_path": "scans/DOC-MH014788-01_p1.svg",
-      "sha256": "e5f3c45f45a90de4b612eceea736507d4eb0edf953443dbef967715030ae1f45",
+      "sha256": "be626d1fedc8768ebab129dbfa7a3d25d6cd84f624edd97dcee0f1babb7e36ab",
       "captured_by": "NICU Charge Nurse Deepa M.",
       "captured_at": "2026-04-12T07:45:00",
       "intake_source": "patient_page",
@@ -455,7 +1002,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014788-01_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "DiagnosticReportRecord",
+      "nabh_clause": "NABL ISO 15189:2022 — Verified Diagnostic Laboratory Report",
+      "loinc_doc_code": "11502-2"
     },
     {
       "doc_id": "DOC-MH014611-01",
@@ -465,7 +1015,7 @@
       "document_date": "2026-04-10",
       "page_count": 1,
       "scan_path": "scans/DOC-MH014611-01_p1.svg",
-      "sha256": "a6d59236f3c6a035c76c19c6ee2beb6643961cec5332698e55539e29e4219d05",
+      "sha256": "0b6e5e074b3786084a0804554081639711fa07651deed3084967ad2ca9c5b4fb",
       "captured_by": "Orthopedics Discharge Desk",
       "captured_at": "2026-04-10T15:30:00",
       "intake_source": "patient_page",
@@ -474,7 +1024,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014611-01_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "DischargeSummaryRecord",
+      "nabh_clause": "NABH 6th Ed. AAC.14 — Mandatory 14-Field Standardized Discharge Summary",
+      "loinc_doc_code": "18842-5"
     },
     {
       "doc_id": "DOC-MH014825-06",
@@ -493,7 +1046,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014825-06_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "OPConsultRecord",
+      "nabh_clause": "NABH 6th Ed. COP.1 — Clinical Progress & Consultation Record",
+      "loinc_doc_code": "11506-3"
     },
     {
       "doc_id": "DOC-MH014825-11",
@@ -512,7 +1068,10 @@
       "suggested_patient_id": null,
       "scan_pages": [
         "scans/DOC-MH014825-11_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "DischargeSummaryRecord",
+      "nabh_clause": "NABH 6th Ed. AAC.14 — Mandatory 14-Field Standardized Discharge Summary",
+      "loinc_doc_code": "18842-5"
     }
   ],
   "review_queue_documents": [
@@ -533,34 +1092,1580 @@
       "suggested_patient_id": "MH-014902",
       "scan_pages": [
         "scans/DOC-MH014825-12_p1.svg"
-      ]
+      ],
+      "abdm_hi_type": "DiagnosticReportRecord",
+      "nabh_clause": "NABL ISO 15189:2022 — Verified Diagnostic Laboratory Report",
+      "loinc_doc_code": "11502-2"
     }
   ],
-  "ai_summaries_by_patient": {},
-  "ai_facts_by_patient": {},
-  "extraction_runs": [],
+  "ai_summaries_by_patient": {
+    "MH-014788": {
+      "patient_id": "MH-014788",
+      "summary_text": "Recorded values across linked documents: Total Serum Bilirubin: 13.8 mg/dL; Recorded Weight: 3.12 kg.",
+      "fact_count": 2,
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "review_notice": "AI Extracted · Needs Review (Non-Diagnostic)"
+    },
+    "MH-014825": {
+      "patient_id": "MH-014825",
+      "summary_text": "Recorded values across linked documents: Documented Sensitivity: Documented mild GI intolerance to Ibuprofen; Chest Radiograph: Mild bilateral perihilar bronchial wall thickening noted.; 12h Blood Culture: NO GROWTH SO FAR; Hemoglobin (Hb): 11.8 g/dL; Total WBC Count: 14,200 /µL; Platelet Count: 245,000 /µL.",
+      "fact_count": 15,
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "review_notice": "AI Extracted · Needs Review (Non-Diagnostic)"
+    },
+    "MH-014902": {
+      "patient_id": "MH-014902",
+      "summary_text": "Recorded values across linked documents: 2D Echo LVEF: 54 %; hs-Troponin-I: 8 ng/L; Antihypertensive Order: Tab. Telmisartan 40 mg PO OD.",
+      "fact_count": 3,
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "review_notice": "AI Extracted · Needs Review (Non-Diagnostic)"
+    },
+    "MH-014940": {
+      "patient_id": "MH-014940",
+      "summary_text": "Recorded values across linked documents: Fetal NST (20 min): REACTIVE — baseline FHR 142 bpm; Hemoglobin (Hb): 11.4 g/dL; Maternal Blood Pressure: 116/74 mmHg.",
+      "fact_count": 3,
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "review_notice": "AI Extracted · Needs Review (Non-Diagnostic)"
+    },
+    "MH-015018": {
+      "patient_id": "MH-015018",
+      "summary_text": "Recorded values across linked documents: Packed Cell Volume (PCV): 38.5 %; Platelet Count: 92,000 /µL; Temperature: 37.8 °C; Heart Rate: 96 bpm; SpO2 (Room Air): 99 %; Recorded Weight: 28.0 kg.",
+      "fact_count": 6,
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "review_notice": "AI Extracted · Needs Review (Non-Diagnostic)"
+    },
+    "MH-015027": {
+      "patient_id": "MH-015027",
+      "summary_text": "Recorded values across linked documents: HbA1c (HPLC): 8.4 %; Hemoglobin (Hb): 13.4 g/dL; Seated Blood Pressure: 132/80 mmHg.",
+      "fact_count": 3,
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "review_notice": "AI Extracted · Needs Review (Non-Diagnostic)"
+    },
+    "MH-015004": {
+      "patient_id": "MH-015004",
+      "summary_text": "Recorded values across linked documents: Inhaler Spacer Order: MDI Levosalbutamol 50 mcg — 2 puffs via pediatric valved spacer.",
+      "fact_count": 1,
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "review_notice": "AI Extracted · Needs Review (Non-Diagnostic)"
+    },
+    "MH-014611": {
+      "patient_id": "MH-014611",
+      "summary_text": "Recorded values across linked documents: Post-Op Check X-Ray: satisfactory anatomical alignment & hardware position.",
+      "fact_count": 1,
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "review_notice": "AI Extracted · Needs Review (Non-Diagnostic)"
+    }
+  },
+  "ai_facts_by_patient": {
+    "MH-014788": [
+      {
+        "fact_id": "FACT-EB72EF7830",
+        "source_doc_id": "DOC-MH014788-01",
+        "extraction_run_id": "RUN-D6004DA443",
+        "category": "Laboratory Results",
+        "label": "Total Serum Bilirubin",
+        "value": "13.8",
+        "original_ai_value": "13.8",
+        "unit": "mg/dL",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Total Serum Bilirubin: 13.8 mg/dL",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 312,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "1975-2",
+        "ucum_unit": "mg/dL"
+      },
+      {
+        "fact_id": "FACT-5DD3CF8104",
+        "source_doc_id": "DOC-MH014788-01",
+        "extraction_run_id": "RUN-D6004DA443",
+        "category": "Observations & Vitals",
+        "label": "Recorded Weight",
+        "value": "3.12",
+        "original_ai_value": "3.12",
+        "unit": "kg",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Current Weight: 3.12 kg",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L02"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 340,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "29463-7",
+        "ucum_unit": "kg"
+      }
+    ],
+    "MH-014825": [
+      {
+        "fact_id": "FACT-A39F0C6816",
+        "source_doc_id": "DOC-MH014825-01",
+        "extraction_run_id": "RUN-690A869A9F",
+        "category": "Allergies & Sensitivities",
+        "label": "Documented Sensitivity",
+        "value": "Documented mild GI intolerance to Ibuprofen",
+        "original_ai_value": "Documented mild GI intolerance to Ibuprofen",
+        "unit": "",
+        "flag": "ALERT",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Documented mild GI intolerance to Ibuprofen",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L06"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 697,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        }
+      },
+      {
+        "fact_id": "FACT-7A49D51D29",
+        "source_doc_id": "DOC-MH014825-04",
+        "extraction_run_id": "RUN-B96A715078",
+        "category": "Investigations",
+        "label": "Chest Radiograph",
+        "value": "Mild bilateral perihilar bronchial wall thickening noted.",
+        "original_ai_value": "Mild bilateral perihilar bronchial wall thickening noted.",
+        "unit": "",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Mild bilateral perihilar bronchial wall thickening noted.",
+        "confidence": 0.99,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 302,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "36643-5",
+        "ucum_unit": ""
+      },
+      {
+        "fact_id": "FACT-731805CC22",
+        "source_doc_id": "DOC-MH014825-08",
+        "extraction_run_id": "RUN-0E1137AA0C",
+        "category": "Laboratory Results",
+        "label": "12h Blood Culture",
+        "value": "NO GROWTH SO FAR",
+        "original_ai_value": "NO GROWTH SO FAR",
+        "unit": "",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "12-hour BACTEC aerobic bottle incubation: NO GROWTH SO FAR",
+        "confidence": 0.99,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 333,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "600-7",
+        "ucum_unit": ""
+      },
+      {
+        "fact_id": "FACT-C9B2681EDC",
+        "source_doc_id": "DOC-MH014825-02",
+        "extraction_run_id": "RUN-BD9BD1E409",
+        "category": "Laboratory Results",
+        "label": "Hemoglobin (Hb)",
+        "value": "11.8",
+        "original_ai_value": "11.8",
+        "unit": "g/dL",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Hemoglobin (Hb)        : 11.8 g/dL",
+        "confidence": 0.99,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 281,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "718-7",
+        "ucum_unit": "g/dL"
+      },
+      {
+        "fact_id": "FACT-8547267186",
+        "source_doc_id": "DOC-MH014825-02",
+        "extraction_run_id": "RUN-BD9BD1E409",
+        "category": "Laboratory Results",
+        "label": "Total WBC Count",
+        "value": "14,200",
+        "original_ai_value": "14,200",
+        "unit": "/µL",
+        "flag": "H",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Total WBC Count        : 14,200 /µL  [H]",
+        "confidence": 0.99,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L02"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 309,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "6690-2",
+        "ucum_unit": "10*3/uL"
+      },
+      {
+        "fact_id": "FACT-B0CA6CD295",
+        "source_doc_id": "DOC-MH014825-02",
+        "extraction_run_id": "RUN-BD9BD1E409",
+        "category": "Laboratory Results",
+        "label": "Platelet Count",
+        "value": "245,000",
+        "original_ai_value": "245,000",
+        "unit": "/µL",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Platelet Count         : 245,000 /µL",
+        "confidence": 0.99,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L04"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 365,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "777-3",
+        "ucum_unit": "10*3/uL"
+      },
+      {
+        "fact_id": "FACT-2744BED8DA",
+        "source_doc_id": "DOC-MH014825-02",
+        "extraction_run_id": "RUN-BD9BD1E409",
+        "category": "Laboratory Results",
+        "label": "C-Reactive Protein (CRP)",
+        "value": "38.4",
+        "original_ai_value": "38.4",
+        "unit": "mg/L",
+        "flag": "H",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "C-Reactive Protein (CRP): 38.4 mg/L  [H]",
+        "confidence": 0.99,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L05"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 593,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "1988-5",
+        "ucum_unit": "mg/L"
+      },
+      {
+        "fact_id": "FACT-99A0640FD4",
+        "source_doc_id": "DOC-MH014825-03",
+        "extraction_run_id": "RUN-7A12C7CB52",
+        "category": "Medications (Recorded Orders)",
+        "label": "IV Antibiotic Order",
+        "value": "Inj. Ceftriaxone 1 g IV OD",
+        "original_ai_value": "Inj. Ceftriaxone 1 g IV OD",
+        "unit": "",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "1. Inj. Ceftriaxone 1 g IV OD",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 291,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        }
+      },
+      {
+        "fact_id": "FACT-9ED41085AD",
+        "source_doc_id": "DOC-MH014825-03",
+        "extraction_run_id": "RUN-7A12C7CB52",
+        "category": "Medications (Recorded Orders)",
+        "label": "Antipyretic Order",
+        "value": "Syp. Paracetamol (250 mg / 5 mL) — 7 mL PO q6h PRN",
+        "original_ai_value": "Syp. Paracetamol (250 mg / 5 mL) — 7 mL PO q6h PRN",
+        "unit": "",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "2. Syp. Paracetamol (250 mg / 5 mL) — 7 mL PO q6h PRN",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L02"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 319,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        }
+      },
+      {
+        "fact_id": "FACT-BFF0E4F2DC",
+        "source_doc_id": "DOC-MH014825-03",
+        "extraction_run_id": "RUN-7A12C7CB52",
+        "category": "Medications (Recorded Orders)",
+        "label": "Nebulisation Order",
+        "value": "Nebulisation Salbutamol 2.5 mg in 3 mL NS q8h",
+        "original_ai_value": "Nebulisation Salbutamol 2.5 mg in 3 mL NS q8h",
+        "unit": "",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "3. Nebulisation Salbutamol 2.5 mg in 3 mL NS q8h",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L03"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 347,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        }
+      },
+      {
+        "fact_id": "FACT-C07597F10F",
+        "source_doc_id": "DOC-MH014825-01",
+        "extraction_run_id": "RUN-690A869A9F",
+        "category": "Observations & Vitals",
+        "label": "Temperature",
+        "value": "38.9",
+        "original_ai_value": "38.9",
+        "unit": "°C",
+        "flag": "H",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Temperature: 38.9 °C",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L03"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 468,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "8310-5",
+        "ucum_unit": "Cel"
+      },
+      {
+        "fact_id": "FACT-6216C22ECE",
+        "source_doc_id": "DOC-MH014825-01",
+        "extraction_run_id": "RUN-690A869A9F",
+        "category": "Observations & Vitals",
+        "label": "Heart Rate",
+        "value": "112",
+        "original_ai_value": "112",
+        "unit": "bpm",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Heart Rate: 112 bpm",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L03"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 468,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "8867-4",
+        "ucum_unit": "/min"
+      },
+      {
+        "fact_id": "FACT-1BE985D287",
+        "source_doc_id": "DOC-MH014825-01",
+        "extraction_run_id": "RUN-690A869A9F",
+        "category": "Observations & Vitals",
+        "label": "SpO2 (Room Air)",
+        "value": "97",
+        "original_ai_value": "97",
+        "unit": "%",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "SpO2: 97 %",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L04"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 496,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "59408-5",
+        "ucum_unit": "%"
+      },
+      {
+        "fact_id": "FACT-177D0850A2",
+        "source_doc_id": "DOC-MH014825-01",
+        "extraction_run_id": "RUN-690A869A9F",
+        "category": "Observations & Vitals",
+        "label": "Recorded Weight",
+        "value": "22.4",
+        "original_ai_value": "22.4",
+        "unit": "kg",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Weight: 22.4 kg",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L05"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 524,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "29463-7",
+        "ucum_unit": "kg"
+      },
+      {
+        "fact_id": "FACT-BB37708474",
+        "source_doc_id": "DOC-MH014825-01",
+        "extraction_run_id": "RUN-C8356714B0",
+        "category": "Observations & Vitals",
+        "label": "16:30 Ward Temp Trend",
+        "value": "37.6",
+        "original_ai_value": "37.6",
+        "unit": "°C",
+        "flag": "",
+        "source_page": 2,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "16:30  |  Temp 37.6 °C",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L03"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 347,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "8310-5",
+        "ucum_unit": "Cel"
+      }
+    ],
+    "MH-014902": [
+      {
+        "fact_id": "FACT-DAF1C0740F",
+        "source_doc_id": "DOC-MH014902-01",
+        "extraction_run_id": "RUN-3633D4D1D6",
+        "category": "Investigations",
+        "label": "2D Echo LVEF",
+        "value": "54",
+        "original_ai_value": "54",
+        "unit": "%",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "LV Ejection Fraction (LVEF): 54 %",
+        "confidence": 0.99,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 302,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "10230-1",
+        "ucum_unit": "%"
+      },
+      {
+        "fact_id": "FACT-9F93E53C3E",
+        "source_doc_id": "DOC-MH014902-01",
+        "extraction_run_id": "RUN-3633D4D1D6",
+        "category": "Laboratory Results",
+        "label": "hs-Troponin-I",
+        "value": "8",
+        "original_ai_value": "8",
+        "unit": "ng/L",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Troponin-I: 8 ng/L",
+        "confidence": 0.99,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L03"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 582,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "49563-0",
+        "ucum_unit": "ng/L"
+      },
+      {
+        "fact_id": "FACT-29CDAF80A4",
+        "source_doc_id": "DOC-MH014902-02",
+        "extraction_run_id": "RUN-C0A85DADBE",
+        "category": "Medications (Recorded Orders)",
+        "label": "Antihypertensive Order",
+        "value": "Tab. Telmisartan 40 mg PO OD",
+        "original_ai_value": "Tab. Telmisartan 40 mg PO OD",
+        "unit": "",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "1. Tab. Telmisartan 40 mg PO OD",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 312,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        }
+      }
+    ],
+    "MH-014940": [
+      {
+        "fact_id": "FACT-B4EF6F8C45",
+        "source_doc_id": "DOC-MH014940-01",
+        "extraction_run_id": "RUN-20349A1FC2",
+        "category": "Investigations",
+        "label": "Fetal NST (20 min)",
+        "value": "REACTIVE — baseline FHR 142 bpm",
+        "original_ai_value": "REACTIVE — baseline FHR 142 bpm",
+        "unit": "",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Fetal NST (20 min): REACTIVE — baseline FHR 142 bpm",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L02"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 340,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "55283-6",
+        "ucum_unit": ""
+      },
+      {
+        "fact_id": "FACT-31F2E7B549",
+        "source_doc_id": "DOC-MH014940-01",
+        "extraction_run_id": "RUN-20349A1FC2",
+        "category": "Laboratory Results",
+        "label": "Hemoglobin (Hb)",
+        "value": "11.4",
+        "original_ai_value": "11.4",
+        "unit": "g/dL",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Hemoglobin: 11.4 g/dL",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 312,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "718-7",
+        "ucum_unit": "g/dL"
+      },
+      {
+        "fact_id": "FACT-DC0C1BAE7D",
+        "source_doc_id": "DOC-MH014940-01",
+        "extraction_run_id": "RUN-20349A1FC2",
+        "category": "Observations & Vitals",
+        "label": "Maternal Blood Pressure",
+        "value": "116/74",
+        "original_ai_value": "116/74",
+        "unit": "mmHg",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Maternal BP: 116/74 mmHg",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 312,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "85354-9",
+        "ucum_unit": "mm[Hg]"
+      }
+    ],
+    "MH-015018": [
+      {
+        "fact_id": "FACT-01081DB789",
+        "source_doc_id": "DOC-MH015018-01",
+        "extraction_run_id": "RUN-2F33E397FB",
+        "category": "Laboratory Results",
+        "label": "Packed Cell Volume (PCV)",
+        "value": "38.5",
+        "original_ai_value": "38.5",
+        "unit": "%",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Packed Cell Volume (PCV): 38.5 %",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L02"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 330,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        }
+      },
+      {
+        "fact_id": "FACT-1A9FCB6386",
+        "source_doc_id": "DOC-MH015018-01",
+        "extraction_run_id": "RUN-2F33E397FB",
+        "category": "Laboratory Results",
+        "label": "Platelet Count",
+        "value": "92,000",
+        "original_ai_value": "92,000",
+        "unit": "/µL",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Platelet Count: 92,000 /µL",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L02"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 330,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "777-3",
+        "ucum_unit": "10*3/uL"
+      },
+      {
+        "fact_id": "FACT-C3107C9783",
+        "source_doc_id": "DOC-MH015018-01",
+        "extraction_run_id": "RUN-2F33E397FB",
+        "category": "Observations & Vitals",
+        "label": "Temperature",
+        "value": "37.8",
+        "original_ai_value": "37.8",
+        "unit": "°C",
+        "flag": "H",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Temperature: 37.8 °C",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 302,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "8310-5",
+        "ucum_unit": "Cel"
+      },
+      {
+        "fact_id": "FACT-6E644664AB",
+        "source_doc_id": "DOC-MH015018-01",
+        "extraction_run_id": "RUN-2F33E397FB",
+        "category": "Observations & Vitals",
+        "label": "Heart Rate",
+        "value": "96",
+        "original_ai_value": "96",
+        "unit": "bpm",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Heart Rate: 96 bpm",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 302,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "8867-4",
+        "ucum_unit": "/min"
+      },
+      {
+        "fact_id": "FACT-4BCE32C9AB",
+        "source_doc_id": "DOC-MH015018-01",
+        "extraction_run_id": "RUN-2F33E397FB",
+        "category": "Observations & Vitals",
+        "label": "SpO2 (Room Air)",
+        "value": "99",
+        "original_ai_value": "99",
+        "unit": "%",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "SpO2: 99 %",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 302,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "59408-5",
+        "ucum_unit": "%"
+      },
+      {
+        "fact_id": "FACT-9941327F3D",
+        "source_doc_id": "DOC-MH015018-01",
+        "extraction_run_id": "RUN-2F33E397FB",
+        "category": "Observations & Vitals",
+        "label": "Recorded Weight",
+        "value": "28.0",
+        "original_ai_value": "28.0",
+        "unit": "kg",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Weight: 28.0 kg",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L03"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 358,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "29463-7",
+        "ucum_unit": "kg"
+      }
+    ],
+    "MH-015027": [
+      {
+        "fact_id": "FACT-D073A298F8",
+        "source_doc_id": "DOC-MH015027-01",
+        "extraction_run_id": "RUN-C369AD31E1",
+        "category": "Laboratory Results",
+        "label": "HbA1c (HPLC)",
+        "value": "8.4",
+        "original_ai_value": "8.4",
+        "unit": "%",
+        "flag": "H",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "HbA1c (HPLC)           : 8.4 %",
+        "confidence": 0.99,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L01"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 302,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "4548-4",
+        "ucum_unit": "%"
+      },
+      {
+        "fact_id": "FACT-95F842956A",
+        "source_doc_id": "DOC-MH015027-01",
+        "extraction_run_id": "RUN-C369AD31E1",
+        "category": "Laboratory Results",
+        "label": "Hemoglobin (Hb)",
+        "value": "13.4",
+        "original_ai_value": "13.4",
+        "unit": "g/dL",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Hemoglobin (Hb)        : 13.4 g/dL",
+        "confidence": 0.99,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L02"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 330,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "718-7",
+        "ucum_unit": "g/dL"
+      },
+      {
+        "fact_id": "FACT-F08517B65A",
+        "source_doc_id": "DOC-MH015027-01",
+        "extraction_run_id": "RUN-C369AD31E1",
+        "category": "Observations & Vitals",
+        "label": "Seated Blood Pressure",
+        "value": "132/80",
+        "original_ai_value": "132/80",
+        "unit": "mmHg",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Seated Blood Pressure  : 132/80 mmHg",
+        "confidence": 0.99,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L03"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 358,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        }
+      }
+    ],
+    "MH-015004": [
+      {
+        "fact_id": "FACT-0FF69C2B08",
+        "source_doc_id": "DOC-MH015004-01",
+        "extraction_run_id": "RUN-5894D8F630",
+        "category": "Medications (Recorded Orders)",
+        "label": "Inhaler Spacer Order",
+        "value": "MDI Levosalbutamol 50 mcg — 2 puffs via pediatric valved spacer",
+        "original_ai_value": "MDI Levosalbutamol 50 mcg — 2 puffs via pediatric valved spacer",
+        "unit": "",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Rx: MDI Levosalbutamol 50 mcg — 2 puffs via pediatric valved spacer",
+        "confidence": 0.88,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L02"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 330,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        }
+      }
+    ],
+    "MH-014611": [
+      {
+        "fact_id": "FACT-45746BDC4F",
+        "source_doc_id": "DOC-MH014611-01",
+        "extraction_run_id": "RUN-D3B2EF4640",
+        "category": "Investigations",
+        "label": "Post-Op Check X-Ray",
+        "value": "satisfactory anatomical alignment & hardware position",
+        "original_ai_value": "satisfactory anatomical alignment & hardware position",
+        "unit": "",
+        "flag": "",
+        "source_page": 1,
+        "coordinate_source": "pdf_text",
+        "source_excerpt": "Post-op Check X-Ray: satisfactory anatomical alignment & hardware position",
+        "confidence": 0.99,
+        "review_status": "ai_unreviewed",
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "superseded": 0,
+        "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+        "model_version": "2026.04",
+        "rung_terminated": "rung0_native",
+        "line_ids": [
+          "L02"
+        ],
+        "source_region_px": {
+          "x": 60,
+          "y": 330,
+          "w": 680,
+          "h": 24,
+          "page_w": 800,
+          "page_h": 1040
+        },
+        "loinc_code": "37637-6",
+        "ucum_unit": ""
+      }
+    ]
+  },
+  "extraction_runs": [
+    {
+      "run_id": "RUN-D6004DA443",
+      "doc_id": "DOC-MH014788-01",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "014e215272ac996b31e46fe2c69c8af468c1f958b6239289f56bf323cb996d23",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:08Z",
+      "finished_at": "2026-12-08T05:22:08Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-D3B2EF4640",
+      "doc_id": "DOC-MH014611-01",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "235d6473812936683b3cb7eed7210fcde7ef03d46df1e28c30f3f551f5dc95b4",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:08Z",
+      "finished_at": "2026-12-08T05:22:08Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-8C53C570B4",
+      "doc_id": "DOC-MH014825-06",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "0942ab5ca61f427b5f68cf5b9559f11ddf195a39afb48727e6b0a76f505618bf",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:08Z",
+      "finished_at": "2026-12-08T05:22:08Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-4437906E39",
+      "doc_id": "DOC-MH014825-11",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "e77f145342c744bd9e05e0cfc7aeebdf39b0ae824acd38c12c7d5f4d6112b8be",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:08Z",
+      "finished_at": "2026-12-08T05:22:08Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-BAAB286CC6",
+      "doc_id": "DOC-MH014825-12",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "0641d9b02d1cd87aebff87dd6a0180cc0006abc284b7700e20234a1b16ecd3b8",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-0E1137AA0C",
+      "doc_id": "DOC-MH014825-08",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "fc7fdf39744d1432eedf3f8296531a2ec356b18a83b193f54a4ca4db9a57e987",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-59CBE85800",
+      "doc_id": "DOC-MH014825-05",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "ab2a1f3bc23411ac60b3e791f7387cdc5a6aba49fbf83be529a9499a82029e3d",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-18C9593703",
+      "doc_id": "DOC-MH014825-10",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "2afea58aa36066bb38c5b91e7e437c488c5120c12359ae5aea0bcc851205de1b",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-2F33E397FB",
+      "doc_id": "DOC-MH015018-01",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "7b74b5018892a6101ee3b0eeda73aab48166a587eb6f47168eaa9d73c01f74bb",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-5894D8F630",
+      "doc_id": "DOC-MH015004-01",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "510ea05d4f861a518e531007cb621b28df41a6060fc714de88ebf78130d79c7f",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-F64B49E173",
+      "doc_id": "DOC-MH014825-09",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "1e5303c9623cfc9c2f04e40c021887051b730618762f0ce103b7ed71e660a682",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-B96A715078",
+      "doc_id": "DOC-MH014825-04",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "6858a05114e497137dfa84b09ee600891dd2de45b5d57d6706c86456893bb6f0",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-20349A1FC2",
+      "doc_id": "DOC-MH014940-01",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "157599de1cc119bbf8dcfcbfc752f8f29f72589620b94b4963aff8dc8b5391d6",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-7A12C7CB52",
+      "doc_id": "DOC-MH014825-03",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "17f3055f4d68fabcd0e4e8fe9fb5c070f3577ddca979e67b0b47b6c18dc79197",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-C0A85DADBE",
+      "doc_id": "DOC-MH014902-02",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "5f1735dc5b538afb67e51aed6698fcc78b7873994b31c0bb7acdaf8be08e82c1",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-BD9BD1E409",
+      "doc_id": "DOC-MH014825-02",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "dd49ed8fdf328673aa0b3310df45db9750adccc23ebd78114ea8b7f215e61ecc",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-3633D4D1D6",
+      "doc_id": "DOC-MH014902-01",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "abe2c00e6cf840a6c240dbf933d2540bd6e8b5adb903e3baf42960f6fcfd68b1",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-24BBF299C2",
+      "doc_id": "DOC-MH014825-07",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "4613cff41fd16222365d962379beb8b9a968bd102c4e4ae6fe4c11cb1fdf5d67",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-C369AD31E1",
+      "doc_id": "DOC-MH015027-01",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "e3522653f62b662c8d1da7249dcd50a913089652cd673410c1a2026e299ebab0",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-690A869A9F",
+      "doc_id": "DOC-MH014825-01",
+      "page_no": 1,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "4fd1bdb1b044501f92dcc02ec2a58fd1554b94f463061b6e76870be0dabeb648",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    },
+    {
+      "run_id": "RUN-C8356714B0",
+      "doc_id": "DOC-MH014825-01",
+      "page_no": 2,
+      "provider": "verified_layout_ocr",
+      "model_id": "RapidOCR-PPOCRv5 + VerifiedLayout-v1",
+      "model_version": "2026.04",
+      "rung_terminated": "rung0_native",
+      "dedup_cache_key": "ddc78ea0af8cb90262a1481ce996a86732acb705985308f06f3e260b43a87ff8",
+      "clubbed_hit": 0,
+      "started_at": "2026-12-08T05:22:07Z",
+      "finished_at": "2026-12-08T05:22:07Z",
+      "status": "completed"
+    }
+  ],
   "audit_history": [
     {
-      "audit_id": "AUD-45452037DC",
+      "audit_id": "AUD-A362ECF4B9",
       "entity_type": "document",
       "entity_id": "DOC-MH014825-08",
       "patient_id": "MH-014825",
       "action": "ingest_document",
       "actor": "Microbiology Lab Scan",
       "before_json": null,
-      "after_json": "{\"title\": \"Blood Culture Preliminary 12-Hour Aerobic Status\", \"doc_type\": \"Laboratory Report\", \"sha256\": \"89b5da786f92f957685287f866951b61bf56e37d5213f8f8fe10130638ca0f12\", \"needs_association_review\": false}",
+      "after_json": "{\"title\": \"Blood Culture Preliminary 12-Hour Aerobic Status\", \"doc_type\": \"Laboratory Report\", \"sha256\": \"e3c0e2316bebf3473e6f467575a7991010ab494f44ed7d93e1a0c5700b9ae738\", \"needs_association_review\": false}",
       "note": "Original hospital scan preserved unmodified.",
       "created_at": "2026-04-12T20:05:00",
       "before": null,
       "after": {
         "title": "Blood Culture Preliminary 12-Hour Aerobic Status",
         "doc_type": "Laboratory Report",
-        "sha256": "89b5da786f92f957685287f866951b61bf56e37d5213f8f8fe10130638ca0f12",
+        "sha256": "e3c0e2316bebf3473e6f467575a7991010ab494f44ed7d93e1a0c5700b9ae738",
         "needs_association_review": false
       }
     },
     {
-      "audit_id": "AUD-0EDE2BE319",
+      "audit_id": "AUD-CDAE94913B",
       "entity_type": "document",
       "entity_id": "DOC-MH014825-12",
       "patient_id": "MH-014825",
@@ -579,7 +2684,7 @@
       }
     },
     {
-      "audit_id": "AUD-AC9054260B",
+      "audit_id": "AUD-B5C521F6C2",
       "entity_type": "document",
       "entity_id": "DOC-MH014825-05",
       "patient_id": "MH-014825",
@@ -598,7 +2703,7 @@
       }
     },
     {
-      "audit_id": "AUD-663CC1A25D",
+      "audit_id": "AUD-4E7DADC48A",
       "entity_type": "document",
       "entity_id": "DOC-MH014825-10",
       "patient_id": "MH-014825",
@@ -617,26 +2722,45 @@
       }
     },
     {
-      "audit_id": "AUD-33511BBCCD",
+      "audit_id": "AUD-072FC557BE",
+      "entity_type": "document",
+      "entity_id": "DOC-MH015018-01",
+      "patient_id": "MH-015018",
+      "action": "ingest_document",
+      "actor": "PICU Charge Nurse Kavitha M.",
+      "before_json": null,
+      "after_json": "{\"title\": \"PICU Hourly Hemodynamic, Hematocrit & Fluid Balance Sheet\", \"doc_type\": \"Initial Assessment\", \"sha256\": \"b9d56c5dd15dd69861f09623a8df15046192ebda67fcbffdd6806d0662577617\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T14:20:00",
+      "before": null,
+      "after": {
+        "title": "PICU Hourly Hemodynamic, Hematocrit & Fluid Balance Sheet",
+        "doc_type": "Initial Assessment",
+        "sha256": "b9d56c5dd15dd69861f09623a8df15046192ebda67fcbffdd6806d0662577617",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-1D24AD432A",
       "entity_type": "document",
       "entity_id": "DOC-MH015004-01",
       "patient_id": "MH-015004",
       "action": "ingest_document",
       "actor": "Velappanchavadi OP Desk",
       "before_json": null,
-      "after_json": "{\"title\": \"Pediatric OP Wheeze Assessment & Spacer Prescription\", \"doc_type\": \"Prescription\", \"sha256\": \"b9040f9d3cc1825df3449a062dfcfbcc5eb1fd2ca6ae964080907a23625b7c62\", \"needs_association_review\": false}",
+      "after_json": "{\"title\": \"Pediatric OP Wheeze Assessment & Spacer Prescription\", \"doc_type\": \"Prescription\", \"sha256\": \"9c5e1cf37c2de569f069af48df0e6912a438cdbdc24dda2dc6c1439b97a57f61\", \"needs_association_review\": false}",
       "note": "Original hospital scan preserved unmodified.",
       "created_at": "2026-04-12T13:15:00",
       "before": null,
       "after": {
         "title": "Pediatric OP Wheeze Assessment & Spacer Prescription",
         "doc_type": "Prescription",
-        "sha256": "b9040f9d3cc1825df3449a062dfcfbcc5eb1fd2ca6ae964080907a23625b7c62",
+        "sha256": "9c5e1cf37c2de569f069af48df0e6912a438cdbdc24dda2dc6c1439b97a57f61",
         "needs_association_review": false
       }
     },
     {
-      "audit_id": "AUD-269973E5A2",
+      "audit_id": "AUD-79FC5D3F2C",
       "entity_type": "document",
       "entity_id": "DOC-MH014825-09",
       "patient_id": "MH-014825",
@@ -655,45 +2779,45 @@
       }
     },
     {
-      "audit_id": "AUD-E984154140",
+      "audit_id": "AUD-477E716EFF",
       "entity_type": "document",
       "entity_id": "DOC-MH014825-04",
       "patient_id": "MH-014825",
       "action": "ingest_document",
       "actor": "Radiology Desk Scan",
       "before_json": null,
-      "after_json": "{\"title\": \"Chest Radiograph (PA View) — Investigation Report\", \"doc_type\": \"Investigation Report\", \"sha256\": \"dc67247302ae517637c883be18aacbe4c09799820334eac9f3cfb7136657c9c1\", \"needs_association_review\": false}",
+      "after_json": "{\"title\": \"Chest Radiograph (PA View) — Investigation Report\", \"doc_type\": \"Investigation Report\", \"sha256\": \"735f4f7e7045a7a335facc8e27173cb4128068621b85d728b07d2c14f43e6338\", \"needs_association_review\": false}",
       "note": "Original hospital scan preserved unmodified.",
       "created_at": "2026-04-12T11:30:00",
       "before": null,
       "after": {
         "title": "Chest Radiograph (PA View) — Investigation Report",
         "doc_type": "Investigation Report",
-        "sha256": "dc67247302ae517637c883be18aacbe4c09799820334eac9f3cfb7136657c9c1",
+        "sha256": "735f4f7e7045a7a335facc8e27173cb4128068621b85d728b07d2c14f43e6338",
         "needs_association_review": false
       }
     },
     {
-      "audit_id": "AUD-DD3FA43DC9",
+      "audit_id": "AUD-D9AAB50476",
       "entity_type": "document",
       "entity_id": "DOC-MH014940-01",
       "patient_id": "MH-014940",
       "action": "ingest_document",
       "actor": "Maternity Nurse Anitha P.",
       "before_json": null,
-      "after_json": "{\"title\": \"36-Week Antenatal Assessment & Non-Stress Test (NST)\", \"doc_type\": \"Investigation Report\", \"sha256\": \"f416fffb6c57e639f1dc3dfe4d5be9fe738d43963fd18aac73a8f6b003d1d833\", \"needs_association_review\": false}",
+      "after_json": "{\"title\": \"36-Week Antenatal Assessment & Non-Stress Test (NST)\", \"doc_type\": \"Investigation Report\", \"sha256\": \"8f02376ea16f088f91341367c69dfa6a80ba55f4eb99b5b584efbe316b4bfc72\", \"needs_association_review\": false}",
       "note": "Original hospital scan preserved unmodified.",
       "created_at": "2026-04-12T11:15:00",
       "before": null,
       "after": {
         "title": "36-Week Antenatal Assessment & Non-Stress Test (NST)",
         "doc_type": "Investigation Report",
-        "sha256": "f416fffb6c57e639f1dc3dfe4d5be9fe738d43963fd18aac73a8f6b003d1d833",
+        "sha256": "8f02376ea16f088f91341367c69dfa6a80ba55f4eb99b5b584efbe316b4bfc72",
         "needs_association_review": false
       }
     },
     {
-      "audit_id": "AUD-407F4203FE",
+      "audit_id": "AUD-948A336C5D",
       "entity_type": "document",
       "entity_id": "DOC-MH014825-03",
       "patient_id": "MH-014825",
@@ -712,7 +2836,7 @@
       }
     },
     {
-      "audit_id": "AUD-72CFE280AB",
+      "audit_id": "AUD-C678D7EF9B",
       "entity_type": "document",
       "entity_id": "DOC-MH014902-02",
       "patient_id": "MH-014902",
@@ -731,45 +2855,45 @@
       }
     },
     {
-      "audit_id": "AUD-09F2A24C0F",
+      "audit_id": "AUD-2C23F2C7E1",
       "entity_type": "document",
       "entity_id": "DOC-MH014825-02",
       "patient_id": "MH-014825",
       "action": "ingest_document",
       "actor": "Lab Interface Scan · MRD",
       "before_json": null,
-      "after_json": "{\"title\": \"Hematology & Acute Phase Panel (CBC + CRP)\", \"doc_type\": \"Laboratory Report\", \"sha256\": \"f5918122b017a488ef8576a452ef12ed92c2115144ab43a5f59ae0342d262904\", \"needs_association_review\": false}",
+      "after_json": "{\"title\": \"Hematology & Acute Phase Panel (CBC + CRP)\", \"doc_type\": \"Laboratory Report\", \"sha256\": \"5ce45e3c5dfe61f03e722a8a279aefa80c54a188082429bdd2e1600668ce3f26\", \"needs_association_review\": false}",
       "note": "Original hospital scan preserved unmodified.",
       "created_at": "2026-04-12T10:18:00",
       "before": null,
       "after": {
         "title": "Hematology & Acute Phase Panel (CBC + CRP)",
         "doc_type": "Laboratory Report",
-        "sha256": "f5918122b017a488ef8576a452ef12ed92c2115144ab43a5f59ae0342d262904",
+        "sha256": "5ce45e3c5dfe61f03e722a8a279aefa80c54a188082429bdd2e1600668ce3f26",
         "needs_association_review": false
       }
     },
     {
-      "audit_id": "AUD-2B31C59781",
+      "audit_id": "AUD-58C88FAC13",
       "entity_type": "document",
       "entity_id": "DOC-MH014902-01",
       "patient_id": "MH-014902",
       "action": "ingest_document",
       "actor": "Cardiology Lab Tech",
       "before_json": null,
-      "after_json": "{\"title\": \"2D Echocardiography & 12-Lead ECG Investigation Report\", \"doc_type\": \"Investigation Report\", \"sha256\": \"9b1c56a84f00375533b4c5f2f700430f5e2e8b8d817cf501f98ddfbfc81db63c\", \"needs_association_review\": false}",
+      "after_json": "{\"title\": \"2D Echocardiography & 12-Lead ECG Investigation Report\", \"doc_type\": \"Investigation Report\", \"sha256\": \"083ab96ab0317fa0ac6ccdbaba97a1a6d3130fd79eab7b664180fbac883f05d9\", \"needs_association_review\": false}",
       "note": "Original hospital scan preserved unmodified.",
       "created_at": "2026-04-12T09:50:00",
       "before": null,
       "after": {
         "title": "2D Echocardiography & 12-Lead ECG Investigation Report",
         "doc_type": "Investigation Report",
-        "sha256": "9b1c56a84f00375533b4c5f2f700430f5e2e8b8d817cf501f98ddfbfc81db63c",
+        "sha256": "083ab96ab0317fa0ac6ccdbaba97a1a6d3130fd79eab7b664180fbac883f05d9",
         "needs_association_review": false
       }
     },
     {
-      "audit_id": "AUD-337C99D923",
+      "audit_id": "AUD-060C9C8D37",
       "entity_type": "document",
       "entity_id": "DOC-MH014825-07",
       "patient_id": "MH-014825",
@@ -788,64 +2912,83 @@
       }
     },
     {
-      "audit_id": "AUD-25947E1520",
+      "audit_id": "AUD-6F6B9F1383",
+      "entity_type": "document",
+      "entity_id": "DOC-MH015027-01",
+      "patient_id": "MH-015027",
+      "action": "ingest_document",
+      "actor": "Velappanchavadi NABL Lab",
+      "before_json": null,
+      "after_json": "{\"title\": \"Internal Medicine & Diabetology Glycemic & Renal Panel\", \"doc_type\": \"Laboratory Report\", \"sha256\": \"020bb3e527106a7daf82861ca90426e8bd9acc5fe9e7b1ae5bbc2e535729d7a4\", \"needs_association_review\": false}",
+      "note": "Original hospital scan preserved unmodified.",
+      "created_at": "2026-04-12T08:55:00",
+      "before": null,
+      "after": {
+        "title": "Internal Medicine & Diabetology Glycemic & Renal Panel",
+        "doc_type": "Laboratory Report",
+        "sha256": "020bb3e527106a7daf82861ca90426e8bd9acc5fe9e7b1ae5bbc2e535729d7a4",
+        "needs_association_review": false
+      }
+    },
+    {
+      "audit_id": "AUD-AF86DC13F7",
       "entity_type": "document",
       "entity_id": "DOC-MH014825-01",
       "patient_id": "MH-014825",
       "action": "ingest_document",
       "actor": "Staff Nurse Revathi S.",
       "before_json": null,
-      "after_json": "{\"title\": \"Pediatric Initial Assessment & Triage Sheet\", \"doc_type\": \"Initial Assessment\", \"sha256\": \"3bfa51fc9a2611cf2f6c20562a10a4ec3bcf5fa210b28977a0ed08cae389c7c7\", \"needs_association_review\": false}",
+      "after_json": "{\"title\": \"Pediatric Initial Assessment & Triage Sheet\", \"doc_type\": \"Initial Assessment\", \"sha256\": \"53a289f8c49e7546aa562aa44bf8a6fb419f6c7bfe6f14437782fcd939a68086\", \"needs_association_review\": false}",
       "note": "Original hospital scan preserved unmodified.",
       "created_at": "2026-04-12T08:42:00",
       "before": null,
       "after": {
         "title": "Pediatric Initial Assessment & Triage Sheet",
         "doc_type": "Initial Assessment",
-        "sha256": "3bfa51fc9a2611cf2f6c20562a10a4ec3bcf5fa210b28977a0ed08cae389c7c7",
+        "sha256": "53a289f8c49e7546aa562aa44bf8a6fb419f6c7bfe6f14437782fcd939a68086",
         "needs_association_review": false
       }
     },
     {
-      "audit_id": "AUD-C115953E6A",
+      "audit_id": "AUD-6C1AB1B610",
       "entity_type": "document",
       "entity_id": "DOC-MH014788-01",
       "patient_id": "MH-014788",
       "action": "ingest_document",
       "actor": "NICU Charge Nurse Deepa M.",
       "before_json": null,
-      "after_json": "{\"title\": \"NICU Neonatal Bilirubin & Phototherapy Chart\", \"doc_type\": \"Laboratory Report\", \"sha256\": \"e5f3c45f45a90de4b612eceea736507d4eb0edf953443dbef967715030ae1f45\", \"needs_association_review\": false}",
+      "after_json": "{\"title\": \"NICU Neonatal Bilirubin & Phototherapy Chart\", \"doc_type\": \"Laboratory Report\", \"sha256\": \"be626d1fedc8768ebab129dbfa7a3d25d6cd84f624edd97dcee0f1babb7e36ab\", \"needs_association_review\": false}",
       "note": "Original hospital scan preserved unmodified.",
       "created_at": "2026-04-12T07:45:00",
       "before": null,
       "after": {
         "title": "NICU Neonatal Bilirubin & Phototherapy Chart",
         "doc_type": "Laboratory Report",
-        "sha256": "e5f3c45f45a90de4b612eceea736507d4eb0edf953443dbef967715030ae1f45",
+        "sha256": "be626d1fedc8768ebab129dbfa7a3d25d6cd84f624edd97dcee0f1babb7e36ab",
         "needs_association_review": false
       }
     },
     {
-      "audit_id": "AUD-337F3FB076",
+      "audit_id": "AUD-77D0F45C67",
       "entity_type": "document",
       "entity_id": "DOC-MH014611-01",
       "patient_id": "MH-014611",
       "action": "ingest_document",
       "actor": "Orthopedics Discharge Desk",
       "before_json": null,
-      "after_json": "{\"title\": \"Orthopedics Post-Operative Discharge Summary (Right Tibial ORIF)\", \"doc_type\": \"Discharge Summary\", \"sha256\": \"a6d59236f3c6a035c76c19c6ee2beb6643961cec5332698e55539e29e4219d05\", \"needs_association_review\": false}",
+      "after_json": "{\"title\": \"Orthopedics Post-Operative Discharge Summary (Right Tibial ORIF)\", \"doc_type\": \"Discharge Summary\", \"sha256\": \"0b6e5e074b3786084a0804554081639711fa07651deed3084967ad2ca9c5b4fb\", \"needs_association_review\": false}",
       "note": "Original hospital scan preserved unmodified.",
       "created_at": "2026-04-10T15:30:00",
       "before": null,
       "after": {
         "title": "Orthopedics Post-Operative Discharge Summary (Right Tibial ORIF)",
         "doc_type": "Discharge Summary",
-        "sha256": "a6d59236f3c6a035c76c19c6ee2beb6643961cec5332698e55539e29e4219d05",
+        "sha256": "0b6e5e074b3786084a0804554081639711fa07651deed3084967ad2ca9c5b4fb",
         "needs_association_review": false
       }
     },
     {
-      "audit_id": "AUD-2630671F42",
+      "audit_id": "AUD-F9E0759416",
       "entity_type": "document",
       "entity_id": "DOC-MH014825-06",
       "patient_id": "MH-014825",
@@ -864,7 +3007,7 @@
       }
     },
     {
-      "audit_id": "AUD-F5D105BC58",
+      "audit_id": "AUD-73E4828C27",
       "entity_type": "document",
       "entity_id": "DOC-MH014825-11",
       "patient_id": "MH-014825",

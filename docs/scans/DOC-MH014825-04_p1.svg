@@ -15,7 +15,7 @@
 <text id="L02" data-line-id="L02" data-bbox-px="60,330,680,24" data-handwritten="0" x="66" y="346" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">Both costophrenic angles are clear; no focal lobar consolidation or pleural effusion.</text>
 <text id="L03" data-line-id="L03" data-bbox-px="60,358,680,24" data-handwritten="0" x="66" y="374" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">Cardiac silhouette normal in size (CTR 0.46).</text>
 <rect x="48" y="572" width="704" height="135" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
-<text x="64" y="600" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Radiologist Summary</text>
-<text id="L04" data-line-id="L04" data-bbox-px="60,614,680,24" data-handwritten="0" x="66" y="630" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">Reported by Dr. S. Nandhini, DMRD, DNB · Correlate with clinical &amp; lab findings.</text>
+<text x="64" y="600" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">DICOM DX Radiologist Summary</text>
+<text id="L04" data-line-id="L04" data-bbox-px="60,614,680,24" data-handwritten="0" x="66" y="630" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">Reported by Dr. Ajith Shankar P S, Consultant Radiology &amp; Imaging Sciences · Study #RAD-3091.</text>
 <text x="48" y="996" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Original Hospital Document Preserved Unmodified · Hospital Companion Local Store (Read-Only Source View)</text>
 </svg>

@@ -10,7 +10,7 @@
 <text x="52" y="144" fill="#142132" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600">UHID: MH-014825 | Aarav Subramanian | Sample: Peripheral Blood Culture #MIC-1194</text>
 <text x="52" y="192" fill="#54595F" font-family="Segoe UI, Arial, sans-serif" font-size="12">Document ID: DOC-MH014825-08  |  Type: Laboratory Report  |  Captured: 2026-04-12T20:05:00 by Microbiology Lab Scan</text>
 <rect x="48" y="291" width="704" height="208" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
-<text x="64" y="319" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Interim Culture Status</text>
-<text id="L01" data-line-id="L01" data-bbox-px="60,333,680,24" data-handwritten="0" x="66" y="349" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">12-hour BACTEC aerobic bottle incubation: NO GROWTH SO FAR (Final report at 48–72 hours).</text>
+<text x="64" y="319" fill="#3072C9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Interim NABL Culture Status (LOINC 600-7)</text>
+<text id="L01" data-line-id="L01" data-bbox-px="60,333,680,24" data-handwritten="0" x="66" y="349" fill="#142132" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5">12-hour BACTEC aerobic bottle incubation: NO GROWTH SO FAR — Reviewed by Dr. Pushkala Subramanian (Microbiology).</text>
 <text x="48" y="996" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Original Hospital Document Preserved Unmodified · Hospital Companion Local Store (Read-Only Source View)</text>
 </svg>
