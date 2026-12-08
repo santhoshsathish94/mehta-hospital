@@ -7,6 +7,7 @@ Enforces two independent read-only guards on every connection:
 """
 from __future__ import annotations
 
+import os
 import re
 import sqlite3
 import tomllib
@@ -29,8 +30,10 @@ class HMSReadOnlyConnector:
         if not self.hms_db_path.exists():
             raise FileNotFoundError(f"HMS database not found at {self.hms_db_path}")
 
-        default_map = self.hms_db_path.parents[1] / "hms_field_mapping.toml"
-        self.mapping_path = mapping_toml_path or (default_map if default_map.exists() else None)
+        env_map = os.environ.get("MEHTA_HMS_MAPPING")
+        repo_map = Path(__file__).resolve().parents[2] / "hms_field_mapping.toml"
+        resolved_default = Path(env_map).resolve() if env_map else (repo_map if repo_map.exists() else None)
+        self.mapping_path = mapping_toml_path or resolved_default
         self.mapping = self._load_mapping()
 
     def _load_mapping(self) -> Dict[str, Any]:

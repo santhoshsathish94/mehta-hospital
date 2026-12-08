@@ -1441,7 +1441,7 @@ endpoint_url = "http://127.0.0.1:8008/v1"</pre>
       }
       state.ftsHits = (state.data.documents || [])
         .filter((d) => `${d.title} ${d.doc_type}`.toLowerCase().includes(q.toLowerCase()))
-        .map((d) => ({ ...d, match_snippet: esc(d.title) }));
+        .map((d) => ({ ...d, match_snippet: d.title }));
       renderPatientDirectory();
     }, 120);
   });

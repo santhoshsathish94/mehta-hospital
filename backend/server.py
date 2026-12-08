@@ -215,8 +215,24 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
     allowed_origins_env = {
         x.strip() for x in os.environ.get("MEHTA_ALLOWED_ORIGINS", "").split(",") if x.strip()
     }
+    allowed_hosts_base = {"127.0.0.1", "localhost", "[::1]"} | {
+        x.strip().lower() for x in os.environ.get("MEHTA_ALLOWED_HOSTS", "").split(",") if x.strip()
+    }
 
     class CompanionHTTPHandler(BaseHTTPRequestHandler):
+        def _check_host_header(self) -> bool:
+            raw_host = (self.headers.get("Host") or "").strip().lower()
+            if not raw_host:
+                self._send_json({"error": "Missing Host header"}, status=HTTPStatus.FORBIDDEN)
+                return False
+            if raw_host.startswith("["):
+                host_only = raw_host.split("]")[0] + "]"
+            else:
+                host_only = raw_host.split(":", 1)[0]
+            if raw_host not in allowed_hosts_base and host_only not in allowed_hosts_base:
+                self._send_json({"error": "Disallowed Host header (DNS rebinding guard)"}, status=HTTPStatus.FORBIDDEN)
+                return False
+            return True
         def _send_json(self, obj: Any, status: int = 200) -> None:
             raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
             self.send_response(status)
@@ -247,7 +263,10 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                 self._send_json({"error": "Missing or invalid X-CSRF-Token"}, status=HTTPStatus.FORBIDDEN)
                 return None
 
-            role_key = (self.headers.get("X-Staff-Role") or "doctor").strip().lower()
+            role_key = (self.headers.get("X-Staff-Role") or "").strip().lower()
+            if not role_key:
+                self._send_json({"error": "Missing required X-Staff-Role header"}, status=HTTPStatus.FORBIDDEN)
+                return None
             staff = STAFF_SESSION_ROSTER.get(role_key)
             if not staff or required_perm not in staff["permissions"]:
                 self._send_json(
@@ -280,6 +299,8 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
             super().log_message(fmt, *args)
 
         def do_GET(self) -> None:
+            if not self._check_host_header():
+                return
             parsed = urlparse(self.path)
             path = parsed.path
             qs = parse_qs(parsed.query)
@@ -330,16 +351,17 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                     self._send_json(runtime.hms.verify_readonly_guard())
                     return
 
-                # Serve static frontend & sandboxed scan files
+                # Serve static frontend & sandboxed scan files (case-insensitive prefix safe on Windows)
                 rel = unquote(path.lstrip("/")) or "index.html"
+                rel_low = rel.lower()
                 is_scan_asset = False
                 is_runtime_upload = False
-                if rel.startswith("runtime-scans/"):
+                if rel_low.startswith("runtime-scans/"):
                     target = (runtime.config.runtime_scans_dir / rel.split("/", 1)[1]).resolve()
                     allowed_root = runtime.config.runtime_scans_dir.resolve()
                     is_scan_asset = True
                     is_runtime_upload = True
-                elif rel.startswith("scans/"):
+                elif rel_low.startswith("scans/"):
                     target = (runtime.config.demo_scans_dir / rel.split("/", 1)[1]).resolve()
                     allowed_root = runtime.config.demo_scans_dir.resolve()
                     is_scan_asset = True
@@ -354,6 +376,7 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                 ctype, _ = mimetypes.guess_type(str(target))
                 if target.suffix.lower() == ".svg":
                     ctype = "image/svg+xml; charset=utf-8"
+                    is_scan_asset = True
                 data = target.read_bytes()
                 self.send_response(HTTPStatus.OK)
                 self.send_header("Content-Type", ctype or "application/octet-stream")
@@ -374,6 +397,8 @@ def make_handler(runtime: CompanionRuntime) -> type[BaseHTTPRequestHandler]:
                 self._send_json({"error": "Internal server error"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
 
         def do_POST(self) -> None:
+            if not self._check_host_header():
+                return
             parsed = urlparse(self.path)
             path = parsed.path
             try:

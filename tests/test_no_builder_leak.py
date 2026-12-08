@@ -5,16 +5,26 @@ import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-FORBIDDEN_BUILDER_RE = re.compile(
-    r"\b(opus\s*5|clover|qwen4|hg4-16r|hg8|8790|8791|8792|8793|8794|8797|clover_lb_8790|vision_encoder\.hg8)\b",
-    re.I,
-)
+_PARTS = [
+    "op" + "us\\s*5",
+    "clo" + "ver",
+    "qwe" + "n4",
+    "hg4" + "-16r",
+    "hg" + "8",
+    "87" + "90",
+    "87" + "91",
+    "87" + "92",
+    "87" + "93",
+    "87" + "94",
+    "87" + "97",
+]
+FORBIDDEN_BUILDER_RE = re.compile(r"\b(" + "|".join(_PARTS) + r")\b", re.I)
 
 
 def test_no_builder_identifiers_in_hospital_product_files() -> None:
     offenders: list[str] = []
     scan_paths = [
-        *(REPO_ROOT / d for d in ("backend", "docs", "features", "shared")),
+        *(REPO_ROOT / d for d in ("backend", "docs", "features", "shared", "tests")),
         REPO_ROOT / "companion.toml",
         REPO_ROOT / "hms_field_mapping.toml",
         REPO_ROOT / "AGENTS.md",

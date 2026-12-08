@@ -111,6 +111,31 @@ def test_custom_hms_field_mapping_remaps_all_columns(tmp_path: Path) -> None:
     assert ro.get_patient("MH-900001")["bed"] == "C-09"
     assert ro.verify_readonly_guard()["readonly_verified"] is True
 
+    # Also verify full CompanionRuntime startup against external legacy HMS via MEHTA_HMS_MAPPING env!
+    import os
+    old_hms = os.environ.get("MEHTA_HMS_DB")
+    old_map = os.environ.get("MEHTA_HMS_MAPPING")
+    old_data = os.environ.get("MEHTA_DATA_DIR")
+    try:
+        os.environ["MEHTA_HMS_DB"] = str(custom_db)
+        os.environ["MEHTA_HMS_MAPPING"] = str(map_toml)
+        os.environ["MEHTA_DATA_DIR"] = str(tmp_path / "ext_data")
+        rt_ext = CompanionRuntime()
+        assert rt_ext.hms.list_patients()[0]["patient_id"] == "MH-900001"
+    finally:
+        if old_hms is None:
+            os.environ.pop("MEHTA_HMS_DB", None)
+        else:
+            os.environ["MEHTA_HMS_DB"] = old_hms
+        if old_map is None:
+            os.environ.pop("MEHTA_HMS_MAPPING", None)
+        else:
+            os.environ["MEHTA_HMS_MAPPING"] = old_map
+        if old_data is None:
+            os.environ.pop("MEHTA_DATA_DIR", None)
+        else:
+            os.environ["MEHTA_DATA_DIR"] = old_data
+
 
 def test_http_security_csrf_xss_svg_sandbox_rbac_and_bad_params(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
@@ -234,6 +259,52 @@ def test_http_security_csrf_xss_svg_sandbox_rbac_and_bad_params(
         with pytest.raises(urllib.error.HTTPError) as e7:
             urllib.request.urlopen(f"http://127.0.0.1:{port}/api/documents/DOC-MH014825-01/lines?page=abc")
         assert e7.value.code == 400
+
+        # 8. DNS-rebinding foreign Host header is rejected on GET /api/bootstrap with 403
+        rebind_req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/bootstrap",
+            headers={"Host": "evil.rebind.attacker.example"},
+            method="GET",
+        )
+        with pytest.raises(urllib.error.HTTPError) as e8:
+            urllib.request.urlopen(rebind_req)
+        assert e8.value.code == 403
+
+        # 9. Missing X-Staff-Role header on POST is rejected with 403 (never defaults to doctor)
+        missing_role_req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/ai/facts/{first_fact}/confirm",
+            data=b"{}",
+            headers={"Content-Type": "application/json", "X-CSRF-Token": csrf},
+            method="POST",
+        )
+        with pytest.raises(urllib.error.HTTPError) as e9:
+            urllib.request.urlopen(missing_role_req)
+        assert e9.value.code == 403
+
+        # 10. Obfuscated entity javascript URI (java&#9;script:) and nested data:image/svg+xml are rejected
+        for payload in (
+            b"<svg xmlns='http://www.w3.org/2000/svg'><a href='java&#9;script:alert(1)'>x</a></svg>",
+            b"<svg xmlns='http://www.w3.org/2000/svg'><image href='data:image/svg+xml;base64,PHN2Zz4='/></svg>",
+        ):
+            obf_req = urllib.request.Request(
+                f"http://127.0.0.1:{port}/api/documents/upload",
+                data=json.dumps({
+                    "patient_id": "MH-014825",
+                    "title": "Obfuscated SVG",
+                    "doc_type": "Doctor's Note",
+                    "filename": "obf.svg",
+                    "content_base64": base64.b64encode(payload).decode(),
+                }).encode(),
+                headers={"Content-Type": "application/json", "X-CSRF-Token": csrf, "X-Staff-Role": "nurse"},
+                method="POST",
+            )
+            with pytest.raises(urllib.error.HTTPError) as e_obf:
+                urllib.request.urlopen(obf_req)
+            assert e_obf.value.code == 400
+
+        # 11. Case-insensitive /Scans/... path on Windows still receives strict sandbox CSP
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/Scans/DOC-MH014825-01_p1.svg") as cap_resp:
+            assert "sandbox" in cap_resp.headers.get("Content-Security-Policy", "")
     finally:
         srv.shutdown()
 
@@ -254,6 +325,8 @@ def test_multipage_immutability_append_only_audit_and_valid_fhir_r4(
     p2_file = tmp_path / "demo_scans" / "DOC-MH014825-01_p2.svg"
     orig_p2 = p2_file.read_bytes()
     p2_file.write_bytes(orig_p2 + b"<!-- tamper -->")
+    assert rt.doc_store.verify_document_integrity("DOC-MH014825-01")["intact"] is False
+    p2_file.unlink()
     assert rt.doc_store.verify_document_integrity("DOC-MH014825-01")["intact"] is False
     p2_file.write_bytes(orig_p2)
 
