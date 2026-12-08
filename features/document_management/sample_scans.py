@@ -561,39 +561,46 @@ def _render_png_preview(spec: Dict, out_png: Path) -> None:
     img.save(out_png, format="PNG")
 
 
-def generate_all_scans(scans_dir: Path) -> List[Dict]:
+def generate_all_scans(scans_dir: Path, *, overwrite: bool = False) -> List[Dict]:
     scans_dir.mkdir(parents=True, exist_ok=True)
     manifest: List[Dict] = []
     for spec in SCAN_SPECS:
         doc_id = spec["doc_id"]
         pages: List[str] = []
-        primary_bytes = b""
+        page_shas: List[str] = []
         for p in range(1, spec["page_count"] + 1):
             svg_name = f"{doc_id}_p{p}.svg"
             svg_path = scans_dir / svg_name
-            svg_text = _render_svg_page(spec, page_num=p)
-            svg_bytes = svg_text.encode("utf-8")
-            svg_path.write_bytes(svg_bytes)
-            if p == 1:
-                primary_bytes = svg_bytes
+            if overwrite or not svg_path.exists():
+                svg_text = _render_svg_page(spec, page_num=p)
+                svg_bytes = svg_text.encode("utf-8")
+                svg_path.write_bytes(svg_bytes)
+            else:
+                svg_bytes = svg_path.read_bytes()
+            page_shas.append(hashlib.sha256(svg_bytes).hexdigest())
             pages.append(f"scans/{svg_name}")
-        png_path = scans_dir / f"{doc_id}_p1.png"
-        _render_png_preview(spec, png_path)
-        sha256_hex = hashlib.sha256(primary_bytes).hexdigest()
+        ts = spec["captured_at"]
+        if "+" not in ts[10:] and not ts.endswith("Z"):
+            ts = f"{ts}+05:30"
         manifest.append({
             **spec,
+            "captured_at": ts,
             "scan_pages": pages,
             "scan_path": pages[0],
-            "png_preview": f"scans/{png_path.name}" if png_path.exists() else None,
-            "sha256": sha256_hex,
+            "sha256": page_shas[0],
+            "page_sha256s": page_shas,
         })
     return manifest
 
 
 def extract_svg_measured_lines(svg_bytes: bytes) -> List[Dict[str, Any]]:
     """Rung 0 deterministic digital text + exact pixel bounding-box reader for SVG scan pages."""
+    text_str = svg_bytes.decode("utf-8", errors="replace")
+    # Reject XML entity / DTD expansion constructs safely
+    if "<!DOCTYPE" in text_str.upper() or "<!ENTITY" in text_str.upper():
+        return []
     try:
-        root = ET.fromstring(svg_bytes.decode("utf-8", errors="replace"))
+        root = ET.fromstring(text_str)
     except ET.ParseError:
         return []
     lines_out: List[Dict[str, Any]] = []
@@ -607,7 +614,13 @@ def extract_svg_measured_lines(svg_bytes: bytes) -> List[Dict[str, Any]]:
         if not txt:
             continue
         if lid and bbox_raw:
-            bx, by, bw, bh = [int(v) for v in bbox_raw.split(",")]
+            try:
+                parts_int = [int(v) for v in bbox_raw.split(",")]
+                if len(parts_int) != 4:
+                    continue
+                bx, by, bw, bh = parts_int
+            except ValueError:
+                continue
             lines_out.append({
                 "line_id": lid,
                 "text": txt,

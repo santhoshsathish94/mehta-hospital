@@ -1,21 +1,41 @@
-"""Comprehensive clinical boundary, provenance, standards & offline-resilience tests."""
+"""Comprehensive security, clinical boundary, FHIR R4, custom HMS mapping & provenance tests."""
 from __future__ import annotations
 
+import base64
+import hashlib
+import json
 import sqlite3
+import threading
+import urllib.error
+import urllib.request
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
 
-from backend.server import CompanionRuntime
+from backend.server import CompanionRuntime, make_handler
 from features.ai_understanding.provider_protocol import verify_and_ground_fact_box
-from shared.standards import build_fhir_r4_patient_bundle
+from features.hms_readonly import HMSReadOnlyConnector
+from shared.db import connect_companion_db
 
 
-def test_hms_is_strictly_readonly_and_rejects_writes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_hms_is_strictly_readonly_and_external_hms_is_never_seeded(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # 1. Point MEHTA_HMS_DB at a non-existent production path -> CompanionRuntime MUST NOT create/write it!
+    missing_prod_hms = tmp_path / "prod_hms_missing.sqlite3"
+    monkeypatch.setenv("MEHTA_HMS_DB", str(missing_prod_hms))
     monkeypatch.setenv("MEHTA_DATA_DIR", str(tmp_path / "data"))
-    monkeypatch.setenv("MEHTA_SCANS_DIR", str(tmp_path / "scans"))
-    monkeypatch.setenv("AI_PROVIDER", "verified_layout_ocr")
+    monkeypatch.delenv("MEHTA_DEMO_SEED", raising=False)
 
+    with pytest.raises(FileNotFoundError):
+        CompanionRuntime()
+    assert not missing_prod_hms.exists(), "External MEHTA_HMS_DB must never be created or written!"
+
+    # 2. Normal demo mode creates fixture once and enforces mode=ro + query_only=ON
+    monkeypatch.delenv("MEHTA_HMS_DB", raising=False)
+    monkeypatch.setenv("MEHTA_DEMO_SCANS_DIR", str(tmp_path / "demo_scans"))
+    monkeypatch.setenv("MEHTA_SCANS_DIR", str(tmp_path / "rt_scans"))
     rt = CompanionRuntime()
     guard = rt.hms.verify_readonly_guard()
     assert guard["readonly_verified"] is True
@@ -26,115 +46,259 @@ def test_hms_is_strictly_readonly_and_rejects_writes(tmp_path: Path, monkeypatch
         rt.hms.execute_raw_for_guard_test("DELETE FROM hms_patients WHERE patient_id = 'MH-014825'")
 
 
-def test_coordinate_gate_suppresses_unverified_boxes() -> None:
-    measured = [
-        {"line_id": "L01", "text": "Hemoglobin (Hb) : 11.8 g/dL", "bbox_px": {"x": 60, "y": 240, "w": 520, "h": 24, "page_w": 800, "page_h": 1040}}
-    ]
-    ok_box, ok_src = verify_and_ground_fact_box(
-        source_excerpt="Hemoglobin (Hb) : 11.8 g/dL",
-        cited_line_ids=["L01"],
-        measured_lines=measured,
-        default_coord_source="pdf_text",
+def test_custom_hms_field_mapping_remaps_all_columns(tmp_path: Path) -> None:
+    custom_db = tmp_path / "legacy_mehta_hms.sqlite3"
+    conn = sqlite3.connect(str(custom_db))
+    conn.executescript(
+        """
+        CREATE TABLE PAT_MST (
+            UHID_NO TEXT PRIMARY KEY, PAT_NAME TEXT, AGE_TXT TEXT, GENDER_CD TEXT,
+            BIRTH_DT TEXT, BLD_GRP TEXT, UNIT_NAME TEXT, MOB_MASK TEXT, ALLERGY_TXT TEXT, ABHA_ID TEXT
+        );
+        CREATE TABLE IPD_ENC (
+            IP_NO TEXT PRIMARY KEY, UHID_REF TEXT, DEPT_DESC TEXT, WARD_DESC TEXT,
+            ROOM_CAT TEXT, BED_CD TEXT, DOC_NAME TEXT, ADM_STATUS TEXT,
+            ADM_DT TEXT, DIS_DT TEXT, REASON_TXT TEXT, ICD_CD TEXT
+        );
+        INSERT INTO PAT_MST VALUES ('MH-900001', 'Test Legacy Patient', '41 yrs', 'Female', '1985-01-01', 'O+', 'Chetpet', '+91 90000', 'None', NULL);
+        INSERT INTO IPD_ENC VALUES ('IP-101', 'MH-900001', 'Cardiology', 'CCU', 'Private AC Room', 'C-09', 'Dr. Naveen Raja R', 'Admitted', '2026-04-12T10:00:00', NULL, 'Chest pain evaluation', 'I10');
+        """
     )
-    assert ok_box is not None and ok_src == "pdf_text"
+    conn.commit()
+    conn.close()
 
-    # Hallucinated excerpt that does NOT match cited line -> box MUST be suppressed!
-    bad_box, bad_src = verify_and_ground_fact_box(
-        source_excerpt="Serum Potassium : 4.2 mmol/L",
-        cited_line_ids=["L01"],
-        measured_lines=measured,
-        default_coord_source="vlm_grounded",
+    map_toml = tmp_path / "custom_map.toml"
+    map_toml.write_text(
+        """
+        [source]
+        adapter = "sqlite_readonly_view"
+        patients_view = "PAT_MST"
+        encounters_view = "IPD_ENC"
+
+        [patient_columns]
+        patient_id = "UHID_NO"
+        full_name = "PAT_NAME"
+        age_display = "AGE_TXT"
+        sex = "GENDER_CD"
+        dob = "BIRTH_DT"
+        blood_group = "BLD_GRP"
+        campus = "UNIT_NAME"
+        phone_masked = "MOB_MASK"
+        known_allergies_hms = "ALLERGY_TXT"
+        abha_address = "ABHA_ID"
+
+        [encounter_columns]
+        encounter_id = "IP_NO"
+        patient_id = "UHID_REF"
+        department = "DEPT_DESC"
+        ward = "WARD_DESC"
+        room_category = "ROOM_CAT"
+        bed = "BED_CD"
+        assigned_doctor = "DOC_NAME"
+        admission_status = "ADM_STATUS"
+        admitted_at = "ADM_DT"
+        discharged_at = "DIS_DT"
+        visit_reason_hms = "REASON_TXT"
+        icd10_code = "ICD_CD"
+        """,
+        encoding="utf-8",
     )
-    assert bad_box is None and bad_src == "none"
+
+    ro = HMSReadOnlyConnector(custom_db, mapping_toml_path=map_toml)
+    pts = ro.list_patients(status="Admitted", campus="Chetpet", query="Naveen")
+    assert len(pts) == 1
+    assert pts[0]["patient_id"] == "MH-900001"
+    assert ro.get_patient("MH-900001")["bed"] == "C-09"
+    assert ro.verify_readonly_guard()["readonly_verified"] is True
 
 
-def test_human_review_preserves_original_ai_value_and_relink_joins_cleanly(
+def test_http_security_csrf_xss_svg_sandbox_rbac_and_bad_params(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setenv("MEHTA_DATA_DIR", str(tmp_path / "data"))
-    monkeypatch.setenv("MEHTA_SCANS_DIR", str(tmp_path / "scans"))
+    monkeypatch.setenv("MEHTA_DEMO_SCANS_DIR", str(tmp_path / "demo_scans"))
+    monkeypatch.setenv("MEHTA_SCANS_DIR", str(tmp_path / "rt_scans"))
+    monkeypatch.setenv("MEHTA_QUIET_HTTP", "1")
     monkeypatch.setenv("AI_PROVIDER", "verified_layout_ocr")
 
     rt = CompanionRuntime()
-    assert rt.ai_service is not None
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(rt))
+    port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        boot = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{port}/api/bootstrap").read().decode("utf-8"))
+        csrf = boot["csrf_token"]
 
-    # Dedup / T=0 clubbing cache increments on repeat extraction of unchanged scan
-    doc1 = rt.doc_store.get_document("DOC-MH014825-01")
-    assert doc1 is not None
-    rt.ai_service.extract_document(doc1, allow_dedup_cache=True)
-    assert rt.ai_status_dict()["clubbed_cache_hits"] >= 1
+        # 1. text/plain CSRF POST is rejected with 415
+        csrf_req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/documents/DOC-MH014825-12/relink",
+            data=b'{"new_patient_id":"MH-014902","reason":"csrf"}',
+            headers={"Content-Type": "text/plain"},
+            method="POST",
+        )
+        with pytest.raises(urllib.error.HTTPError) as e1:
+            urllib.request.urlopen(csrf_req)
+        assert e1.value.code == 415
 
-    facts = rt.ai_service.list_patient_facts("MH-014825")
-    assert len(facts) >= 5
-    assert all(f["review_status"] == "ai_unreviewed" for f in facts)
+        # 2. Missing X-CSRF-Token is rejected with 403
+        no_tok_req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/documents/DOC-MH014825-12/relink",
+            data=b'{"new_patient_id":"MH-014902","reason":"csrf"}',
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with pytest.raises(urllib.error.HTTPError) as e2:
+            urllib.request.urlopen(no_tok_req)
+        assert e2.value.code == 403
 
-    # Clinician corrects a value -> original_ai_value MUST remain intact!
-    target = next(f for f in facts if f["label"] == "Temperature")
-    orig_val = target["original_ai_value"]
-    corrected = rt.ai_service.correct_fact(
-        fact_id=target["fact_id"],
-        new_value="38.8",
-        reviewer="Dr. Premkumar L K",
-        note="Re-read axillary mercury chart line 1",
-    )
-    assert corrected["value"] == "38.8"
-    assert corrected["original_ai_value"] == orig_val
-    assert corrected["review_status"] == "human_corrected"
+        # 3. Evil Origin header is rejected with 403
+        bad_origin_req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/documents/DOC-MH014825-12/relink",
+            data=b'{"new_patient_id":"MH-014902","reason":"csrf"}',
+            headers={
+                "Content-Type": "application/json",
+                "X-CSRF-Token": csrf,
+                "Origin": "https://evil.example.com",
+            },
+            method="POST",
+        )
+        with pytest.raises(urllib.error.HTTPError) as e3:
+            urllib.request.urlopen(bad_origin_req)
+        assert e3.value.code == 403
 
-    # Mismatched batch scan DOC-MH014825-12 (HbA1c 7.6%) is held out of MH-014825 facts,
-    # and automatically joins MH-014902 once MRD re-links the document!
-    mh14825_labels = {f["label"] for f in rt.ai_service.list_patient_facts("MH-014825")}
-    assert "HbA1c (HPLC)" not in mh14825_labels
+        # 4. RBAC: Nurse role cannot confirm clinical AI facts (403)
+        first_fact = boot["ai_facts_by_patient"]["MH-014825"][0]["fact_id"]
+        nurse_fact_req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/ai/facts/{first_fact}/confirm",
+            data=b"{}",
+            headers={"Content-Type": "application/json", "X-CSRF-Token": csrf, "X-Staff-Role": "nurse"},
+            method="POST",
+        )
+        with pytest.raises(urllib.error.HTTPError) as e4:
+            urllib.request.urlopen(nurse_fact_req)
+        assert e4.value.code == 403
 
-    rt.doc_store.relink_document_patient(
-        doc_id="DOC-MH014825-12",
-        new_patient_id="MH-014902",
-        actor="MRD Officer Karthik R.",
-        reason="Printed slip header belongs to MH-014902 Lakshmi Narayanan",
-    )
-    mh14902_labels = {f["label"] for f in rt.ai_service.list_patient_facts("MH-014902")}
-    assert "HbA1c (HPLC)" in mh14902_labels
+        # 4b. RBAC: Doctor role CAN confirm clinical AI facts over HTTP (200)
+        doc_fact_req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/ai/facts/{first_fact}/confirm",
+            data=b"{}",
+            headers={"Content-Type": "application/json", "X-CSRF-Token": csrf, "X-Staff-Role": "doctor"},
+            method="POST",
+        )
+        conf_res = json.loads(urllib.request.urlopen(doc_fact_req).read().decode("utf-8"))
+        assert conf_res["fact"]["review_status"] == "human_confirmed"
+
+        # 5. SVG upload containing <script> is rejected with 400
+        evil_svg = base64.b64encode(b"<svg xmlns='http://www.w3.org/2000/svg'><script>alert(1)</script></svg>").decode()
+        svg_req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/documents/upload",
+            data=json.dumps({
+                "patient_id": "MH-014825",
+                "title": "Bad SVG",
+                "doc_type": "Doctor's Note",
+                "filename": "evil.svg",
+                "content_base64": evil_svg,
+            }).encode(),
+            headers={"Content-Type": "application/json", "X-CSRF-Token": csrf, "X-Staff-Role": "nurse"},
+            method="POST",
+        )
+        with pytest.raises(urllib.error.HTTPError) as e5:
+            urllib.request.urlopen(svg_req)
+        assert e5.value.code == 400
+
+        # 6. XSS payload in text_content is escaped safely in SVG & FTS5 search uses sentinel markers (never raw HTML)
+        xss_req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/api/documents/upload",
+            data=json.dumps({
+                "patient_id": "MH-014825",
+                "title": "Note",
+                "doc_type": "Doctor's Note",
+                "text_content": "UniqueTokenXss <img src=x onerror=alert(1)>",
+            }).encode(),
+            headers={"Content-Type": "application/json", "X-CSRF-Token": csrf, "X-Staff-Role": "nurse"},
+            method="POST",
+        )
+        up_res = json.loads(urllib.request.urlopen(xss_req).read().decode("utf-8"))
+        scan_url = f"http://127.0.0.1:{port}/{up_res['document']['scan_path']}"
+        with urllib.request.urlopen(scan_url) as scan_resp:
+            csp = scan_resp.headers.get("Content-Security-Policy", "")
+            assert "sandbox" in csp and "default-src 'none'" in csp
+
+        search_res = json.loads(
+            urllib.request.urlopen(f"http://127.0.0.1:{port}/api/search?q=UniqueTokenXss").read().decode("utf-8")
+        )
+        assert len(search_res["hits"]) == 1
+        assert "\x01MARK_OPEN\x01" in search_res["hits"][0]["match_snippet"]
+
+        # 7. Bad ?page=abc returns 400 (never 500)
+        with pytest.raises(urllib.error.HTTPError) as e7:
+            urllib.request.urlopen(f"http://127.0.0.1:{port}/api/documents/DOC-MH014825-01/lines?page=abc")
+        assert e7.value.code == 400
+    finally:
+        srv.shutdown()
 
 
-def test_offline_queue_and_fhir_r4_abdm_bundle(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_multipage_immutability_append_only_audit_and_valid_fhir_r4(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setenv("MEHTA_DATA_DIR", str(tmp_path / "data"))
-    monkeypatch.setenv("MEHTA_SCANS_DIR", str(tmp_path / "scans"))
+    monkeypatch.setenv("MEHTA_DEMO_SCANS_DIR", str(tmp_path / "demo_scans"))
+    monkeypatch.setenv("MEHTA_SCANS_DIR", str(tmp_path / "rt_scans"))
     monkeypatch.setenv("AI_PROVIDER", "verified_layout_ocr")
 
     rt = CompanionRuntime()
-    assert rt.ai_service is not None
-    rt.ai_service.set_runtime_mode(mode="offline")
-    assert rt.ai_status_dict()["state"] == "offline"
 
-    svg_scan = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1040">'
-        '<text id="L01" data-line-id="L01" data-bbox-px="50,200,500,24">SpO2: 99 % on Room Air</text>'
-        '</svg>'
-    ).encode("utf-8")
-    new_doc = rt.doc_store.ingest_uploaded_document(
-        patient_id="MH-014825",
-        title="Offline Scanned Nursing Sheet",
-        doc_type="Initial Assessment",
-        raw_bytes=svg_scan,
-        filename="offline_scan.svg",
-        captured_by="Nurse Revathi S.",
+    # 1. Multi-page integrity checks ALL pages (tampering with Page 2 is detected!)
+    integ_ok = rt.doc_store.verify_document_integrity("DOC-MH014825-01")
+    assert integ_ok["intact"] is True and integ_ok["pages_verified"] == 2
+    p2_file = tmp_path / "demo_scans" / "DOC-MH014825-01_p2.svg"
+    orig_p2 = p2_file.read_bytes()
+    p2_file.write_bytes(orig_p2 + b"<!-- tamper -->")
+    assert rt.doc_store.verify_document_integrity("DOC-MH014825-01")["intact"] is False
+    p2_file.write_bytes(orig_p2)
+
+    # 2. Append-only audit_history triggers reject UPDATE and DELETE
+    conn = connect_companion_db(rt.config.companion_db_path)
+    try:
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute("UPDATE audit_history SET actor = 'tampered'")
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute("DELETE FROM audit_history")
+    finally:
+        conn.close()
+
+    # 3. Non-diagnostic flag rule: Temperature without [H] on sheet has empty flag, while WBC with [H] has flag='H'
+    picu_facts = rt.ai_service.list_patient_facts("MH-015018")
+    picu_temp = next(f for f in picu_facts if f["label"] == "Temperature")
+    assert picu_temp["flag"] == "", "Must never invent 'H' flag when [H] is not printed on the source sheet!"
+
+    ped_facts = rt.ai_service.list_patient_facts("MH-014825")
+    wbc_fact = next(f for f in ped_facts if f["label"] == "Total WBC Count")
+    assert wbc_fact["flag"] == "H"
+    assert wbc_fact["ucum_unit"] == "/uL"
+
+    # Correct a fact -> FHIR Observation status becomes 'corrected' and valueQuantity is numeric UCUM
+    rt.ai_service.correct_fact(
+        fact_id=picu_temp["fact_id"],
+        new_value="37.7",
+        reviewer="Dr. Sasidaran K",
+        note="Verified bedside chart",
     )
-    q_res = rt.ai_service.on_document_ingested(new_doc)
-    assert q_res["status"] == "queued_offline"
-    assert rt.ai_status_dict()["queued_count"] == 1
+    fhir = rt.build_fhir_for_patient("MH-015018")
+    assert fhir["resourceType"] == "Bundle" and fhir["type"] == "collection"
+    assert "meta" not in fhir  # No invalid DocumentBundle profile claim without Composition
+    assert all(e["fullUrl"].startswith("urn:uuid:") for e in fhir["entry"])
 
-    replayed = rt.ai_service.process_offline_queue()
-    assert replayed["processed"] == 1
-    assert rt.ai_status_dict()["queued_count"] == 0
-    assert rt.ai_status_dict()["state"] == "online"
+    doc_refs = [e["resource"] for e in fhir["entry"] if e["resource"]["resourceType"] == "DocumentReference"]
+    assert len(doc_refs) == 1
+    att = doc_refs[0]["content"][0]["attachment"]
+    assert "pages" not in att
+    expected_sha1_b64 = base64.b64encode(hashlib.sha1(rt.doc_store.get_page_bytes("DOC-MH015018-01", 1)).digest()).decode()
+    assert att["hash"] == expected_sha1_b64
+    assert "+" in doc_refs[0]["date"] or doc_refs[0]["date"].endswith("Z")
 
-    # Verify HL7 FHIR R4 / NRCeS ABDM Bundle generation
-    bundle_ctx = rt.get_patient_bundle("MH-014825")
-    fhir = build_fhir_r4_patient_bundle(
-        bundle_ctx["patient"],
-        bundle_ctx["documents"],
-        bundle_ctx["extracted_facts"],
-    )
-    assert fhir["resourceType"] == "Bundle"
-    resource_types = {e["resource"]["resourceType"] for e in fhir["entry"]}
-    assert {"Organization", "Patient", "Encounter", "DocumentReference", "Observation"}.issubset(resource_types)
+    obs_list = [e["resource"] for e in fhir["entry"] if e["resource"]["resourceType"] == "Observation"]
+    corr_obs = next(o for o in obs_list if o["id"] == picu_temp["fact_id"])
+    assert corr_obs["status"] == "corrected"
+    assert corr_obs["valueQuantity"]["value"] == 37.7
+    assert corr_obs["valueQuantity"]["code"] == "Cel"

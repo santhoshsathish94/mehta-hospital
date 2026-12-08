@@ -1,9 +1,30 @@
-"""Universal Healthcare Data Standards (`FHIR R4 / NRCeS ABDM v7.0`, `LOINC`, `UCUM`, `NABH`)
+"""Universal Healthcare Data Standards (`HL7 FHIR R4`, `LOINC`, `UCUM`, `ICD-10-CM`, `SNOMED CT`, `NABH`)
 and Verified Dr. Mehta's Hospitals Institutional Directory (stdlib only, `0B` parameters).
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+import base64
+import hashlib
+import mimetypes
+import re
+import uuid
+from typing import Any, Callable, Dict, List, Optional
+
+FHIR_NS = uuid.UUID("6ba7b810-9dad-11d1-80b4-00c04fd430c8")
+
+
+def _urn_uuid(key: str) -> str:
+    return f"urn:uuid:{uuid.uuid5(FHIR_NS, f'mehta-companion:{key}')}"
+
+
+def _ensure_tz(ts: str) -> str:
+    if not ts:
+        return "2026-04-12T08:30:00+05:30"
+    if ts.endswith("Z") or "+" in ts[10:] or "-" in ts[11:]:
+        return ts
+    if len(ts) == 10:
+        return f"{ts}T00:00:00+05:30"
+    return f"{ts}+05:30"
 
 
 MEHTA_HOSPITAL_PROFILE: Dict[str, Any] = {
@@ -108,7 +129,7 @@ MEHTA_DOCTORS_DIRECTORY: List[Dict[str, str]] = [
 ]
 
 
-# Official LOINC + UCUM mapping for standardized clinical observations & NABL lab analytes
+# Official LOINC + UCUM mapping (exact dimensional match to printed report units)
 LOINC_CATALOG: Dict[str, Dict[str, str]] = {
     "Temperature": {"loinc": "8310-5", "display": "Body temperature", "ucum": "Cel", "panel": "LOINC 85353-1 Vital Signs"},
     "16:30 Ward Temp Trend": {"loinc": "8310-5", "display": "Body temperature (serial)", "ucum": "Cel", "panel": "LOINC 85353-1 Vital Signs"},
@@ -116,15 +137,17 @@ LOINC_CATALOG: Dict[str, Dict[str, str]] = {
     "SpO2 (Room Air)": {"loinc": "59408-5", "display": "Oxygen saturation in Arterial blood by Pulse oximetry", "ucum": "%", "panel": "LOINC 85353-1 Vital Signs"},
     "Recorded Weight": {"loinc": "29463-7", "display": "Body weight", "ucum": "kg", "panel": "LOINC 85353-1 Vital Signs"},
     "Maternal Blood Pressure": {"loinc": "85354-9", "display": "Blood pressure panel", "ucum": "mm[Hg]", "panel": "LOINC 85353-1 Vital Signs"},
+    "Seated Blood Pressure": {"loinc": "85354-9", "display": "Blood pressure panel", "ucum": "mm[Hg]", "panel": "LOINC 85353-1 Vital Signs"},
     "Hemoglobin (Hb)": {"loinc": "718-7", "display": "Hemoglobin [Mass/volume] in Blood", "ucum": "g/dL", "panel": "CBC (NABL ISO 15189)"},
-    "Total WBC Count": {"loinc": "6690-2", "display": "Leukocytes [#/volume] in Blood", "ucum": "10*3/uL", "panel": "CBC (NABL ISO 15189)"},
-    "Platelet Count": {"loinc": "777-3", "display": "Platelets [#/volume] in Blood", "ucum": "10*3/uL", "panel": "CBC (NABL ISO 15189)"},
+    "Packed Cell Volume (PCV)": {"loinc": "4544-3", "display": "Hematocrit [Volume Fraction] of Blood", "ucum": "%", "panel": "CBC (NABL ISO 15189)"},
+    "Total WBC Count": {"loinc": "26464-8", "display": "Leukocytes [#/volume] in Blood", "ucum": "/uL", "panel": "CBC (NABL ISO 15189)"},
+    "Platelet Count": {"loinc": "26515-7", "display": "Platelets [#/volume] in Blood", "ucum": "/uL", "panel": "CBC (NABL ISO 15189)"},
     "C-Reactive Protein (CRP)": {"loinc": "1988-5", "display": "C reactive protein [Mass/volume] in Serum or Plasma", "ucum": "mg/L", "panel": "Acute Phase Biochemistry"},
     "12h Blood Culture": {"loinc": "600-7", "display": "Bacteria identified in Blood by Culture", "ucum": "", "panel": "NABL Microbiology"},
     "HbA1c (HPLC)": {"loinc": "4548-4", "display": "Hemoglobin A1c/Hemoglobin.total in Blood", "ucum": "%", "panel": "Diabetes Panel"},
     "LDL Cholesterol": {"loinc": "13457-7", "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma", "ucum": "mg/dL", "panel": "Lipid Panel"},
     "Total Serum Bilirubin": {"loinc": "1975-2", "display": "Bilirubin.total [Mass/volume] in Serum or Plasma", "ucum": "mg/dL", "panel": "Neonatal Bilirubin"},
-    "hs-Troponin-I": {"loinc": "49563-0", "display": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity", "ucum": "ng/L", "panel": "Cardiac Biomarkers"},
+    "hs-Troponin-I": {"loinc": "89579-7", "display": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method", "ucum": "ng/L", "panel": "Cardiac Biomarkers"},
     "2D Echo LVEF": {"loinc": "10230-1", "display": "Left ventricular Ejection fraction by 2D Echo", "ucum": "%", "panel": "DICOM US Echocardiography"},
     "Fetal NST (20 min)": {"loinc": "55283-6", "display": "Fetal Heart rate non-stress test", "ucum": "", "panel": "Antenatal Cardiotocography"},
     "Chest Radiograph": {"loinc": "36643-5", "display": "XR Chest 2 Views", "ucum": "", "panel": "DICOM DX Radiology"},
@@ -135,17 +158,17 @@ LOINC_CATALOG: Dict[str, Dict[str, str]] = {
 ABDM_HI_TYPE_BY_DOCTYPE: Dict[str, Dict[str, str]] = {
     "Initial Assessment": {
         "abdm_hi_type": "HealthDocumentRecord",
-        "nabh_clause": "NABH 6th Ed. AAC.4 — Inpatient Initial Medical & Nursing Assessment",
+        "nabh_clause": "NABH Inpatient Initial Medical & Nursing Assessment",
         "loinc_doc_code": "47039-3",
     },
     "Doctor's Note": {
         "abdm_hi_type": "OPConsultRecord",
-        "nabh_clause": "NABH 6th Ed. COP.1 — Clinical Progress & Consultation Record",
-        "loinc_doc_code": "11506-3",
+        "nabh_clause": "NABH Clinical Consultation & Progress Record",
+        "loinc_doc_code": "11488-4",
     },
     "Prescription": {
         "abdm_hi_type": "PrescriptionRecord",
-        "nabh_clause": "NABH 6th Ed. MOM.4 — Standardized Legible Medication Order",
+        "nabh_clause": "NABH Standardized Legible Medication Order",
         "loinc_doc_code": "57833-6",
     },
     "Laboratory Report": {
@@ -155,12 +178,12 @@ ABDM_HI_TYPE_BY_DOCTYPE: Dict[str, Dict[str, str]] = {
     },
     "Investigation Report": {
         "abdm_hi_type": "DiagnosticReportRecord",
-        "nabh_clause": "NABH AAC.6 / DICOM — Diagnostic Imaging & Cardiac Investigation",
+        "nabh_clause": "DICOM / Standardized Imaging & Cardiac Investigation Report",
         "loinc_doc_code": "18748-4",
     },
     "Discharge Summary": {
         "abdm_hi_type": "DischargeSummaryRecord",
-        "nabh_clause": "NABH 6th Ed. AAC.14 — Mandatory 14-Field Standardized Discharge Summary",
+        "nabh_clause": "NABH Standardized Discharge Summary",
         "loinc_doc_code": "18842-5",
     },
 }
@@ -179,7 +202,7 @@ UNIVERSAL_STANDARDS_SUMMARY: List[Dict[str, str]] = [
     },
     {
         "domain": "Initial Intake Assessment",
-        "standard": "NABH 6th Ed. AAC.4 + ABDM HealthDocumentRecord (LOINC 47039-3)",
+        "standard": "NABH Initial Assessment + ABDM HealthDocumentRecord (LOINC 47039-3)",
         "custom_adapter": "Preserves handwritten triage forms while indexing allergies, pain & fall-risk",
     },
     {
@@ -199,7 +222,7 @@ UNIVERSAL_STANDARDS_SUMMARY: List[Dict[str, str]] = [
     },
     {
         "domain": "Discharge Summary",
-        "standard": "NABH AAC.14 14-Element Summary + ABDM DischargeSummaryRecord + ICD-10",
+        "standard": "NABH Standardized Summary + ABDM DischargeSummaryRecord + ICD-10-CM",
         "custom_adapter": "Connects historical & current discharge summaries with campus emergency contacts",
     },
 ]
@@ -209,69 +232,84 @@ def enrich_fact_loinc(label: str) -> Optional[Dict[str, str]]:
     return LOINC_CATALOG.get(label)
 
 
+def _guess_mime(scan_path: str) -> str:
+    if scan_path.endswith(".svg"):
+        return "image/svg+xml"
+    ctype, _ = mimetypes.guess_type(scan_path)
+    return ctype or "application/octet-stream"
+
+
+NUMERIC_RE = re.compile(r"^[+-]?\d+(?:,\d{3})*(?:\.\d+)?$")
+
+
 def build_fhir_r4_patient_bundle(
     patient: Dict[str, Any],
     documents: List[Dict[str, Any]],
     facts: Optional[List[Dict[str, Any]]] = None,
+    page_bytes_loader: Optional[Callable[[str], Optional[bytes]]] = None,
 ) -> Dict[str, Any]:
-    """Generate a valid HL7 FHIR R4 / NRCeS ABDM-aligned Collection Bundle for a patient."""
+    """Generate a strictly valid HL7 FHIR R4 Collection Bundle for a patient."""
     pid = patient["patient_id"]
+    org_url = _urn_uuid(f"org:{patient['campus'].lower()}")
+    pat_url = _urn_uuid(f"patient:{pid}")
+    enc_url = _urn_uuid(f"encounter:{patient['encounter_id']}")
+
     gender_map = {"male": "male", "female": "female"}
+    pat_res: Dict[str, Any] = {
+        "resourceType": "Patient",
+        "id": pid,
+        "identifier": [
+            {"system": "https://mehtahospital.com/uhid", "value": pid},
+            *(
+                [{"system": "https://healthid.abdm.gov.in", "value": patient["abha_address"]}]
+                if patient.get("abha_address")
+                else []
+            ),
+        ],
+        "name": [{"text": patient["full_name"]}],
+        "gender": gender_map.get(patient.get("sex", "").lower(), "unknown"),
+    }
+    if patient.get("dob"):
+        pat_res["birthDate"] = patient["dob"]
+
+    reason_entry: Dict[str, Any] = {"text": patient.get("visit_reason_hms", "")}
+    if patient.get("icd10_code"):
+        reason_entry["coding"] = [
+            {"system": "http://hl7.org/fhir/sid/icd-10-cm", "code": patient["icd10_code"]}
+        ]
+
     entries: List[Dict[str, Any]] = [
         {
-            "fullUrl": f"urn:mehta:organization:{patient['campus'].lower()}",
+            "fullUrl": org_url,
             "resource": {
                 "resourceType": "Organization",
                 "id": f"mehta-{patient['campus'].lower()}",
                 "name": f"Dr. Mehta's Hospitals — {patient['campus']} Campus",
-                "identifier": [{"system": "https://facility.abdm.gov.in", "value": f"IN-TN-MEHTA-{patient['campus'].upper()}"}],
+                "identifier": [{"system": "https://mehtahospital.com/campus", "value": patient["campus"].lower()}],
             },
         },
+        {"fullUrl": pat_url, "resource": pat_res},
         {
-            "fullUrl": f"urn:mehta:patient:{pid}",
-            "resource": {
-                "resourceType": "Patient",
-                "id": pid,
-                "meta": {"profile": ["https://nrces.in/ndhm/fhir/r4/StructureDefinition/Patient"]},
-                "identifier": [
-                    {"system": "https://mehtahospital.com/uhid", "value": pid},
-                    *(
-                        [{"system": "https://healthid.abdm.gov.in", "value": patient["abha_address"]}]
-                        if patient.get("abha_address")
-                        else []
-                    ),
-                ],
-                "name": [{"text": patient["full_name"]}],
-                "gender": gender_map.get(patient.get("sex", "").lower(), "unknown"),
-                "birthDate": patient.get("dob"),
-            },
-        },
-        {
-            "fullUrl": f"urn:mehta:encounter:{patient['encounter_id']}",
+            "fullUrl": enc_url,
             "resource": {
                 "resourceType": "Encounter",
                 "id": patient["encounter_id"],
-                "meta": {"profile": ["https://nrces.in/ndhm/fhir/r4/StructureDefinition/Encounter"]},
                 "status": "finished" if patient["admission_status"] == "Discharged" else "in-progress",
                 "class": {
                     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
                     "code": "AMB" if "OP" in patient["admission_status"] else "IMP",
                 },
-                "subject": {"reference": f"urn:mehta:patient:{pid}"},
+                "subject": {"reference": pat_url},
+                "serviceProvider": {"reference": org_url},
                 "serviceType": {"text": patient["department"]},
                 "location": [
-                    {"location": {"display": f"{patient['campus']} · {patient['ward']} · {patient.get('room_category', '')} · Bed {patient['bed']}"}}
-                ],
-                "reasonCode": [
                     {
-                        "coding": (
-                            [{"system": "http://hl7.org/fhir/sid/icd-10", "code": patient["icd10_code"]}]
-                            if patient.get("icd10_code")
-                            else []
-                        ),
-                        "text": patient.get("visit_reason_hms", ""),
+                        "location": {
+                            "display": f"{patient['campus']} · {patient['ward']} · {patient.get('room_category', '')} · Bed {patient['bed']}"
+                        }
                     }
                 ],
+                "reasonCode": [reason_entry],
             },
         },
     ]
@@ -279,14 +317,30 @@ def build_fhir_r4_patient_bundle(
     for doc in documents:
         if doc.get("needs_association_review"):
             continue
-        hi_meta = ABDM_HI_TYPE_BY_DOCTYPE.get(doc["doc_type"], ABDM_HI_TYPE_BY_DOCTYPE["HealthDocumentRecord" if "HealthDocumentRecord" in ABDM_HI_TYPE_BY_DOCTYPE else "Initial Assessment"])
+        hi_meta = ABDM_HI_TYPE_BY_DOCTYPE.get(doc["doc_type"], ABDM_HI_TYPE_BY_DOCTYPE["Initial Assessment"])
+        doc_url = _urn_uuid(f"doc:{doc['doc_id']}")
+        raw_b = page_bytes_loader(doc["doc_id"]) if page_bytes_loader else None
+        sha1_b64 = base64.b64encode(hashlib.sha1(raw_b).digest()).decode("ascii") if raw_b else None
+
+        attachment: Dict[str, Any] = {
+            "contentType": _guess_mime(doc["scan_path"]),
+            "url": doc["scan_path"],
+            "extension": [
+                {
+                    "url": "https://mehtahospital.com/fhir/StructureDefinition/sha256-hex",
+                    "valueString": doc["sha256"],
+                }
+            ],
+        }
+        if sha1_b64:
+            attachment["hash"] = sha1_b64
+
         entries.append(
             {
-                "fullUrl": f"urn:mehta:doc:{doc['doc_id']}",
+                "fullUrl": doc_url,
                 "resource": {
                     "resourceType": "DocumentReference",
                     "id": doc["doc_id"],
-                    "meta": {"profile": ["https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentReference"]},
                     "status": "current",
                     "type": {
                         "coding": [
@@ -298,48 +352,71 @@ def build_fhir_r4_patient_bundle(
                         ],
                         "text": f"{doc['doc_type']} ({hi_meta['abdm_hi_type']})",
                     },
-                    "subject": {"reference": f"urn:mehta:patient:{pid}"},
-                    "date": doc["captured_at"],
+                    "subject": {"reference": pat_url},
+                    "date": _ensure_tz(doc["captured_at"]),
                     "description": doc["title"],
-                    "content": [
-                        {
-                            "attachment": {
-                                "contentType": "image/svg+xml",
-                                "url": doc["scan_path"],
-                                "hash": doc["sha256"],
-                                "pages": doc["page_count"],
-                            }
-                        }
-                    ],
+                    "content": [{"attachment": attachment}],
                 },
             }
         )
 
     for f in facts or []:
         loinc_info = enrich_fact_loinc(f["label"])
+        status_map = {
+            "ai_unreviewed": "preliminary",
+            "human_confirmed": "final",
+            "human_corrected": "corrected",
+        }
+        code_obj: Dict[str, Any] = {"text": f["label"]}
+        if loinc_info:
+            code_obj["coding"] = [
+                {"system": "http://loinc.org", "code": loinc_info["loinc"], "display": loinc_info["display"]}
+            ]
+
         obs_res: Dict[str, Any] = {
             "resourceType": "Observation",
             "id": f["fact_id"],
-            "status": "preliminary" if f["review_status"] == "ai_unreviewed" else "final",
-            "code": {
-                "coding": (
-                    [{"system": "http://loinc.org", "code": loinc_info["loinc"], "display": loinc_info["display"]}]
-                    if loinc_info
-                    else []
-                ),
-                "text": f["label"],
-            },
-            "subject": {"reference": f"urn:mehta:patient:{pid}"},
-            "derivedFrom": [{"reference": f"urn:mehta:doc:{f['source_doc_id']}"}],
-            "valueString": f"{f['value']} {f.get('unit', '')}".strip(),
-            "note": [{"text": f"Provenance: {f['review_status']} (source p.{f['source_page']}, coord={f['coordinate_source']})"}],
+            "status": status_map.get(f["review_status"], "preliminary"),
+            "code": code_obj,
+            "subject": {"reference": pat_url},
+            "derivedFrom": [{"reference": _urn_uuid(f"doc:{f['source_doc_id']}")}],
+            "note": [
+                {
+                    "text": f"Provenance: {f['review_status']} (source p.{f['source_page']}, coord={f['coordinate_source']})"
+                }
+            ],
         }
-        entries.append({"fullUrl": f"urn:mehta:obs:{f['fact_id']}", "resource": obs_res})
+
+        val_clean = str(f["value"]).replace(",", "").strip()
+        ucum_code = loinc_info["ucum"] if loinc_info and loinc_info["ucum"] else ""
+        if NUMERIC_RE.match(val_clean) and ucum_code:
+            obs_res["valueQuantity"] = {
+                "value": float(val_clean) if "." in val_clean else int(val_clean),
+                "unit": f.get("unit") or ucum_code,
+                "system": "http://unitsofmeasure.org",
+                "code": ucum_code,
+            }
+        else:
+            obs_res["valueString"] = f"{f['value']} {f.get('unit', '')}".strip()
+
+        if f.get("flag") in ("H", "L"):
+            obs_res["interpretation"] = [
+                {
+                    "coding": [
+                        {
+                            "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                            "code": f["flag"],
+                        }
+                    ]
+                }
+            ]
+
+        entries.append({"fullUrl": _urn_uuid(f"obs:{f['fact_id']}"), "resource": obs_res})
 
     return {
         "resourceType": "Bundle",
         "id": f"bundle-{pid.lower()}",
-        "meta": {"profile": ["https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"]},
         "type": "collection",
+        "timestamp": _ensure_tz("2026-04-12T18:00:00+05:30"),
         "entry": entries,
     }

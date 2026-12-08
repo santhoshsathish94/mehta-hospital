@@ -1,17 +1,18 @@
-"""Minimal SQLite connection & append-only audit helpers (stdlib only).
+"""Minimal SQLite connection & immutable append-only audit helpers (stdlib only).
 
-Contains zero AI concepts so core hospital workflows operate identically whether
-AI is disabled (`AI_PROVIDER=none`) or enabled.
+Enforces append-only `audit_history` via SQLite `BEFORE UPDATE` and `BEFORE DELETE`
+triggers (`RAISE(ABORT, ...)`), ensuring audit records cannot be altered or erased.
 """
 from __future__ import annotations
 
 import json
 import sqlite3
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
+IST = timezone(timedelta(hours=5, minutes=30))
 
 AUDIT_SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS audit_history (
@@ -28,11 +29,23 @@ CREATE TABLE IF NOT EXISTS audit_history (
 );
 CREATE INDEX IF NOT EXISTS idx_audit_patient ON audit_history(patient_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_audit_entity ON audit_history(entity_type, entity_id);
+
+CREATE TRIGGER IF NOT EXISTS trg_audit_no_update
+BEFORE UPDATE ON audit_history
+BEGIN
+    SELECT RAISE(ABORT, 'audit_history is append-only: UPDATE forbidden');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_audit_no_delete
+BEFORE DELETE ON audit_history
+BEGIN
+    SELECT RAISE(ABORT, 'audit_history is append-only: DELETE forbidden');
+END;
 """
 
 
 def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(IST).isoformat(timespec="seconds")
 
 
 def connect_companion_db(db_path: Path) -> sqlite3.Connection:

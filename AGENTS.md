@@ -2,7 +2,7 @@
 
 > **Governing Cycle:** 5-Stage Engineering Discipline (`Context → Direction → Execution → Outcome → Growth`) & Radical Simplicity (`only use something if it is really needed`).
 >
-> **Core Architectural Law:** AI is a **strictly optional, model-agnostic, hot-swappable layer**. Even with `AI_PROVIDER=none` (zero AI installed), Hospital Companion operates smoothly as a complete patient-information and clinical-document system. Document-understanding models are selected from empirical capability benchmarks (`MODEL_SELECTION_RESEARCH.md`) and replaced via configuration without database migrations or UI changes.
+> **Core Architectural Law:** AI is a **strictly optional, model-agnostic, hot-swappable layer**. Even with `AI_PROVIDER=off` (zero AI installed), Hospital Companion operates smoothly as a complete patient-information and clinical-document system. Document-understanding models are selected from empirical capability benchmarks (`MODEL_SELECTION_RESEARCH.md`) and replaced via configuration without database migrations or UI changes.
 
 ---
 
@@ -25,10 +25,10 @@
 
 ---
 
-## 2.5Stage Engineering Cycle Rules
+## 2. 5-Stage Engineering Cycle Rules
 
 1. **Context:** Read master `CONTEXT.md` / `TODO.md` plus the feature folder's `CONTEXT.md` / `TODO.md` before modifying code or schemas.
 2. **Direction:** Enforce strict one-way import boundaries (`hms_readonly` and `document_management` never import `ai_understanding`). Keep schemas minimal: read-only `existing_hms.sqlite3` and local `companion.sqlite3`.
 3. **Execution:** Develop each feature in its own isolated Git worktree and feature branch (`feat/hms-readonly`, `feat/document-management`, `feat/patient-companion-ui`, and `feat/ai-understanding` merged last).
-4. **Outcome:** Validate with automated `pytest` (including `AI_PROVIDER=none` with `ai_understanding` import-blocked!), browser visual verification, and independent QA sign-off.
+4. **Outcome:** Validate with automated `pytest` (including `AI_PROVIDER=off` and missing-AI-module checks), browser visual verification, and independent QA sign-off.
 5. **Growth:** Evaluate new open-weights OCR/document-AI models via the 5-metric hospital bake-off in `MODEL_SELECTION_RESEARCH.md` before promoting via `companion.toml`.
