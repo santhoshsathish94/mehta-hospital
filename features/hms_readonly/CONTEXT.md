@@ -1,6 +1,6 @@
 # Feature Context — `hms_readonly` (Part A: Existing HMS Read-Only Layer)
 
-> **Parent Master Context:** [`../../CONTEXT.md`](../../CONTEXT.md) · **Assigned Clover Engineer Slot:** `GPU 0` (`:8791`)
+> **Parent Master Context:** [`../../CONTEXT.md`](../../CONTEXT.md) · **Feature Branch:** `feat/hms-readonly`
 
 ## 1. Feature Responsibility
 Connect to Dr. Mehta's Hospitals' existing Hospital Management System (HMS) database **strictly read-only** to retrieve approved patient identity, registration, encounter, admission/discharge status, ward/bed, and consulting doctor details — with **zero duplicate registration** and **zero write access**.

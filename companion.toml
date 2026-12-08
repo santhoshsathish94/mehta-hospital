@@ -1,0 +1,10 @@
+# Mehta Hospital – Hospital Companion Configuration
+# Swapping or disabling the AI layer requires editing ONLY this file (or AI_* env vars).
+# Set provider = "none" for 100% Zero-AI operation (Pilot Steps 1–4).
+
+[ai]
+provider = "verified_layout_ocr"       # "none" | "verified_layout_ocr" | "openai_compat"
+model_id = "PaddleOCR-VL-1.6-0.9B"     # Selected via empirical bake-off (see MODEL_SELECTION_RESEARCH.md)
+model_version = "2026.04"
+endpoint_url = "http://127.0.0.1:8008/v1"
+capabilities = ["ocr_lines", "tables", "doc_type", "handwriting"]

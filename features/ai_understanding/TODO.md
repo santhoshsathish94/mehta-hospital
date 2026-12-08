@@ -1,11 +1,11 @@
-# Feature TODO — `ai_understanding` (Part C: Source-Traceable AI Understanding & Offline Queue)
+# Feature TODO — `ai_understanding` (Part C: Optional Hot-Swappable AI Layer)
 
-- [ ] **1. Live 4-GPU Clover Vision + Extraction Pipeline (`ai_extractor.py`)**
-  - [ ] Run real `vision_encoder.hg8` (`:8794`) + 4-GPU `Qwen4-35B` batch extraction (`:8790/v1/chat/completions/batch`) over generated clinical scans and `Mehta Hospital Companion Infographic.png`, recording full telemetry.
-  - [ ] Enforce non-diagnostic output schema (`category`, `label`, `value`, `unit`, `observed_at`, `source_page`, `source_region`, `source_excerpt`, `confidence`).
-- [ ] **2. Human Review & Immutable Audit Trail**
+- [ ] **1. Swappable Provider Protocol & Model Provenance (`provider_protocol.py` & `ai_extractor.py`)**
+  - [ ] Implement `DocumentUnderstandingProvider` supporting `none`, `verified_layout_ocr`, and `openai_compat` (`companion.toml` 1-line model replacement).
+  - [ ] Create `extraction_runs` provenance table (`provider`, `model_id`, `model_version`, `config_sha256`) and `extracted_facts` joined to patients purely via `documents.patient_id`.
+- [ ] **2. Line-Box Grounding Gate & Non-Diagnostic Guardrail**
+  - [ ] Require facts to cite measured `line_ids` and pass `>= 0.90` text-match verification (`coordinate_source = 'ocr_line' | 'pdf_text' | 'vlm_grounded'`, else `NULL` region).
+  - [ ] Enforce strict non-diagnostic extraction (stated observations, lab values, medications, and clinical notes only).
+- [ ] **3. Human Review & Offline Queue Replay**
   - [ ] Implement `confirm_fact(...)` and `correct_fact(...)` preserving `original_ai_value` + `audit_history`.
-- [ ] **3. Offline Resilience & Resume Queue**
-  - [ ] Implement `set_ai_mode("online" | "busy" | "offline")`, offline scan queuing (`queued_offline`), and `process_offline_queue()` when AI returns online.
-- [ ] **4. Feature Verification**
-  - [ ] Verify badge states, source traceability coordinates, `original_ai_value` retention on edit, and offline -> online queue replay in `tests/test_hospital_companion.py`.
+  - [ ] Implement runtime health modes (`online` | `busy` | `offline`) and `process_offline_queue()` when AI resumes.

@@ -1,9 +1,9 @@
 # Feature Context — `patient_companion_ui` (Unified Patient View, Staff Roles & 7-Step Pilot Guide)
 
-> **Parent Master Context:** [`../../CONTEXT.md`](../../CONTEXT.md) · **Assigned Clover Engineer Slot:** `GPU 3` (`:8797`)
+> **Parent Master Context:** [`../../CONTEXT.md`](../../CONTEXT.md) · **Feature Branch:** `feat/patient-companion-ui`
 
 ## 1. Feature Responsibility
-Deliver a calm, Apple-simple clinical web interface styled in `https://mehtahospital.com/` brand colors (`#3072C9` Mehta Blue, `#00AFD0` Cyan, `#DEF2FF` Sky, `#278522` & `#89C53F` Mehta Clover Green, `#F6F9FB` / `#FFFFFF` surfaces, `#CE2029` alert) that works seamlessly both against the local on-prem Python backend (`backend/server.py`) and as a self-contained static demo on GitHub Pages (`docs/`).
+Deliver a calm, Apple-simple clinical web interface styled in `https://mehtahospital.com/` brand colors (`#3072C9` Mehta Blue, `#00AFD0` Cyan, `#DEF2FF` Sky, `#278522` & `#89C53F` Mehta Leaf Green, `#F6F9FB` / `#FFFFFF` surfaces, `#CE2029` alert) that works seamlessly both against the local on-prem Python backend (`backend/server.py`) and as a self-contained static demo on GitHub Pages (`docs/`).
 
 ## 2. Words + Symbols Design Contract
 - **Words where clinical meaning & trust matter:** `Admitted`, `HMS Read-Only`, `AI Extracted · Needs Review`, `Verified`, `Corrected · History Saved`, `Confirm`, `Edit Value`, `Re-link Patient`, `Scan / Upload Document`, `AI Service: Online / Busy / Offline`.
